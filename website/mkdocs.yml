@@ -1,0 +1,90 @@
+site_name: "CS 240: Algorithms and Data Structures (Spring 2025)"
+site_url: https://w3.cs.jmu.edu/wangid/cs240/sp25/
+copyright: Copyright &copy; 2025 Isaac Wang
+nav:
+  - Home: index.md
+  - Syllabus: syllabus.md
+  - Schedule: schedule.md
+  - Activities:
+    - act/fundamentals.md
+    - act/undobox.md
+  - Labs:
+    - lab/collections.md
+  - Assignments:
+    - pas/
+  - Resources:
+    - resources.md
+    - misc/setup.md
+    - misc/style.md
+draft_docs: |
+  *_draft*
+  drafts/
+theme:
+  logo: img/cubes.png
+  favicon: img/cubes.png
+  name: material
+  palette:
+    # Palette toggle for light mode
+    - scheme: jmu
+      toggle:
+        icon: material/brightness-4
+        name: Switch to dark mode
+
+    # Palette toggle for dark mode
+    - scheme: slate
+      toggle:
+        icon: material/brightness-7
+        name: Switch to light mode
+  font:
+    text: Open Sans
+  features:
+    - navigation.tabs
+    - navigation.top
+    - navigation.instant
+    - toc.integrate
+    - content.code.copy
+    - content.code.annotate
+    - search.highlight
+    - search.suggest
+extra_css:
+  - css/extra.css
+  - css/discoverii.css
+extra_javascript:
+  - js/jspdf_2.5.1.min.js
+  - js/discoverii.js
+  - js/mathjax.js
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+plugins:
+  - search
+  - exclude-search:
+      exclude_unreferenced: true
+  - macros:
+      module_name: discoverii
+  - glightbox
+markdown_extensions:
+  - admonition
+  - tables
+  - attr_list
+  - sane_lists
+  - footnotes
+  - pymdownx.extra
+  - pymdownx.critic
+  - pymdownx.keys
+  - pymdownx.smartsymbols
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.caret
+  - pymdownx.mark
+  - pymdownx.tilde
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji 
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+

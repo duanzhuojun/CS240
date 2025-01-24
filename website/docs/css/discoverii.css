@@ -1,0 +1,129 @@
+.question>textarea {
+    color: var(--primary);
+    background-color: var(--entry);
+    resize: none;
+    width: 100%;
+    border: solid;
+    border-width: 1px;
+    border-color: var(--secondary);
+    -webkit-border-radius: 5px;
+    -moz-border-radius: 5px;
+    border-radius: 5px;
+    margin-top: 2px;
+    margin-bottom: 0;
+    overflow: hidden;
+    font-family: sans-serif;
+}
+
+.ds-menu {
+    margin-top: 1em;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.flex-left {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    
+    > * {
+        margin-right: 0.25em;
+    }
+}
+
+.flex-right {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: center;
+
+    > * {
+        margin-left: 0.25em;
+    }
+}
+
+.flex-stacked {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+
+    > * {
+        margin-bottom: 0.1em;
+    }
+}
+
+.small-button {
+    line-height: 0;
+    width: 100%;
+    font-size: 0.9em;
+}
+
+.section-hide {
+    /* -webkit-filter: blur(5px);
+    -moz-filter: blur(5px);
+    -o-filter: blur(5px);
+    -ms-filter: blur(5px);
+    filter: blur(5px); */
+    visibility: hidden;
+}
+
+.section-hide>textarea {
+    pointer-events: false;
+}
+
+.section {
+    position: relative;
+}
+
+.section-overlay {
+    position: absolute;
+    left: 50%;
+    top: 5px;
+    transform: translate(-50%, 0%);
+    z-index: 100;
+}
+
+.section-unlock {
+    display: inline-block;
+}
+
+.section-content {
+    > :first-child {
+        margin-top: 0;
+    }
+
+    >ol,
+    ul,
+    dl:last-child {
+        margin-bottom: 0;
+
+        >li:last-child {
+            margin-bottom: 0.5em;
+        }
+    }
+}
+
+.blue-button {
+    background-color: #42A5F5;
+    border-color: #42A5F5;
+    color: #fff;
+}
+
+.red-button {
+    background: #E53935;
+    border-color: #E53935;
+    color: #fff;
+}
+
+.green-button {
+    background: #2E7D32;
+    border-color: #2E7D32;
+    color: #fff;
+}
+
+.code {
+    font-family: monospace !important;
+}
