@@ -1,0 +1,17 @@
+# macOS
+.DS_Store
+._*
+
+# compiled
+__pycache__/
+bin/
+
+# LaTeX
+*.aux
+*.log
+*.out
+*.synctex.gz
+
+# Website
+.venv/
+site/
