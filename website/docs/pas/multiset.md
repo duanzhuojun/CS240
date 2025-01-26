@@ -1,5 +1,3 @@
-TODO
-
 ## Introduction
 
 The Java collections framework provides interfaces corresponding to
@@ -39,11 +37,11 @@ should compile and execute:
 
 ```java
     Multiset<Character> chars = new Multiset<>();
-    
+
     chars.add('a');
     chars.add('b', 3);
     chars.add('a');
-    
+
     System.out.println(chars); // prints "[a x 2, b x 3]"
 ```
 
@@ -58,7 +56,7 @@ There is nothing to submit for Part 1.
 For this part of the project you will build a simple utility class
 that makes use of your generic multiset. Complete the following dice
 rolling class so that the methods conform to the provided Javadoc
-comments: 
+comments:
 
 * [`Roller.java`](code/Roller.java)
 
@@ -128,10 +126,9 @@ interface expresses the methods that are associated with the List ADT.
 The various abstract classes provide default implementations for some
 methods to simplify the implementation of the concrete classes.
 
-<img src="images/list.svg" alt="List UML" style="width: 500px; display: block;
-    margin-left: auto;
-    margin-right: auto">
-	
+![List UML](multiset\images\list.svg)
+
+
 In this diagram, interfaces are colored gray, abstract classes are
 yellow, and concrete classes are white.
 
@@ -148,7 +145,6 @@ any of the existing classes are implemented.
     margin-left: auto;
     margin-right: auto">
 
-
 Notice that your completed `Multiset` interface must extend the
 `java.util.Collection` interface. The advantage of this is that any
 method anywhere that expects a `Collection` object will now work
@@ -163,7 +159,7 @@ You may use the following implementation of the `hashCode` method:
 ```java
       /**
        * The role of the hashCode method will be addressed later in the semester.
-       * 
+       *
        * @return 1, always 1.
        */
       @Override
@@ -173,9 +169,11 @@ You may use the following implementation of the `hashCode` method:
 ```
 
 All other `Collection` methods must be implemented, including those
-that are described as optional.  Note that the
-`java.util.AbstractCollection` class provides default implementations
-for some of these methods.  You should take advantage of that fact.
+that are described as optional.
+The UML of `Multiset` interface is below for your reference:
+
+![Multiset UML](multiset\images\multiset_uml.png)
+
 
 You may use the following JUnit tests to confirm that your code
 matches the specification.
@@ -189,7 +187,7 @@ matches the specification.
 
 
 
-## Part 4 -  Building a Better Data Structure 
+## Part 4 -  Building a Better Data Structure
 
 The modifications so far have improved the usability of our original
 `Multiset` class, but they have not improved the efficiency. The
@@ -213,15 +211,11 @@ then increment the counter without actually increasing the number of
 objects stored in the `ArrayList`.
 
 For this stage of the project you will create a new implementation of
-the `Multiset` interface named `CounterMultiset`.  Instead of storing
-duplicate objects, this class should store
-[`Pair`](https://w3.cs.jmu.edu/spragunr/CS240/labs/generics/generics.shtml)
-objects representing counters.  The resulting class hierarchy should match
-the following UML:
+the `Multiset` interface named `CounterMultiset`.
+Instead of storing duplicate objects, this class should maintain a single copy of each object paired with a corresponding counter to track its occurrences.
+The resulting class hierarchy should match the following UML:
 
-<img src="images/multiset2.svg" alt="Multiset UML" style="width: 450px; display: block;
-    margin-left: auto;
-    margin-right: auto">
+![complete UML](multiset\images\multiset2.svg)
 
 Once again, you must create the files inside the dashed red line.
 
@@ -244,15 +238,7 @@ You may test your finished implementation using the following JUnit tests:
   comments for overridden methods, as long as the description in the
   superclass or interface provides an adequate description of the methods
   behavior.
-3. Don't forget everything you learned in CS 149 and CS 159!
-    - Code duplication is bad: use helper methods where appropriate.
-	- Code duplication is bad: use abstract superclasses to handle
-      functionality that is the same across multiple sibling
-      classes. For example, Do `ArrayListMultiset` and
-      `CounterMultiset` both need identical `hashCode` methods?
-	- Unnecessary code is bad: Do you need to implement the `addAll`
-      method?  Or can you inherit from `AbstractCollection` to take
-      advantage of an existing implementation?
+3. Instead of storing duplicate objects, this class **must** use a member from **Java Collections Framework** to maintain a single copy of each object along with a counter to track its occurrences. You need to determine the most appropriate Java Collection to effectively associate each unique object with its count (like the Collections lab).
 
 Ignoring the advice above will negatively impact your grade, even if
 your code passes all of the submission tests.
@@ -315,5 +301,3 @@ create much better implementations of this ADT.
 The `Multiset` interface used for this project is based on a similar
 interface included with the the
 [Guava](https://github.com/google/guava) Google Java libraries.
-
-
