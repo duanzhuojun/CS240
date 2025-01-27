@@ -132,46 +132,41 @@ methods to simplify the implementation of the concrete classes.
 
 ``` mermaid
 classDiagram
+direction BT
 
-class java.lang.Iterable~E~ {
+class `java.lang.Iterable&lt;E&gt;` {
     <<Interface>>
 }
 
-class java.util.Collection~E~ {
+class `java.util.Collection&lt;E&gt;` {
     <<Interface>>
 }
 
-class java.util.List~E~ {
+class `java.util.List&lt;E&gt;` {
     <<Interface>>
 }
 
-class java.util.AbstractCollection~E~ {
+class `java.util.AbstractCollection&lt;E&gt;` {
     <<Abstract>>
 }
 
-class java.util.AbstractList~E~ {
+class `java.util.AbstractList&lt;E&gt;` {
     <<Abstract>>
 }
 
-class java.util.AbstractSequentialList~E~ {
+class `java.util.AbstractSequentialList&lt;E&gt;` {
     <<Abstract>>
 }
 
-class java.util.ArrayList~E~ {
-}
 
-class java.util.LinkedList~E~ {
-}
-
-
-java.util.Collection~E~ --|> java.lang.Iterable~E~
-java.util.List~E~ --|> java.util.Collection~E~
-java.util.AbstractList~E~ ..|> java.util.List~E~
-java.util.AbstractCollection~E~ ..|> java.util.Collection~E~
-java.util.AbstractList~E~ --|> java.util.AbstractCollection~E~
-java.util.ArrayList~E~ --|> java.util.AbstractList~E~
-java.util.LinkedList~E~ --|> java.util.AbstractSequentialList~E~
-java.util.AbstractSequentialList~E~ --|> java.util.AbstractList~E~
+`java.util.Collection&lt;E&gt;` --|> `java.lang.Iterable&lt;E&gt;`
+`java.util.List&lt;E&gt;` --|> `java.util.Collection&lt;E&gt;`
+`java.util.AbstractList&lt;E&gt;` ..|> `java.util.List&lt;E&gt;`
+`java.util.AbstractCollection&lt;E&gt;` ..|> `java.util.Collection&lt;E&gt;`
+`java.util.AbstractList&lt;E&gt;` --|> `java.util.AbstractCollection&lt;E&gt;`
+`java.util.ArrayList&lt;E&gt;` --|> `java.util.AbstractList&lt;E&gt;`
+`java.util.LinkedList&lt;E&gt;` --|> `java.util.AbstractSequentialList&lt;E&gt;`
+`java.util.AbstractSequentialList&lt;E&gt;` --|> `java.util.AbstractList&lt;E&gt;`
 ```
 
 ### Multiset Interface
@@ -185,30 +180,25 @@ any of the existing classes are implemented.
 
 ``` mermaid
 classDiagram
+direction BT
 
-class java.lang.Iterable~E~ {
+class `java.lang.Iterable&lt;E&gt;` {
     <<Interface>>
 }
 
-class java.util.Collection~E~ {
+class `java.util.Collection&lt;E&gt;` {
     <<Interface>>
 }
 
-class Multiset~E~ {
+class `Multiset&lt;E&gt;` {
     <<Interface>>
 }
 
-class ArrayListMultiset~E~ {
-}
 
-class CounterMultiset~E~ {
-}
-
-
-java.util.Collection~E~ --|> java.lang.Iterable~E~
-Multiset~E~ -- |> java.util.Collection~E~
-ArrayListMultiset~E~  --|> Multiset~E~
-CounterMultiset~E~ --|> Multiset~E~
+`java.util.Collection&lt;E&gt;` --|> `java.lang.Iterable&lt;E&gt;`
+`Multiset&lt;E&gt;` --|> `java.util.Collection&lt;E&gt;`
+`ArrayListMultiset&lt;E&gt; ` --|> `Multiset&lt;E&gt;`
+`CounterMultiset&lt;E&gt;` --|> `Multiset&lt;E&gt;`
 
 style Multiset stroke:#f00,line:#f00,fill:#ffff33
 style ArrayListMultiset stroke:#f00,line:#f00,fill:#ffff33
