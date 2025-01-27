@@ -68,7 +68,7 @@ The submission tests will make use of a seed value to create
 predictable results, so be careful not to make any extraneous calls to
 the random number generator.
 
-<span style="color:red">Update 1/28</span> There are two
+There are two
 reasonable ways to use  `java.util.Random` to simulate rolling a
 die. For example, to generate a random number in the range 1-6, we
 might do either of the following:
@@ -173,10 +173,6 @@ java.util.ArrayList~E~ --|> java.util.AbstractList~E~
 java.util.LinkedList~E~ --|> java.util.AbstractSequentialList~E~
 java.util.AbstractSequentialList~E~ --|> java.util.AbstractList~E~
 ```
-
-
-In this diagram, interfaces are colored gray, abstract classes are
-yellow, and concrete classes are white.
 
 ### Multiset Interface
 Your goal for this stage of the project is to split the existing
@@ -302,11 +298,7 @@ objects stored in the `ArrayList`.
 For this stage of the project you will create a new implementation of
 the `Multiset` interface named `CounterMultiset`.
 Instead of storing duplicate objects, this class should maintain a single copy of each object paired with a corresponding counter to track its occurrences.
-The resulting class hierarchy should match the following UML:
-
-![complete UML](multiset\images\multiset2.svg)
-
-Once again, you must create the files inside the dashed red line.
+The resulting class hierarchy should align with the provided UML diagram, and you are responsible for creating the files highlighted in yellow.
 
 You may test your finished implementation using the following JUnit tests:
 
