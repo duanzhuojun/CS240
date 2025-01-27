@@ -130,7 +130,49 @@ interface expresses the methods that are associated with the List ADT.
 The various abstract classes provide default implementations for some
 methods to simplify the implementation of the concrete classes.
 
-![List UML](multiset\images\list.svg)
+``` mermaid
+classDiagram
+
+class java.lang.Iterable~E~ {
+    <<Interface>>
+}
+
+class java.util.Collection~E~ {
+    <<Interface>>
+}
+
+class java.util.List~E~ {
+    <<Interface>>
+}
+
+class java.util.AbstractCollection~E~ {
+    <<Abstract>>
+}
+
+class java.util.AbstractList~E~ {
+    <<Abstract>>
+}
+
+class java.util.AbstractSequentialList~E~ {
+    <<Abstract>>
+}
+
+class java.util.ArrayList~E~ {
+}
+
+class java.util.LinkedList~E~ {
+}
+
+
+java.util.Collection~E~ --|> java.lang.Iterable~E~
+java.util.List~E~ --|> java.util.Collection~E~
+java.util.AbstractList~E~ ..|> java.util.List~E~
+java.util.AbstractCollection~E~ ..|> java.util.Collection~E~
+java.util.AbstractList~E~ --|> java.util.AbstractCollection~E~
+java.util.ArrayList~E~ --|> java.util.AbstractList~E~
+java.util.LinkedList~E~ --|> java.util.AbstractSequentialList~E~
+java.util.AbstractSequentialList~E~ --|> java.util.AbstractList~E~
+```
 
 
 In this diagram, interfaces are colored gray, abstract classes are
@@ -145,10 +187,37 @@ enclosed by the dashed red line.  The remaining classes are already
 part of the Java Collections Framework.  You should not change the way
 any of the existing classes are implemented.
 
-<img src="images/multiset1.svg" alt="ArrayListMultiset UML" style="width: 400px; display: block;
-    margin-left: auto;
-    margin-right: auto">
+``` mermaid
+classDiagram
 
+class java.lang.Iterable~E~ {
+    <<Interface>>
+}
+
+class java.util.Collection~E~ {
+    <<Interface>>
+}
+
+class Multiset~E~ {
+    <<Interface>>
+}
+
+class ArrayListMultiset~E~ {
+}
+
+class CounterMultiset~E~ {
+}
+
+
+java.util.Collection~E~ --|> java.lang.Iterable~E~
+Multiset~E~ -- |> java.util.Collection~E~
+ArrayListMultiset~E~  --|> Multiset~E~
+CounterMultiset~E~ --|> Multiset~E~
+
+style Multiset stroke:#f00,line:#f00,fill:#ffff33
+style ArrayListMultiset stroke:#f00,line:#f00,fill:#ffff33
+style CounterMultiset stroke:#f00,line:#f00,fill:#ffff33
+```
 Notice that your completed `Multiset` interface must extend the
 `java.util.Collection` interface. The advantage of this is that any
 method anywhere that expects a `Collection` object will now work
@@ -176,7 +245,6 @@ All other `Collection` methods must be implemented, including those
 that are described as optional.
 The UML of `Multiset` interface is below for your reference:
 
-![Multiset UML](multiset\images\multiset_uml.png)
 
 ``` mermaid
 classDiagram
