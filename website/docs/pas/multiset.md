@@ -24,6 +24,10 @@ the provided code before attempting to implement the rest of the project.
 The project stages below should be completed in order. Each part builds on
 the work completed in the earlier stages.
 
+!!! note
+
+    The provided start code related to this PA have the package declaration `package pas.multiset;`. This means that the files should be placed in a directory named `multiset` inside a directory named `pas` inside your source/project directory.
+
 
 ## Part 1 - Generics
 
@@ -173,6 +177,23 @@ that are described as optional.
 The UML of `Multiset` interface is below for your reference:
 
 ![Multiset UML](multiset\images\multiset_uml.png)
+
+``` mermaid
+classDiagram
+interface Multiset {
+    +add(item: E): boolean$
+    +add(item: E, occurances: int): int$
+    +clear()$
+    +contains(item: Object): boolean$
+    +getCount(item: Object): int$
+    +equals(other: Object): boolean$
+    +iterator(): Iterator<E>$
+    +remove(item: Object): boolean$
+    +size(): int$
+    +toString(): String$
+
+}
+```
 
 
 You may use the following JUnit tests to confirm that your code
