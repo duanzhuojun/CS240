@@ -188,10 +188,10 @@ class Multiset {
     +contains(item: Object) boolean
     +getCount(item: Object) int
     +equals(other: Object) boolean
-    +iterator(): Iterator&lt;E&gt;
+    +iterator() Iterator&lt;E&gt;
     +remove(item: Object) boolean
-    +size(): int
-    +toString(): String
+    +size() int
+    +toString() String
 }
 ```
 
