@@ -180,18 +180,18 @@ The UML of `Multiset` interface is below for your reference:
 
 ``` mermaid
 classDiagram
-interface Multiset {
-    +add(item: E): boolean$
-    +add(item: E, occurances: int): int$
-    +clear()$
-    +contains(item: Object): boolean$
-    +getCount(item: Object): int$
-    +equals(other: Object): boolean$
-    +iterator(): Iterator<E>$
-    +remove(item: Object): boolean$
-    +size(): int$
-    +toString(): String$
-
+class Multiset {
+    <<Interface>>
+    +add(item: E) boolean
+    +add(item: E, occurances: int) int
+    +clear()
+    +contains(item: Object) boolean
+    +getCount(item: Object) int
+    +equals(other: Object) boolean
+    +iterator(): Iterator&lt;E&gt;
+    +remove(item: Object) boolean
+    +size(): int
+    +toString(): String
 }
 ```
 
