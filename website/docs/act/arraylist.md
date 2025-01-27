@@ -98,6 +98,7 @@ If a section is hidden behind a "Continue" button, you should make sure that you
 <!-- SECTION_START -->
 
 7. Next, implement the remaining methods in `MyArrayList`. Use your **psuedocode** to guide you!
+    * `int size()`
     * `void remove(int index)`
     * `boolean contains(E e)`
 
@@ -132,6 +133,16 @@ If a section is hidden behind a "Continue" button, you should make sure that you
             }
 
             @Override
+            public void clear() {
+                this.size = 0;
+            }
+
+            @Override
+            public int size() {
+                return this.size;
+            }
+
+            @Override
             public void remove(int index) {
                 for (int i = index; i < this.size - 1; i++) {
                     this.data[i] = this.data[i + 1];
@@ -147,16 +158,6 @@ If a section is hidden behind a "Continue" button, you should make sure that you
                     }
                 }
                 return false;
-            }
-
-            @Override
-            public void clear() {
-                this.size = 0;
-            }
-
-            @Override
-            public int size() {
-                return this.size;
             }
         }
         ```

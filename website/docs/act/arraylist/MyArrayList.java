@@ -32,7 +32,7 @@ public class MyArrayList<E> implements SimpleList<E> {
 
   @Override
   public int size() {
-    return this.size;
+    return 0; // TODO
   }
 
   @Override
