@@ -9,6 +9,7 @@ nav:
   - Activities:
     - act/fundamentals.md
     - act/undobox.md
+    - act/arraylist.md
   - Labs:
     - lab/collections.md
   - Assignments:

@@ -6,7 +6,7 @@
 * Write and use inner classes to encapsulate implementation details
 * Analyze the performance of different methods
 
-**Time to Complete:** 45 minutes
+**Time to Complete:** 40-50 minutes
 
 **Submission:** Submit individual PDF to Canvas
 
@@ -28,6 +28,15 @@ If a section is hidden behind a "Continue" button, you should make sure that you
 {{ question("<b>Your Name(s):</b>") }}
 
 ---
+
+## Part 0: Pseudocode
+
+(10 minutes)
+
+Start by writing pseudocode for the unfinished methods in `MyArrayList`: [WS_MyArrayList.pdf](arraylist/WS_MyArrayList.pdf).
+
+??? solution
+    [WS_MyArrayList_Solution.pdf](arraylist/WS_MyArrayList_Solution.pdf)
 
 ## Part 1: Implement MyArrayList
 
@@ -98,6 +107,7 @@ If a section is hidden behind a "Continue" button, you should make sure that you
 <!-- SECTION_START -->
 
 7. Next, implement the remaining methods in `MyArrayList`. Use your **psuedocode** to guide you!
+    * `int size()`
     * `void remove(int index)`
     * `boolean contains(E e)`
 
@@ -132,6 +142,16 @@ If a section is hidden behind a "Continue" button, you should make sure that you
             }
 
             @Override
+            public void clear() {
+                this.size = 0;
+            }
+
+            @Override
+            public int size() {
+                return this.size;
+            }
+
+            @Override
             public void remove(int index) {
                 for (int i = index; i < this.size - 1; i++) {
                     this.data[i] = this.data[i + 1];
@@ -147,16 +167,6 @@ If a section is hidden behind a "Continue" button, you should make sure that you
                     }
                 }
                 return false;
-            }
-
-            @Override
-            public void clear() {
-                this.size = 0;
-            }
-
-            @Override
-            public int size() {
-                return this.size;
             }
         }
         ```
@@ -332,7 +342,7 @@ If a section is hidden behind a "Continue" button, you should make sure that you
 
 ## Part 3: Performance Analysis
 
-(15 minutes)
+(10 minutes)
 
 <!-- SECTION_START -->
 
