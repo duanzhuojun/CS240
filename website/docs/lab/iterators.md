@@ -1,4 +1,4 @@
-# Practicing Iterator/Iterable Implementation
+# Lab 2: Practicing Iterator/Iterable Implementation
 
 In this lab, you will review and create three iterators and submit
 the assignment through Gradescope.
