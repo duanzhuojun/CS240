@@ -14,22 +14,42 @@ word in the document.  Such distributions of word frequencies can be
 useful for problems like authorship detection and topic
 classification.
 
+==The project stages below should be completed in order. Each part builds on
+the work completed in the earlier stages.==
+
+## Starter Code
+
 For this project, you will be making several modifications to the
-following Multiset implementation. These modifications will improve the
+following Multiset implementation.
+
+* [**Multiset.java**](code/Multiset.java)
+
+These modifications will improve the
 usability and efficiency of this collection. Make sure you understand
 the provided code before attempting to implement the rest of the project.
 
-[Multiset.java](code/Multiset.java)
-
-The project stages below should be completed in order. Each part builds on
-the work completed in the earlier stages.
-
 !!! note
-
     The provided start code related to this PA have the package declaration `package pas.multiset;`. This means that the files should be placed in a directory named `multiset` inside a directory named `pas` inside your source/project directory.
 
+    You can reference the [setup guide](../misc/setup.md) for a refresher on how to setup your projects and packages.
 
-## Part 1 - Generics
+## Part A: Getting Acquainted with Multiset
+
+*(10% of the final grade)*
+
+The goal of Part A is to understand the provided `Multiset` class and learn how to use it.
+
+This part is designed as a combined review of CS159 coding concepts and generics. The majority of the work is in Part B.
+
+!!! hint "Need Help?"
+    If you're struggling with Part A, we recommend reviewing the basics of coding in Java and generics:
+
+    * [W3Schools Java Tutorial](https://www.w3schools.com/JAVA/default.asp)
+    * [Oracle Generics Tutorial](https://docs.oracle.com/javase/tutorial/java/generics/index.html)
+
+Follow the steps below to complete Part A:
+
+### 1. Make Multiset Generic
 
 Your first task is to modify the provided `Multiset` class so that it makes
 appropriate use of generics.  The functionality should be unchanged,
@@ -52,189 +72,159 @@ should compile and execute:
 You should test your updated class by creating a test driver or some
 simple JUnit tests.
 
-
-There is nothing to submit for Part 1.
-
-## Part 2 - Multiset Application
+### 2. Complete the Roller Application
 
 For this part of the project you will build a simple utility class
 that makes use of your generic multiset. Complete the following dice
 rolling class so that the methods conform to the provided Javadoc
 comments:
 
-* [`Roller.java`](code/Roller.java)
+* [**Roller.java**](code/Roller.java)
 
-The submission tests will make use of a seed value to create
-predictable results, so be careful not to make any extraneous calls to
-the random number generator.
-
-There are two
-reasonable ways to use  `java.util.Random` to simulate rolling a
-die. For example, to generate a random number in the range 1-6, we
-might do either of the following:
-```java
-int result = rand.nextInt(6) + 1; // Do this!
-```
-```java
-int result = rand.nextInt(1, 7);  // Not this.
-```
-Both are correct, but they will not give the same sequence of values
-given the same seed. **The autograder will test your code under the
-assumption that you have implemented dice rolling using the
-single-argument version of the `nextInt` method.**
-
+You will need to implement the `multiRoll` and `plotRolls` methods.
 
 The following example illustrates the required format for the output
-of the `plotRolls` method.  In this example the call was
-`roller.plotRolls(1000, 3, 6, 10)` and the seed value was 10.
+of the `plotRolls` method. This code:
 
-```bash
-Rolling 3d6 1000 Times
-3 (0.40%)   :
-4 (1.60%)   :#
-5 (3.10%)   :###
-6 (4.70%)   :####
-7 (7.50%)   :#######
-8 (8.00%)   :########
-9 (12.10%)  :############
-10 (12.60%) :############
-11 (13.90%) :#############
-12 (11.50%) :###########
-13 (9.10%)  :#########
-14 (7.20%)  :#######
-15 (4.30%)  :####
-16 (2.30%)  :##
-17 (1.40%)  :#
-18 (0.30%)  :
+```java
+Roller roller = new Roller(10);
+roller.plotRolls(1000, 3, 6, 10);
 ```
-Notice that the percentages are reported to two decimal places and
-that the labels for each row are left-justified within a field of
-length 12.
 
-Once you have completed Part 2, submit `Roller.java` and your updated
-`Multiset.java` to Gradescope.
+would result in:
 
-## Part 3 - Interfaces
+```
+Rolling 3d6 1000 Times
+3  :
+4  :#
+5  :###
+6  :####
+7  :#######
+8  :########
+9  :############
+10 :############
+11 :#############
+12 :###########
+13 :#########
+14 :#######
+15 :####
+16 :##
+17 :#
+18 :
+```
+Note how the output is formatted. You have each possible sum, left-aligned with a width of 2, followed by a space and a colon. Then, you have a number of `#` characters representing the number of times that sum was rolled.
 
-### ADT vs Data Structure
+In the example, because the scale argument is set to 10, each `#` represents 10 outcomes, rounding down. So there were between 10-19 rolls with a sum of 4, since there is one `#` character.
+
+You may want to review the [String.format()](https://www.w3schools.com/java/ref_string_format.asp) and [printf()](https://www.w3schools.com/java/ref_output_printf.asp) methods to help with formatting the output.
+
+### Part A Submission
+
+Submit `Roller.java` and your updated `Multiset.java` to Gradescope.
+
+## Part B: Improving the Multiset Implementation
+
+*(70% of the final grade)*
+
 At this point, your Multiset collection is type-safe, but it violates
 the principle of separating implementation from interface.  The [Java
 Collections
 Framework](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/doc-files/coll-overview.html)
 provides some nice examples of putting this principle into action.
-The UML below shows a small subset of the classes and interfaces
-included in the collections framework.  In this diagram the `List`
-interface expresses the methods that are associated with the List ADT.
-`LinkedList` and `ArrayList` are concrete classes that implement the
-`List` interface, each using a different underlying data structure.
-The various abstract classes provide default implementations for some
-methods to simplify the implementation of the concrete classes.
 
-``` mermaid
-classDiagram
-direction BT
+??? note "Learn more: ADT vs. Data Structure"
+    The UML below shows a small subset of the classes and interfaces
+    included in the collections framework.  In this diagram the `List`
+    interface expresses the methods that are associated with the List ADT.
+    `LinkedList` and `ArrayList` are concrete classes that implement the
+    `List` interface, each using a different underlying data structure.
+    The various abstract classes provide default implementations for some
+    methods to simplify the implementation of the concrete classes.
 
-class `java.lang.Iterable&lt;E&gt;` {
-    <<Interface>>
-}
+    ``` mermaid
+    classDiagram
+    direction BT
 
-class `java.util.Collection&lt;E&gt;` {
-    <<Interface>>
-}
+    class `java.lang.Iterable&lt;E&gt;` {
+        <<Interface>>
+    }
 
-class `java.util.List&lt;E&gt;` {
-    <<Interface>>
-}
+    class `java.util.Collection&lt;E&gt;` {
+        <<Interface>>
+    }
 
-class `java.util.AbstractCollection&lt;E&gt;` {
-    <<Abstract>>
-}
+    class `java.util.List&lt;E&gt;` {
+        <<Interface>>
+    }
 
-class `java.util.AbstractList&lt;E&gt;` {
-    <<Abstract>>
-}
+    class `java.util.AbstractCollection&lt;E&gt;` {
+        <<Abstract>>
+    }
 
-class `java.util.AbstractSequentialList&lt;E&gt;` {
-    <<Abstract>>
-}
+    class `java.util.AbstractList&lt;E&gt;` {
+        <<Abstract>>
+    }
+
+    class `java.util.AbstractSequentialList&lt;E&gt;` {
+        <<Abstract>>
+    }
 
 
-`java.util.Collection&lt;E&gt;` --|> `java.lang.Iterable&lt;E&gt;`
-`java.util.List&lt;E&gt;` --|> `java.util.Collection&lt;E&gt;`
-`java.util.AbstractList&lt;E&gt;` ..|> `java.util.List&lt;E&gt;`
-`java.util.AbstractCollection&lt;E&gt;` ..|> `java.util.Collection&lt;E&gt;`
-`java.util.AbstractList&lt;E&gt;` --|> `java.util.AbstractCollection&lt;E&gt;`
-`java.util.ArrayList&lt;E&gt;` --|> `java.util.AbstractList&lt;E&gt;`
-`java.util.LinkedList&lt;E&gt;` --|> `java.util.AbstractSequentialList&lt;E&gt;`
-`java.util.AbstractSequentialList&lt;E&gt;` --|> `java.util.AbstractList&lt;E&gt;`
-```
+    `java.util.Collection&lt;E&gt;` --|> `java.lang.Iterable&lt;E&gt;`
+    `java.util.List&lt;E&gt;` --|> `java.util.Collection&lt;E&gt;`
+    `java.util.AbstractList&lt;E&gt;` ..|> `java.util.List&lt;E&gt;`
+    `java.util.AbstractCollection&lt;E&gt;` ..|> `java.util.Collection&lt;E&gt;`
+    `java.util.AbstractList&lt;E&gt;` --|> `java.util.AbstractCollection&lt;E&gt;`
+    `java.util.ArrayList&lt;E&gt;` --|> `java.util.AbstractList&lt;E&gt;`
+    `java.util.LinkedList&lt;E&gt;` --|> `java.util.AbstractSequentialList&lt;E&gt;`
+    `java.util.AbstractSequentialList&lt;E&gt;` --|> `java.util.AbstractList&lt;E&gt;`
+    ```
 
-### Multiset Interface
+### 1. Create Multiset Interface
+
 Your goal for this stage of the project is to split the existing
 `Multiset` class into an interface named `Multiset` and a concrete
-implementation named `ArrayListMultiset`.  Your finished code should
-conform to the UML diagram below.  The entities you need to create are
-enclosed by the dashed red line.  The remaining classes are already
-part of the Java Collections Framework.  You should not change the way
-any of the existing classes are implemented.
+implementation named `ArrayListMultiset`.
 
-``` mermaid
+Your finished code should conform to the UML diagram below. Classes in gray and with a dashed line are built-in and should not be implemented or modified.
+
+```mermaid
 classDiagram
 direction BT
 
-class `java.lang.Iterable&lt;E&gt;` {
+class Iterable["java.lang.Iterable&lt;E&gt;"] {
     <<Interface>>
 }
 
-class `java.util.Collection&lt;E&gt;` {
+class Collection["java.util.Collection&lt;E&gt;"] {
     <<Interface>>
 }
 
-class `Multiset&lt;E&gt;` {
+class Multiset["Multiset&lt;E&gt;"] {
     <<Interface>>
 }
 
 
-`java.util.Collection&lt;E&gt;` --|> `java.lang.Iterable&lt;E&gt;`
-`Multiset&lt;E&gt;` --|> `java.util.Collection&lt;E&gt;`
-`ArrayListMultiset&lt;E&gt; ` --|> `Multiset&lt;E&gt;`
-`CounterMultiset&lt;E&gt;` --|> `Multiset&lt;E&gt;`
+Collection --|> Iterable
+Multiset --|> Collection
+`ArrayListMultiset&lt;E&gt;` ..|> Multiset
 
-style Multiset stroke:#f00,line:#f00,fill:#ffff33
-style ArrayListMultiset stroke:#f00,line:#f00,fill:#ffff33
-style CounterMultiset stroke:#f00,line:#f00,fill:#ffff33
+style Iterable fill:#eeea,stroke:#f66,stroke-width:2px,color:#000,stroke-dasharray: 5 5
+style Collection fill:#eeea,stroke:#f66,stroke-width:2px,color:#000,stroke-dasharray: 5 5
 ```
-Notice that your completed `Multiset` interface must extend the
+Notice that your completed `Multiset` interface must **extend** the
 `java.util.Collection` interface. The advantage of this is that any
 method anywhere that expects a `Collection` object will now work
-correctly when passed a `Multiset`.  The challenge is that the
+correctly when passed a `Multiset`. The challenge is that the
 `Collection` interface requires several methods that are not included
 in the provided `Multiset` class.
 
-The optional methods `removeAll` and `retainAll` must return an
-`UnsupportedOperationException`.
+You should start by ==renaming== the existing `Multiset` class to `ArrayListMultiset` and then create a new interface named `Multiset`.
 
-You may use the following implementation of the `hashCode` method:
-```java
-      /**
-       * The role of the hashCode method will be addressed later in the semester.
-       *
-       * @return 1, always 1.
-       */
-      @Override
-      public int hashCode() {
-        return 1;
-      }
-```
-
-All other `Collection` methods must be implemented, including those
-that are described as optional.
-The UML of `Multiset` interface is below for your reference:
-
-
+The UML of the `Multiset` interface is below for your reference:
 ``` mermaid
 classDiagram
-class Multiset {
+class Multiset["Multiset&lt;E&gt;"] {
     <<Interface>>
     +add(item: E) boolean
     +add(item: E, occurances: int) int
@@ -249,20 +239,24 @@ class Multiset {
 }
 ```
 
+You can move the Javadoc comments from the `ArrayListMultiset` class to the `Multiset` interface.
+
+### 2. Implementing the ArrayListMultiset
+
+The `ArrayListMultiset` class should **implement** the `Multiset` interface.
+
+Make sure you use `@Override` annotations in the `ArrayListMultiset` class to ensure that you are correctly overriding the methods from the `Multiset` interface. This also means that you don't need to provide Javadoc comments for any overridden methods.
+
+In `ArrayListMultiset`, you must also implement any other required `Collection` methods, including those
+that are described as optional, with the exception of `removeAll` and `retainAll`. <u>These must return an
+`UnsupportedOperationException` instead.</u>
 
 You may use the following JUnit tests to confirm that your code
 matches the specification.
 
-* [MultisetTest.java](code/MultisetTest.java) - This abstract class defines
-  testing methods for each of the methods included in the `Multiset`
-  interface.  *Any* correct implementation should pass these tests.
-* [ArrayListMultisetTest.java](code/ArrayListMultisetTest.java) - Subclass
-  of `MultisetTest` that can be used to test your `ArrayListMultiset`
-  implementation.
+* [**ArrayListMultisetTest.java**](code/ArrayListMultisetTest.java)
 
-
-
-## Part 4 -  Building a Better Data Structure
+### 3. Creating a Better Multiset Implementation
 
 The modifications so far have improved the usability of our original
 `Multiset` class, but they have not improved the efficiency. The
@@ -286,18 +280,43 @@ then increment the counter without actually increasing the number of
 objects stored in the `ArrayList`.
 
 For this stage of the project you will create a new implementation of
-the `Multiset` interface named `CounterMultiset`.
-Instead of storing duplicate objects, this class should maintain a single copy of each object paired with a corresponding counter to track its occurrences.
-The resulting class hierarchy should align with the provided UML diagram, and you are responsible for creating the files highlighted in yellow.
+the `Multiset` interface named `CounterMultiset`. Instead of storing duplicate objects, this class should maintain a single copy of each object but paired with a count of the number of occurrences.
 
-You may test your finished implementation using the following JUnit tests:
+The resulting class hierarchy should align with the provided UML diagram:
 
-* [CounterMultisetTest.java](code/CounterMultisetTest.java) - Subclass of `MultisetTest`.
+```mermaid
+classDiagram
+direction BT
 
-### Implementation Tips
+class Iterable["java.lang.Iterable&lt;E&gt;"] {
+    <<Interface>>
+}
+
+class Collection["java.util.Collection&lt;E&gt;"] {
+    <<Interface>>
+}
+
+class Multiset["Multiset&lt;E&gt;"] {
+    <<Interface>>
+}
+
+
+Collection --|> Iterable
+Multiset --|> Collection
+`ArrayListMultiset&lt;E&gt;` ..|> Multiset
+`CounterMultiset&lt;E&gt;` ..|> Multiset
+
+style Iterable fill:#eeea,stroke:#f66,stroke-width:2px,color:#000,stroke-dasharray: 5 5
+style Collection fill:#eeea,stroke:#f66,stroke-width:2px,color:#000,stroke-dasharray: 5 5
+
+```
+
+#### Implementation Tips
+
+==Read carefully:==
 
 1. Don't be fooled by the fact that most of the methods in
-  `Multiset.java` are simple one-liners.  This will not be the case
+  `ArrayListMultiset.java` are simple one-liners.  This will not be the case
   for `CounterMultiset.java`.  For example, you will need to create a
   custom `Iterator` class for `CounterMultiset`. You won't be able to
   use the existing iterator of the `ArrayList` class.
@@ -309,23 +328,35 @@ You may test your finished implementation using the following JUnit tests:
   comments for overridden methods, as long as the description in the
   superclass or interface provides an adequate description of the methods
   behavior.
-3. Instead of storing duplicate objects, this class **must** use a member from **Java Collections Framework** to maintain a single copy of each object along with a counter to track its occurrences. You need to determine the most appropriate Java Collection to effectively associate each unique object with its count (like the Collections lab).
+3. Instead of storing duplicate objects, this class **must** use a member from **Java Collections Framework** to maintain a single copy of each object along with a counter to track its occurrences. You need to determine the most appropriate Java Collection to effectively associate each unique object with its count (like the [Collections lab](../lab/collections.md)).
 
-Ignoring the advice above will negatively impact your grade, even if
-your code passes all of the submission tests.
+You may test your finished implementation using the following JUnit tests:
 
-## Part 5 Demonstration Workload
+* [**CounterMultisetTest.java**](code/CounterMultisetTest.java)
+
+Ignoring the advice above will negatively impact your grade, even if your code passes all of the submission tests.
+
+## Part C: Workload Analysis
+
+*(10% of the final grade)*
 
 It was claimed above that the counter implementation is much more
 efficient than the `ArrayList` implementation for the Multiset ADT.
 Strictly speaking, this claim depends on the actual sequence of
-operations performed.  Take a few minutes to think about scenarios
+operations performed.
+
+Take a few minutes to think about scenarios
 where the `CounterMultiset` will have an advantage and scenarios where
 it will not, then complete the following driver class so that it
 conforms to the Javadoc comments.
 
-[WorkloadDriver.java](code/WorkloadDriver.java)
+* [**WorkloadDriver.java**](code/WorkloadDriver.java)
 
+For example, in `counterFriendlyOperations`, you need to set up a scenario where the `CounterMultiset` will be more efficient than the `ArrayListMultiset`. Gradescope will run the method with both implementations and compare the time taken to complete the operation.
+
+### Part B & C Submission
+
+Submit `Multiset.java`, `ArrayListMultiset.java`, `CounterMultiset.java`, and `WorkloadDriver.java` to Gradescope.
 
 ## Submission and Grading
 
@@ -334,19 +365,19 @@ conforms to the Javadoc comments.
 <table border="1" cellpadding="3" cellspacing="0">
 
 <tr>
-<td>Gradescope Functionality Tests for Parts 1 & 2</td><td>10%</td>
+<td>Gradescope Functionality Tests for Part A</td><td>10%</td>
 </tr>
 
 <tr>
-<td>Gradescope Functionality Tests for Parts 3 & 4</td><td>60%</td>
+<td>Gradescope Functionality Tests for Part B</td><td>60%</td>
 </tr>
 
 <tr>
-<td>Gradescope Style Checks for Parts 3 & 4</td><td>10%</td>
+<td>Gradescope Style Checks for Part B</td><td>10%</td>
 </tr>
 
 <tr>
-<td>Gradescope Timing Tests for Part 5</td><td>10%</td>
+<td>Gradescope Timing Tests for Part C</td><td>10%</td>
 </tr>
 
 <tr>
@@ -354,9 +385,6 @@ conforms to the Javadoc comments.
 </tr>
 
 </table>
-
-Submissions that fail *any* functionality tests will receive at most
-75% of the available points for that component of the grade.
 
 ## Looking Ahead
 

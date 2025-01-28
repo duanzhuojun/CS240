@@ -1,3 +1,5 @@
+package pas.multiset;
+
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Iterator;
@@ -5,7 +7,7 @@ import java.util.Iterator;
 /**
  * Multiset collection type for Strings.
  *
- * @author CS 240 Instructors
+ * @author CS 240 Instructors and ???
  * @version V3, 1/2024
  *
  */

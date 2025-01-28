@@ -1,3 +1,5 @@
+package pas.multiset;
+
 import java.util.Random;
 
 /**
@@ -36,7 +38,11 @@ public class Roller {
    * @throws IllegalArgumentException if numDice or numDice are not positive
    */
   public int roll(int numDice, int numSides) {
-    return -1;
+    int sum = 0;
+    for (int i = 0; i < numDice; i++) {
+      sum += rand.nextInt(numSides) + 1; // For each die, roll and add to sum
+    }
+    return sum;
   }
 
   /**
@@ -50,7 +56,7 @@ public class Roller {
    * @throws IllegalArgumentException if numTrials, numDice, or numSides are not positive
    */
   public Multiset<Integer> multiRoll(int numTrials, int numDice, int numSides) {
-    return null;
+    return null; // TODO
   }
 
   /**
@@ -65,7 +71,7 @@ public class Roller {
    * @throws IllegalArgumentException in the case of any non-positive argument
    */
   public void plotRolls(int numTrials, int numDice, int numSides, int scale) {
-
+    // TODO
   }
 
 
