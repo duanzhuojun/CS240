@@ -1,4 +1,4 @@
-<gradescope_autograder type="gradingtier">
+<gradescope_autograder type="gradingtier" tweak_script_url="https://w3.cs.jmu.edu/wangid/misc/fix_packages.py">
  
 
   <criteria>
