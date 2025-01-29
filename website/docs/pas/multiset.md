@@ -124,7 +124,7 @@ Submit `Roller.java` and your updated `Multiset.java` to Gradescope.
 
 ## Part B: Improving the Multiset Implementation
 
-*(70% of the final grade)*
+*(60% of the final grade)*
 
 At this point, your Multiset collection is type-safe, but it violates
 the principle of separating implementation from interface.  The [Java
