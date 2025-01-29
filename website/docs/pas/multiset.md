@@ -122,6 +122,8 @@ You may want to review the [String.format()](https://www.w3schools.com/java/ref_
 
 Submit `Roller.java` and your updated `Multiset.java` to Gradescope.
 
+You must pass all style checks for the autograder to run.
+
 ## Part B: Improving the Multiset Implementation
 
 *(60% of the final grade)*
