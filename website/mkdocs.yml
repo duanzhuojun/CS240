@@ -14,7 +14,7 @@ nav:
     - lab/collections.md
     - lab/iterators.md
   - Assignments:
-    - pas/
+    - "PA 1: Multiset": pas/multiset.md
   - Resources:
     - resources.md
     - misc/setup.md
