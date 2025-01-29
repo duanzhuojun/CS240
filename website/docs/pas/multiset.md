@@ -386,15 +386,6 @@ Submit `Multiset.java`, `ArrayListMultiset.java`, `CounterMultiset.java`, and `W
 
 </table>
 
-## Looking Ahead
-
-The counter-based Multiset that you developed is, in
-general, much more efficient than the terrible implementation we
-provided. This raises the question of whether it is possible to
-develop an even *more* efficient implementation.  It is.  We'll see
-several data structures later in the semester that could be used to
-create much better implementations of this ADT.
-
 ## Acknowledgments
 
 The `Multiset` interface used for this project is based on a similar
