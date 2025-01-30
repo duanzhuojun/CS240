@@ -81,7 +81,7 @@ comments:
 
 * [**Roller.java**](code/Roller.java)
 
-You will need to implement the `multiRoll` and `plotRolls` methods.
+You will need to implement the `multiRoll` and `plotRolls` methods. You will also need to modify `roll` to throw the appropriate exceptions.
 
 The following example illustrates the required format for the output
 of the `plotRolls` method. This code:
