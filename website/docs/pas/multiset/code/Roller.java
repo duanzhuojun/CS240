@@ -38,6 +38,8 @@ public class Roller {
    * @throws IllegalArgumentException if numDice or numDice are not positive
    */
   public int roll(int numDice, int numSides) {
+    // TODO
+    
     int sum = 0;
     for (int i = 0; i < numDice; i++) {
       sum += rand.nextInt(numSides) + 1; // For each die, roll and add to sum
