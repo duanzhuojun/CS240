@@ -6,7 +6,7 @@ import edu.jmu.cs.gradingtier.unittests.junit.Grading;
 public class WorkloadDriverTest {
 
   @Test
-  @Grading(points = "10")
+  @Grading(points = "10%")
   public void counterFriendlyTest() {
     ArrayListMultiset<Integer> arrayListSet = new ArrayListMultiset<>();
     CounterMultiset<Integer> counterSet = new CounterMultiset<>();
