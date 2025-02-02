@@ -94,7 +94,7 @@ roller.plotRolls(1000, 3, 6, 10);
 would result in:
 
 ```
-Rolling 3d6 1000 Times
+Rolling 3d6 1000 times
 3  :
 4  :#
 5  :###
