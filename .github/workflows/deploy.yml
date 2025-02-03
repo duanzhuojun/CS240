@@ -1,0 +1,31 @@
+name: Build and Deploy Course Site
+on:
+  push:
+    paths:
+      - website/**
+      - .github/workflows/deploy.yml
+jobs:
+  deploy:
+    runs-on: w3-websites
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Setup Python 3.x
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Weekly cache_id
+        run: echo "cache_id=$(date --utc '+%V')" >> $GITHUB_ENV
+      - name: Cache dependencies
+        uses: actions/cache@v4
+        with:
+          key: mkdocs-material-${{ env.cache_id }}
+          path: ~/.cache
+          restore-keys: |
+            mkdocs-material-
+      - name: Install MkDocs
+        run: pip install -r ./website/requirements.txt
+      - name: Build public site
+        run: cd website && mkdocs build
+      - name: Deploy via rsync
+        run: rsync -vcaO --chmod=D2775,F664 --delete ./website/site/ /data/www/cs240/sp25/

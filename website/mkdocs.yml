@@ -1,5 +1,5 @@
 site_name: "CS 240: Algorithms and Data Structures (Spring 2025)"
-site_url: https://w3.cs.jmu.edu/wangid/cs240/sp25/
+site_url: https://w3.cs.jmu.edu/cs240/sp25/
 copyright: Copyright &copy; 2025 JMU CS Instructors
 nav:
   - Home: index.md
