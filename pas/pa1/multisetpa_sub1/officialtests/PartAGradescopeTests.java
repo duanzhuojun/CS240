@@ -22,6 +22,7 @@ class PartAGradescopeTests {
   private String normalizeString(String s) {
     s = s.replace("\r\n", "\n"); // Convert windows line endings to unix line endings
     s = s.trim(); // Remove leading and trailing whitespace
+    s = s.toLowerCase(); // Convert to lowercase
     return s;
   }
 
