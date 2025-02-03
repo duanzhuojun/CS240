@@ -1,3 +1,5 @@
+package pas.multiset;
+
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
@@ -23,6 +25,12 @@ public class CounterMultiset<E> extends java.util.AbstractCollection<E> implemen
   public CounterMultiset() {
     counters = new HashMap<>();
     size = 0;
+  }
+
+  @Override
+  public boolean add(E item) {
+    add(item, 1);
+    return true;
   }
 
   // /**
@@ -80,11 +88,13 @@ public class CounterMultiset<E> extends java.util.AbstractCollection<E> implemen
   // inherited froM AbstractCollection, which would use the iterator. This is much
   // more efficient since it doesn't require iterating over repeats.
   // ------------------------------------------------------------
+  @SuppressWarnings("unchecked")
   @Override
   public boolean contains(Object item) {
     return this.counters.containsKey((E) item);
   }
 
+  @SuppressWarnings("unchecked")
   @Override
   public int getCount(Object item) {
     if (this.counters.containsKey((E) item)) {

@@ -1,4 +1,7 @@
+package pas.multiset;
+
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Set;
@@ -12,7 +15,7 @@ import java.util.Set;
  * @version V2, 02/2023
  *
  */
-public class ArrayListMultiset<E> extends AbstractMultiset<E> {
+public class ArrayListMultiset<E> extends java.util.AbstractCollection<E> implements Multiset<E> {
 
   private ArrayList<E> elements;
 
@@ -24,6 +27,12 @@ public class ArrayListMultiset<E> extends AbstractMultiset<E> {
   }
 
   @Override
+  public boolean add(E item) {
+    add(item, 1);
+    return true;
+  }
+
+  @Override
   public int add(E item, int occurances) {
     int num = getCount(item);
     for (int i = 0; i < occurances; i++) {
@@ -31,7 +40,7 @@ public class ArrayListMultiset<E> extends AbstractMultiset<E> {
     }
     return num;
   }
-  
+
   @Override
   public void clear() {
     elements.clear();
@@ -106,6 +115,33 @@ public class ArrayListMultiset<E> extends AbstractMultiset<E> {
     }
     return result + "]";
   }
+
+  /**
+   * removeAll is not supported by Multisets.
+   */
+  @Override
+  public boolean removeAll(Collection<?> collection) {
+    throw new UnsupportedOperationException();
+  }
+
+  /**
+   * retainAll is not supported by Multisets.
+   */
+  @Override
+  public boolean retainAll(Collection<?> collection) {
+    throw new UnsupportedOperationException();
+  }
+
+  /**
+   * The role of the hashCode method will be addressed later in the semester.
+   *
+   * @return 1, always 1.
+   */
+  @Override
+  public int hashCode() {
+    return 1;
+  }
+
 
 
 }

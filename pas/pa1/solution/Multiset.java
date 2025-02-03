@@ -1,3 +1,5 @@
+package pas.multiset;
+
 import java.util.Iterator;
 
 /**
