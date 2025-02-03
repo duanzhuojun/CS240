@@ -250,7 +250,7 @@ The `ArrayListMultiset` class should **implement** the `Multiset` interface.
 Make sure you use `@Override` annotations in the `ArrayListMultiset` class to ensure that you are correctly overriding the methods from the `Multiset` interface. This also means that you don't need to provide Javadoc comments for any overridden methods.
 
 In `ArrayListMultiset`, you must also implement any other required `Collection` methods, including those
-that are described as optional, with the exception of (==**Updated 2/3**==):
+that are described as optional, with the exception of (==**Updated 2&sol;3**==):
 
 * `removeAll`
 * `retainAll`
