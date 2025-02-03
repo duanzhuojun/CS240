@@ -250,8 +250,13 @@ The `ArrayListMultiset` class should **implement** the `Multiset` interface.
 Make sure you use `@Override` annotations in the `ArrayListMultiset` class to ensure that you are correctly overriding the methods from the `Multiset` interface. This also means that you don't need to provide Javadoc comments for any overridden methods.
 
 In `ArrayListMultiset`, you must also implement any other required `Collection` methods, including those
-that are described as optional, with the exception of `removeAll` and `retainAll`. <u>These must return an
-`UnsupportedOperationException` instead.</u>
+that are described as optional, with the exception of (==**Updated 2/3**==):
+
+* `removeAll`
+* `retainAll`
+* `toArray` (both versions)
+
+<u>These must return an `UnsupportedOperationException` instead.</u>
 
 You may use the following JUnit tests to confirm that your code
 matches the specification.
@@ -331,6 +336,9 @@ style Collection fill:#eeea,stroke:#f66,stroke-width:2px,color:#000,stroke-dasha
   superclass or interface provides an adequate description of the methods
   behavior.
 3. Instead of storing duplicate objects, this class **must** use a member from **Java Collections Framework** to maintain a single copy of each object along with a counter to track its occurrences. You need to determine the most appropriate Java Collection to effectively associate each unique object with its count (like the [Collections lab](../lab/collections.md)).
+4. (==**Updated 2/3**==) For the `CounterMultiset` iterator, remember, `remove()` removes the **previously** returned item from the collection.
+    * You should keep track of the "current" element you are on AND the last element that `next()` returned.
+    * For example, if your iterator has returned: `a, b, b` and you call `remove()`, the last element returned was `b`, so you should remove one `b` from the collection.
 
 You may test your finished implementation using the following JUnit tests:
 
