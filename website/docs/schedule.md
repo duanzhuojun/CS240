@@ -11,9 +11,11 @@ Week | Date | Topic | Notes
      | 1/23 | Generics & Collections |
    2 | 1/28 | ArrayLists |
      | 1/30 | Programming Iterators |
-   3 | 2/4  | Asymptotic Analysis |
-     | 2/6  | Dynamic Arrays |
-   4 | 2/11 | **NO CLASS** Amortized Analysis Video | **PA 1 Due**
+   3 | 2/4  | Analysis of Algorithms |
+     | 2/5  | **PA 1: Part A Due** | (Wednesday)
+     | 2/6  | More Analysis |
+   4 | 2/11 | **NO CLASS** Dynamic Arrays/Amortized Analysis | (Video Lecture)
+     | 2/12 | **PA 1: Parts B & C Due** | (Wednesday)
      | 2/13 | Linked Lists | 
    5 | 2/18 | Stacks and Queues |
      | 2/20 | Stacks and Queues Lab |
