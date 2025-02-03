@@ -20,7 +20,7 @@ import org.junit.jupiter.api.Test;
  * @version V2, 01/2023
  *
  */
-public abstract class CounterMultisetTest {
+public class CounterMultisetTest {
 
   public <T> Multiset<T> makeMultiset() {
     return new CounterMultiset<T>();
