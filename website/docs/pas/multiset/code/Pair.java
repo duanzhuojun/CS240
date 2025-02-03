@@ -1,5 +1,3 @@
-package labs.pair_duan;
-
 /**
  * Mutable 2-tuple type.
  *

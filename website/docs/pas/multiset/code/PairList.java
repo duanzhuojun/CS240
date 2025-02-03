@@ -1,5 +1,3 @@
-package labs.pair_duan;
-
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 

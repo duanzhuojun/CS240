@@ -339,6 +339,7 @@ style Collection fill:#eeea,stroke:#f66,stroke-width:2px,color:#000,stroke-dasha
 4. (==**Updated 2/3**==) For the `CounterMultiset` iterator, remember, `remove()` removes the **previously** returned item from the collection.
     * You should keep track of the "current" element you are on AND the last element that `next()` returned.
     * For example, if your iterator has returned: `a, b, b` and you call `remove()`, the last element returned was `b`, so you should remove one `b` from the collection.
+    * For an example of how to write an iterator (and remove method), see the [`PairList.java`](multiset/code/PairList.java) and [`Pair.java`](multiset/code/Pair.java) classes.
 
 You may test your finished implementation using the following JUnit tests:
 
