@@ -336,7 +336,7 @@ style Collection fill:#eeea,stroke:#f66,stroke-width:2px,color:#000,stroke-dasha
   superclass or interface provides an adequate description of the methods
   behavior.
 3. Instead of storing duplicate objects, this class **must** use a member from **Java Collections Framework** to maintain a single copy of each object along with a counter to track its occurrences. You need to determine the most appropriate Java Collection to effectively associate each unique object with its count (like the [Collections lab](../lab/collections.md)).
-4. (==**Updated 2/3**==) For the `CounterMultiset` iterator, remember, `remove()` removes the **previously** returned item from the collection.
+4. (==**Updated 2&sol;3**==) For the `CounterMultiset` iterator, remember, `remove()` removes the **previously** returned item from the collection.
     * You should keep track of the "current" element you are on AND the last element that `next()` returned.
     * For example, if your iterator has returned: `a, b, b` and you call `remove()`, the last element returned was `b`, so you should remove one `b` from the collection.
     * For an example of how to write an iterator (and remove method), see the [`PairList.java`](multiset/code/PairList.java) and [`Pair.java`](multiset/code/Pair.java) classes.
