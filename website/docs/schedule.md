@@ -13,7 +13,7 @@ Week | Date | Topic | Notes
      | 1/30 | Programming Iterators |
    3 | 2/4  | Analysis of Algorithms |
      | 2/5  | **PA 1: Part A Due** | (Wednesday)
-     | 2/6  | Asymptotic Analysis |
+     | 2/6  | More Analysis |
    4 | 2/11 | **NO CLASS** Dynamic Arrays/Amortized Analysis | (Video Lecture)
      | 2/12 | **PA 1: Parts B & C Due** | (Wednesday)
      | 2/13 | Linked Lists | 

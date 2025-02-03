@@ -10,6 +10,7 @@ nav:
     - act/fundamentals.md
     - act/undobox.md
     - act/arraylist.md
+    - "Activity 4: Algorithm Analysis": act/analysis.md
   - Labs:
     - lab/collections.md
     - lab/iterators.md
