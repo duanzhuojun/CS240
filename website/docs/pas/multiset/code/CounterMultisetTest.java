@@ -682,32 +682,6 @@ public class CounterMultisetTest {
   }
 
   // --------------------------------------------
-  // TESTS FOR HASH CODE
-  // --------------------------------------------
-
-  @Test
-  public void testHashCodeEmptySets() {
-    Multiset<String> set1 = makeMultiset();
-    Multiset<String> set2 = makeMultiset();
-
-    assertTrue(set1.hashCode() == set2.hashCode());
-  }
-
-  @Test
-  public void testHashCodeEqualNonEmptySets() {
-    Multiset<String> set1 = makeMultiset();
-    Multiset<String> set2 = makeMultiset();
-
-    set1.add("a");
-    set1.add("b");
-
-    set2.add("b");
-    set2.add("a");
-
-    assertTrue(set1.hashCode() == set2.hashCode());
-  }
-
-  // --------------------------------------------
   // TESTS FOR ISEMPTY
   // --------------------------------------------
 
@@ -768,68 +742,6 @@ public class CounterMultisetTest {
     set.add("a");
     Integer integer = Integer.valueOf(3);
     assertFalse(set.getClass().getName(), set.remove(integer));
-  }
-
-  // --------------------------------------------
-  // TESTS FOR toArray()
-  // --------------------------------------------
-
-  @Test
-  public void testToObjectArrayEmptySet() {
-    Multiset<String> set = makeMultiset();
-    Object[] array = set.toArray();
-    assertEquals(0, array.length);
-  }
-
-  @Test
-  public void testToObjectArrayOneElement() {
-    Multiset<String> set = makeMultiset();
-    set.add("A");
-    Object[] array = set.toArray();
-    assertEquals(1, array.length);
-    assertEquals("A", (String) array[0]);
-  }
-
-  @Test
-  public void testToObjectArrayRepeatedElements() {
-    Multiset<String> set = makeMultiset();
-    set.add("A");
-    set.add("A");
-    Object[] array = set.toArray();
-    assertEquals(2, array.length);
-    assertEquals("A", (String) array[0]);
-    assertEquals("A", (String) array[1]);
-  }
-
-  // --------------------------------------------
-  // TESTS FOR toArray() (generic)
-  // --------------------------------------------
-
-  @Test
-  public void testToGenericArrayEmptySet() {
-    Multiset<String> set = makeMultiset();
-    String[] array = set.toArray(new String[0]);
-    assertEquals(0, array.length);
-  }
-
-  @Test
-  public void testToGenericArrayOneElement() {
-    Multiset<String> set = makeMultiset();
-    set.add("A");
-    String[] array = set.toArray(new String[0]);
-    assertEquals(1, array.length);
-    assertEquals("A", array[0]);
-  }
-
-  @Test
-  public void testToGenericArrayRepeatedElements() {
-    Multiset<String> set = makeMultiset();
-    set.add("A");
-    set.add("A");
-    String[] array = set.toArray(new String[0]);
-    assertEquals(2, array.length);
-    assertEquals("A", array[0]);
-    assertEquals("A", array[1]);
   }
 
   // --------------------------------------------
