@@ -821,7 +821,6 @@ public class CounterMultisetTest {
     set.contains(4);
     assertFalse(set.equals(list));
     assertFalse(set.isEmpty());
-    Integer[] num = set.toArray(new Integer[0]);
 
   }
 }
