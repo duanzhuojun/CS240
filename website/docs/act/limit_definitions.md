@@ -6,7 +6,7 @@
 * Use the constants definitions of Big-O, Big-Theta, and Big-Omega to determine if a function is in a given growth class.
 * Use the limit definition of Big-O, Big-Theta, and Big-Omega to determine if a function is in a given growth class.
 
-**Time to Complete:** 30 minutes
+**Time to Complete:** 35 minutes
 
 **To Receive Credit:** attendance or Canvas submission
 
