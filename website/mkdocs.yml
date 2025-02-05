@@ -11,6 +11,7 @@ nav:
     - act/undobox.md
     - act/arraylist.md
     - "Activity 4: Algorithm Analysis": act/algorithm_analysis.md
+    - "Activity 5: Limit Definitions": act/limit_definitions.md
   - Labs:
     - lab/collections.md
     - lab/iterators.md
