@@ -19,4 +19,4 @@ jobs:
       - name: Group permissions
         run: chown -R :cs240 ./website/site && chmod -R g+w ./website/site
       - name: Deploy via rsync
-        run: rsync -vcaO --delete ./website/site/ /data/www/cs240/
+        run: rsync -vcaO --delete ./website/site/ /data/www/cs240/sp25/
