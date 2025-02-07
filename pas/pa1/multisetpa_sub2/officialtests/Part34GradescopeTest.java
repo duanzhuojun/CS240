@@ -6,6 +6,8 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
 
+import edu.jmu.cs.gradingtier.unittests.junit.Grading;
+
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -1388,6 +1390,7 @@ class Part34GradescopeTest {
   // --------------------------------------------
 
   @Test
+  @Grading(points = "1%")
   public void testCounterMultisetIteratorEmptyHasNext() {
     Multiset<String> set1 = makeCounterMultiset();
     Iterator<String> it = set1.iterator();
@@ -1397,6 +1400,7 @@ class Part34GradescopeTest {
   }
 
   @Test
+  @Grading(points = "1%")
   public void testCounterMultisetIteratorEmptyNextException() {
     Multiset<String> set1 = makeCounterMultiset();
     Iterator<String> it = set1.iterator();
@@ -1405,6 +1409,7 @@ class Part34GradescopeTest {
   }
 
   @Test
+  @Grading(points = "1%")
   public void testCounterMultisetIteratorNonEmptyNextException() {
     Multiset<String> set1 = makeCounterMultiset();
     set1.add("a");
@@ -1449,6 +1454,7 @@ class Part34GradescopeTest {
   }
 
   @Test
+  @Grading(points = "2%")
   public void testCounterMultisetIteratorNoRepeats() {
     ArrayList<String> items = new ArrayList<>();
     items.add("a");
@@ -1462,6 +1468,7 @@ class Part34GradescopeTest {
   }
 
   @Test
+  @Grading(points = "2%")
   public void testCounterMultisetIteratorWithRepeatsAndRemovals() {
     ArrayList<String> items = new ArrayList<>();
     items.add("a");
@@ -1490,6 +1497,7 @@ class Part34GradescopeTest {
   // TESTS FOR ITERATOR REMOVE
   // --------------------------------------------
   @Test
+  @Grading(points = "3%")
   public void testCounterMultisetIteratorRemoveToCount1() {
     Multiset<String> set = makeCounterMultiset();
     set.add("a");
@@ -1539,6 +1547,7 @@ class Part34GradescopeTest {
   }
 
   @Test
+  @Grading(points = "3%")
   public void testCounterMultisetIteratorRemoveToCount0() {
     Multiset<String> set = makeCounterMultiset();
     set.add("a");
@@ -1585,6 +1594,7 @@ class Part34GradescopeTest {
   }
 
   @Test
+  @Grading(points = "1%")
   public void testCounterMultisetIteratorDoubleRemoveThrowsIllegalStateException() {
 
     Multiset<String> set = makeCounterMultiset();
@@ -1604,6 +1614,7 @@ class Part34GradescopeTest {
   }
 
   @Test
+  @Grading(points = "1%")
   public void testCounterMultisetIteratorRemoveBeforeNextThrowsIllegalStateException() {
 
     Multiset<String> set = makeCounterMultiset();
