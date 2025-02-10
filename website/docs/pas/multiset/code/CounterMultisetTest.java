@@ -1,9 +1,5 @@
 package pas.multiset;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.fail;
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.util.ArrayList;
@@ -32,7 +28,7 @@ public class CounterMultisetTest {
   @Test
   public void testEmptySizeZero() {
     Multiset<String> set = makeMultiset();
-    assertEquals(set.getClass().getName(), 0, set.size());
+    assertEquals(0, set.size(), set.getClass().getName());
   }
 
   @Test
@@ -41,7 +37,7 @@ public class CounterMultisetTest {
     set.add("a");
     set.add("a");
     set.add("b");
-    assertEquals(set.getClass().getName(), 3, set.size());
+    assertEquals(3, set.size(), set.getClass().getName());
   }
 
   @Test
@@ -50,7 +46,7 @@ public class CounterMultisetTest {
     set.add("a");
     set.add("b");
     set.add("c");
-    assertEquals(set.getClass().getName(), 3, set.size());
+    assertEquals(3, set.size(), set.getClass().getName());
   }
 
   @Test
@@ -61,7 +57,7 @@ public class CounterMultisetTest {
     set.add("a");
     set.add("b");
     set.remove("a");
-    assertEquals(set.getClass().getName(), 2, set.size());
+    assertEquals(2, set.size(), set.getClass().getName());
   }
 
   @Test
@@ -72,7 +68,7 @@ public class CounterMultisetTest {
     set.add("b");
     set.add("c");
     set.remove("a");
-    assertEquals(set.getClass().getName(), 2, set.size());
+    assertEquals(2, set.size(), set.getClass().getName());
   }
 
   // --------------------------------------------
@@ -83,7 +79,7 @@ public class CounterMultisetTest {
     Multiset<String> set = makeMultiset();
     set.add("a");
     set.add("a", 0);
-    assertEquals(set.getClass().getName(), 1, set.size());
+    assertEquals(1, set.size(), set.getClass().getName());
   }
 
   @Test
@@ -91,22 +87,22 @@ public class CounterMultisetTest {
     Multiset<String> set = makeMultiset();
     set.add("a", 4);
     set.add("b", 3);
-    assertEquals(set.getClass().getName(), 4, set.getCount("a"));
-    assertEquals(set.getClass().getName(), 3, set.getCount("b"));
+    assertEquals(4, set.getCount("a"), set.getClass().getName());
+    assertEquals(3, set.getCount("b"), set.getClass().getName());
     set.add("b", 10);
-    assertEquals(set.getClass().getName(), 4, set.getCount("a"));
-    assertEquals(set.getClass().getName(), 13, set.getCount("b"));
-    assertEquals(set.getClass().getName(), 17, set.size());
+    assertEquals(4, set.getCount("a"), set.getClass().getName());
+    assertEquals(13, set.getCount("b"), set.getClass().getName());
+    assertEquals(17, set.size(), set.getClass().getName());
   }
 
   @Test
   public void testAddMultipleCorrectReturnValue() {
     Multiset<String> set = makeMultiset();
-    assertEquals(set.getClass().getName(), 0, set.add("a", 4));
+    assertEquals(0, set.add("a", 4), set.getClass().getName());
     set.add("a");
-    assertEquals(set.getClass().getName(), 5, set.add("a", 3));
-    assertEquals(set.getClass().getName(), 0, set.add("b", 10));
-    assertEquals(set.getClass().getName(), 10, set.add("b", 1));
+    assertEquals(5, set.add("a", 3), set.getClass().getName());
+    assertEquals(0, set.add("b", 10), set.getClass().getName());
+    assertEquals(10, set.add("b", 1), set.getClass().getName());
   }
 
   // --------------------------------------------
@@ -117,22 +113,22 @@ public class CounterMultisetTest {
   public void testContainsSetEmpty() {
     Multiset<String> set = makeMultiset();
 
-    assertFalse(set.getClass().getName(), set.contains("a"));
+    assertFalse(set.contains("a"), set.getClass().getName());
   }
 
   @Test
   public void testContainsTrueOneElement() {
     Multiset<String> set = makeMultiset();
     set.add("a");
-    assertTrue(set.getClass().getName(), set.contains("a"));
+    assertTrue(set.contains("a"), set.getClass().getName());
   }
 
   @Test
   public void testContainsFalseOneElement() {
     Multiset<String> set = makeMultiset();
     set.add("a");
-    assertFalse(set.getClass().getName(), set.contains("tree"));
-    assertFalse(set.getClass().getName(), set.contains("house"));
+    assertFalse(set.contains("tree"), set.getClass().getName());
+    assertFalse(set.contains("house"), set.getClass().getName());
   }
 
   @Test
@@ -143,11 +139,11 @@ public class CounterMultisetTest {
     set.add("c");
     set.add("d");
 
-    assertTrue(set.getClass().getName(), set.contains("a"));
-    assertTrue(set.getClass().getName(), set.contains("b"));
-    assertTrue(set.getClass().getName(), set.contains("c"));
-    assertTrue(set.getClass().getName(), set.contains("d"));
-    assertFalse(set.getClass().getName(), set.contains("q"));
+    assertTrue(set.contains("a"), set.getClass().getName());
+    assertTrue(set.contains("b"), set.getClass().getName());
+    assertTrue(set.contains("c"), set.getClass().getName());
+    assertTrue(set.contains("d"), set.getClass().getName());
+    assertFalse(set.contains("q"), set.getClass().getName());
   }
 
   @Test
@@ -160,10 +156,10 @@ public class CounterMultisetTest {
     set.add("c");
     set.add("c");
 
-    assertTrue(set.getClass().getName(), set.contains("a"));
-    assertTrue(set.getClass().getName(), set.contains("b"));
-    assertTrue(set.getClass().getName(), set.contains("c"));
-    assertFalse(set.getClass().getName(), set.contains("q"));
+    assertTrue(set.contains("a"), set.getClass().getName());
+    assertTrue(set.contains("b"), set.getClass().getName());
+    assertTrue(set.contains("c"), set.getClass().getName());
+    assertFalse(set.contains("q"), set.getClass().getName());
   }
 
   @Test
@@ -178,11 +174,11 @@ public class CounterMultisetTest {
     set.remove("c");
     set.remove("e");
 
-    assertFalse(set.getClass().getName(), set.contains("a"));
-    assertFalse(set.getClass().getName(), set.contains("c"));
-    assertFalse(set.getClass().getName(), set.contains("e"));
-    assertTrue(set.getClass().getName(), set.contains("b"));
-    assertTrue(set.getClass().getName(), set.contains("d"));
+    assertFalse(set.contains("a"), set.getClass().getName());
+    assertFalse(set.contains("c"), set.getClass().getName());
+    assertFalse(set.contains("e"), set.getClass().getName());
+    assertTrue(set.contains("b"), set.getClass().getName());
+    assertTrue(set.contains("d"), set.getClass().getName());
   }
 
   @Test
@@ -198,16 +194,16 @@ public class CounterMultisetTest {
     set.remove("a");
     set.remove("c");
     set.remove("e");
-    assertTrue(set.getClass().getName(), set.contains("a"));
-    assertTrue(set.getClass().getName(), set.contains("c"));
-    assertTrue(set.getClass().getName(), set.contains("e"));
+    assertTrue(set.contains("a"), set.getClass().getName());
+    assertTrue(set.contains("c"), set.getClass().getName());
+    assertTrue(set.contains("e"), set.getClass().getName());
 
     set.remove("a");
     set.remove("c");
     set.remove("e");
-    assertFalse(set.getClass().getName(), set.contains("a"));
-    assertFalse(set.getClass().getName(), set.contains("c"));
-    assertFalse(set.getClass().getName(), set.contains("e"));
+    assertFalse(set.contains("a"), set.getClass().getName());
+    assertFalse(set.contains("c"), set.getClass().getName());
+    assertFalse(set.contains("e"), set.getClass().getName());
 
   }
 
@@ -217,7 +213,7 @@ public class CounterMultisetTest {
     Multiset<String> set = makeMultiset();
     set.add("a");
     Integer integer = Integer.valueOf(3);
-    assertFalse(set.getClass().getName(), set.contains(integer));
+    assertFalse(set.contains(integer), set.getClass().getName());
   }
 
   // --------------------------------------------
@@ -320,7 +316,7 @@ public class CounterMultisetTest {
     Multiset<String> set = makeMultiset();
     set.add("a");
     Integer integer = Integer.valueOf(3);
-    assertEquals(set.getClass().getName(), 0, set.getCount(integer));
+    assertEquals(0, set.getCount(integer), set.getClass().getName());
 
   }
 
@@ -741,7 +737,7 @@ public class CounterMultisetTest {
     Multiset<String> set = makeMultiset();
     set.add("a");
     Integer integer = Integer.valueOf(3);
-    assertFalse(set.getClass().getName(), set.remove(integer));
+    assertFalse(set.remove(integer), set.getClass().getName());
   }
 
   // --------------------------------------------
