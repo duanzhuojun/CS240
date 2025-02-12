@@ -15,6 +15,7 @@ nav:
   - Labs:
     - lab/collections.md
     - lab/iterators.md
+    - "Lab 3: Linked Lists": lab/linkedlists.md
   - Assignments:
     - "PA 1: Multiset": pas/multiset.md
   - Resources:
