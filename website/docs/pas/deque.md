@@ -135,9 +135,9 @@ for the initial step above:
 
 *(10% of the final grade)*
 
-Before you start coding, carefully read this document and review the provided starter code. Ensure you fully understand the assignment expectations. Then, go to Gradescope and complete the Readiness Quiz.
+Before you start coding, carefully read this document and ==review the provided starter code, especially `HybridDeque.java`==. Ensure you fully understand the assignment expectations. Then, go to Gradescope and complete the Readiness Quiz.
 
-The quiz is a simple assessment of your understanding, and you can submit your solution an unlimited number of times before the deadline.
+The quiz is an assessment of your understanding, and you can submit your solution an unlimited number of times before the deadline.
 
 !!! important
 
@@ -153,7 +153,7 @@ involve removing elements from the middle of the collection.
 
 You should look through `HybridDeque.java` to see which methods you need to implement.
 
-Most of these methods should have a $$\Theta(1)$$ time complexity, with the exception of `.equals()`.
+Most of these methods should have a $\Theta(1)$ time complexity, with the exception of `.equals()`.
 
 ### Implementation Advice
 
