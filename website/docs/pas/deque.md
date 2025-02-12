@@ -1,4 +1,3 @@
-% Hybrid Deque
 ## Introduction
 
 The Double Ended Queue, or Deque (pronounced "deck"), is an abstract
@@ -70,6 +69,8 @@ The quiz is a simple assessment of your understanding, and you can submit your s
 !!! important
 
     The comments in the provided starter code can assist you in answering some questions on the Readiness Quiz.
+
+    No late submissions will be accepted for the readiness quiz.
 
 
 
@@ -222,7 +223,7 @@ The project will be graded as follows:
 
 
 <tr>
-<td>Gradescope Readiness Quiz (DUE WEDNESDAY 2/14)</td><td>10%</td>
+<td>Gradescope Readiness Quiz (DUE WEDNESDAY 2/14??)</td><td>10%</td>
 </tr>
 
 <tr>
@@ -247,7 +248,7 @@ The project will be graded as follows:
 
 </table>
 
-No late submissions will be accepted for the readiness quiz.
+
 
 Note that we will *not* be providing copies of our Gradescope
 submission tests for this assignment.  In order to get full credit for

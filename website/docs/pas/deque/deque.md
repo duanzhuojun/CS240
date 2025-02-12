@@ -222,15 +222,15 @@ The project will be graded as follows:
 
 
 <tr>
-<td>Gradescope Readiness Quiz (DUE WEDNESDAY 2/14)</td><td>10%</td>
+<td>Part A: Gradescope Readiness Quiz (DUE WEDNESDAY 2/19)</td><td>10%</td>
 </tr>
 
 <tr>
-<td>Submission Tests Part 1</td><td>55%</td>
+<td>Submission Tests Part B</td><td>55%</td>
 </tr>
 
 <tr>
-<td>Submission Tests Part 2</td><td>10%</td>
+<td>Submission Tests Part C</td><td>10%</td>
 </tr>
 
 <tr>
@@ -254,12 +254,6 @@ submission tests for this assignment.  In order to get full credit for
 the testing portion of the grade, you must submit JUnit 5 tests that
 provide full *line coverage* of the `HybridDeque` class.
 
-You will be limited to 10 free Gradescope submissions for this
-assignment. Your project grade will be reduced by 1% for each
-submission beyond 10.
-
-Any submission that doesn't pass all of the instructor unit tests will
-receive at most 75% of the points for that component of the grade.
 
 The Gradescope submission tests will include checks for efficiency as
 well as correctness.  In other words, if you code a $\Theta(1)$
