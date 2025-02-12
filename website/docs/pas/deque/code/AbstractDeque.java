@@ -1,4 +1,3 @@
-
 package pas.hybriddeque;
 
 import java.util.AbstractCollection;
@@ -12,10 +11,12 @@ import java.util.NoSuchElementException;
  * this class is to simplify the development of new Deque implementations.
  * Concrete subclasses only need implement one of the related methods. This
  * class provides the others by calling the method defined in the subclass.
+ * 
+ * YOU SHOULD NOT NEED TO MODIFY THIS CLASS.
  *
  * @author CS240 Instructors
- *
- * @version V1.1, 3/2023
+ * @version Spring 2025
+ * 
  */
 public abstract class AbstractDeque<E> extends AbstractCollection<E> implements Deque<E> {
 

@@ -14,8 +14,8 @@ import java.util.NoSuchElementException;
  * This implementation does not allow null's to be added to the collection.
  * Adding a null will result in a NullPointerException.
  *
- * @author
- * @version
+ * @author TODO
+ * @version TODO
  *
  */
 public class HybridDeque<E> extends AbstractDeque<E> {
@@ -27,33 +27,26 @@ public class HybridDeque<E> extends AbstractDeque<E> {
    * equal to null. The list is not circular.
    *
    * A deque's first element is at leftBlock.elements[leftIndex]
-   *
    * and its last element is at rightBlock.elements[rightIndex].
    *
    * The indices, leftIndex and rightIndex are always in the range:
-   *
-   * 0 <= index < BLOCK_SIZE
+   *     0 <= index < BLOCK_SIZE
    *
    * And their exact relationship is:
-   *
-   * (leftIndex + size - 1) % BLOCK_SIZE == rightIndex
+   *     (leftIndex + size - 1) % BLOCK_SIZE == rightIndex
    *
    * Whenever leftBlock == rightBlock, then:
-   *
-   * leftIndex + size - 1 == rightIndex
+   *     leftIndex + size - 1 == rightIndex
    *
    * However, when leftBlock != rightBlock, the leftIndex and rightIndex become
    * indices into distinct blocks and either may be larger than the other.
    *
-   * Empty deques have:
-   *
-   * size == 0
-   *
-   * leftBlock == rightBlock
-   *
-   * leftIndex == CENTER + 1
-   *
-   * rightIndex == CENTER
+   * 
+   * For an EMPTY Deque, all of the following must be true:
+   *     size == 0
+   *     leftBlock == rightBlock
+   *     leftIndex == CENTER + 1
+   *     rightIndex == CENTER
    *
    * Checking for size == 0 is the intended way to see whether the Deque is empty.
    *
