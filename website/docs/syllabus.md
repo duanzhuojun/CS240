@@ -32,7 +32,7 @@ Phone: (540) 568-8177
 * **Monday**: 3:30 - 5 PM
 * **Tuesday**: 3:45 - 5 PM
 * **Wednesday**: 1 - 2 PM
-* **Friday**: 3:45 - 5 PM
+* **Thursday**: 3:45 - 5 PM
 
 (and other times by appointment)
 
