@@ -131,6 +131,9 @@ for the initial step above:
 
 ![](deque/memory.svg)
 
+!!! hint
+    Where would "A" be stored in the diagram above? It's **not** at index 0 in the block. Think about the `Cursor` class and what it represents.
+
 ## Part A: Hybrid Deque Readiness Quiz in Gradescope
 
 *(10% of the final grade)*
