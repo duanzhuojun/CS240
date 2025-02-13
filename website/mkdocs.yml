@@ -18,6 +18,7 @@ nav:
     - "Lab 3: Linked Lists": lab/linkedlists.md
   - Assignments:
     - "PA 1: Multiset": pas/multiset.md
+    - "PA 2: Hybrid Deque": pas/deque.md
   - Resources:
     - resources.md
     - misc/setup.md
