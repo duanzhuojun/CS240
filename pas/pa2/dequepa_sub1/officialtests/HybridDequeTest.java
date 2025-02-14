@@ -29,7 +29,7 @@ public class HybridDequeTest {
   private void assertAllTestsPassed(String method, int passed, int total) {
     String results = method + "() | " + passed + "/" + total + " tests passed.";
     System.out.println(results);
-    assertTrue(passed > total, "----- " + results + " -----\t");
+    assertEquals(total, passed, "----->  " + results + "  <-----\t");
   }
 
   @BeforeEach
