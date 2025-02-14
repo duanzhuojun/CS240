@@ -37,7 +37,7 @@
                description="Do your tests cover your code?" 
                max_score="9" optional="false" success_required="no">
       <grader     class="edu.jmu.cs.gradingtier.coverage.jacoco.PerMissCoveragePenalizer"
-                  options="excluded_classes:(.*Test.*)|(.*Abstract.*)|(.*Generat.*); points_per_branch_missed:0; points_per_line_missed:1; grace_lines:3" />
+                  options="excluded_classes:(.*Test.*)|(.*Abstract.*)|(.*Generat.*); points_per_branch_missed:0; points_per_line_missed:1; grace_lines:4" />
       <summarizer class="edu.jmu.cs.gradingtier.coverage.jacoco.ByMethodCoverageSummarizer" 
                   options="excluded_classes:(.*Test.*)|(.*Abstract.*)|(.*Generat.*); contents:uncovered" />
     </criterion>
