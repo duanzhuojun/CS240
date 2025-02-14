@@ -1,0 +1,60 @@
+<gradescope_autograder type="gradingtier" max_submissions="10" penalty_per_extra_submission="-1" tweak_script_url="https://w3.cs.jmu.edu/wangid/misc/fix_packages.py">
+ 
+
+  <criteria>
+  
+    <criterion name="Compile" 
+               description="Does your code compile on its own?" 
+               max_score="0" optional="false" success_required="yes" />
+
+    <criterion name="CompileOfficialTests" 
+               description="Does your code compile against the official tests?"
+               max_score="0" optional="false" success_required="yes" />
+ 
+    <criterion name="Style" 
+               tool="Checkstyle" options="configuration:google_checks.xml"  
+               description="Does your code contain style defects?" 
+               max_score="4" optional="false" success_required="no">
+
+      <grader     class="edu.jmu.cs.gradingtier.style.checkstyle.SeverityBasedPerDefectStylePenalizer" 
+                  options="default_deduction:1; excluded_files:.*Test.*" />
+      <summarizer class="edu.jmu.cs.gradingtier.style.checkstyle.ByFileStyleSummarizer" 
+                  options="excluded_files:.*Test.*" />
+    </criterion>
+
+      <criterion name="SelfTests" 
+               tool="JUnit" 
+               description="Does your code pass your tests?" 
+               max_score="1" optional="false" success_required="yes">
+      <grader     class="edu.jmu.cs.gradingtier.unittests.junit.AllOrNothingUnitTestPenalizer" 
+                  options="" />
+      <summarizer class="edu.jmu.cs.gradingtier.unittests.junit.FailedUnitTestSummarizer" 
+                  options="hints:verbose" />
+    </criterion>
+    
+   <criterion name="Coverage" 
+               tool="JaCoCo" 
+               description="Do your tests cover your code?" 
+               max_score="9" optional="false" success_required="no">
+      <grader     class="edu.jmu.cs.gradingtier.coverage.jacoco.PerMissCoveragePenalizer"
+                  options="excluded_classes:(.*Test.*)|(.*Abstract.*)|(.*Generat.*); points_per_branch_missed:0; points_per_line_missed:1; grace_lines:3" />
+      <summarizer class="edu.jmu.cs.gradingtier.coverage.jacoco.ByMethodCoverageSummarizer" 
+                  options="excluded_classes:(.*Test.*)|(.*Abstract.*)|(.*Generat.*); contents:uncovered" />
+    </criterion>
+
+    
+    <criterion name="OfficialTests" 
+               tool="JUnit" 
+               description="Does your code pass the official tests?" 
+               max_score="45" optional="false" success_required="no">
+      <grader     class="edu.jmu.cs.gradingtier.unittests.junit.VariablePointsPerSuccessUnitTestRewarder" 
+                  options="conversion:ceiling;max_score:45" />
+      <summarizer class="edu.jmu.cs.gradingtier.unittests.junit.FailedUnitTestSummarizer" 
+                  options="hints:verbose" />
+    </criterion>
+
+   
+    
+  </criteria>
+ 
+</gradescope_autograder>

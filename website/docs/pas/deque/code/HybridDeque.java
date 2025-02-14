@@ -10,7 +10,6 @@ import java.util.NoSuchElementException;
  * one. This reduces the overhead required for next and previous node
  * references.
  *
- * <p>
  * This implementation does not allow null's to be added to the collection.
  * Adding a null will result in a NullPointerException.
  *
@@ -109,7 +108,7 @@ public class HybridDeque<E> extends AbstractDeque<E> {
    * block. This class combines those two pieces of information and provides the
    * logic for moving forward and backward through the deque structure.
    *
-   * <p>NOTE: The provided cursor class is *immutable*: once a Cursor object is
+   * NOTE: The provided cursor class is *immutable*: once a Cursor object is
    * created, it cannot be modified. Incrementing forward or backward involves
    * creating new Cursor objects at the required location. Immutable objects can
    * be cumbersome to work with, but they prevent coding errors caused by

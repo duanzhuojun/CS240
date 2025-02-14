@@ -230,24 +230,26 @@ Read these if you are unfamiliar with the debugger in your IDE:
 
     Successful programmers use the debugger all the time. You should focus on learning how to set breakpoints, step through code, and inspect variables.
 
-### Part B Submission
-
-Submit `HybridDeque.java` to Gradescope after you complete these methods.
-
-You are also required to submit JUnit tests that provide full line coverage of the `HybridDeque` class. You should submit these tests as a separate file named `HybridDequeTest.java`.
-
 #### Student Tests Required
 
 Note that we will *not* be providing copies of our Gradescope
 submission tests for this assignment.
 
-In order to get full credit for the testing portion of the grade, you must submit JUnit 5 tests that provide full *line coverage* of the `HybridDeque` class.
+In order to get full credit for the testing portion of the grade, you must submit JUnit 5 tests that provide full *line coverage* of the `HybridDeque` class. You do not need to worry about branch coverage. Your tests should be in a separate file named `TestHybridDeque.java`.
 
 You can check coverage using your IDE:
 
 * [VS Code Coverage](https://code.visualstudio.com/docs/editor/testing#_test-coverage)
 * [Eclipse Coverage](https://www.cs.cornell.edu/courses/JavaAndDS/files/codeCoverage.pdf)
 * [IntelliJ Coverage](https://www.jetbrains.com/help/idea/code-coverage.html)
+
+Just because you have 100% line coverage doesn't mean your tests are good OR your code is correct. You will need to write tests that cover all possible cases, including edge cases. Gradescope tests will be the final say on whether your code is correct. If your tests pass, but Gradescope says your code is incorrect, you are probably not testing thoroughly enough.
+
+### Part B Submission
+
+Submit both `HybridDeque.java` and `TestHybridDeque.java` to Gradescope after you complete these methods.
+
+Gradescope will run multiple tests against each of the methods you implement. You will receive a score based on the number of methods that are fully correct.
 
 ## Part C: Mid-Deque Removal
 
@@ -274,7 +276,9 @@ Some issues to keep in mind while implementing removal:
 
 ### Part C Submission
 
-Submit `HybridDeque.java` with to Gradescope after you complete all required methods.
+Submit `HybridDeque.java` with to Gradescope after you complete all required methods. You do not need to submit tests for this submission.
+
+**Note:** Gradescope will also check certain tests from Part B to ensure that they still pass. If your HybridDeque is not fully functional, you may receive a reduced grade for Part C.
 
 Note that your implementation will also be manually graded for style and efficiency. You should ensure that your code is well-documented and that you have followed the style guidelines provided in the course syllabus.
 
@@ -299,7 +303,9 @@ As much as possible, our tests check the entire state of the Deque after each mo
 
 ### Limited Submissions
 
-For this project, you will be limited to 10 free Gradescope submissions per assignment. Your grade will be reduced by 1% for each submission beyond 10.
+For this project, you will be limited to 10 free Gradescope submissions each for parts B & C. Your grade will be reduced by 1% for each submission beyond 10.
+
+You should make sure you are properly testing your code locally and fixing any style issues before submitting to Gradescope. At the same time, do not assume that because *your* tests pass, your code is correct. Try to submit early and regularly, but not so often that you run out of submissions.
 
 ### Efficiency Checks
 
