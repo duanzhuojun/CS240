@@ -249,7 +249,7 @@ Just because you have 100% line coverage doesn't mean your tests are good OR you
 
 Submit both `HybridDeque.java` and `TestHybridDeque.java` to Gradescope after you complete these methods.
 
-Gradescope will run multiple tests against each of the methods you implement. You will receive a score based on the number of methods that are fully correct.
+Gradescope will run multiple tests against each of the methods you implement. You will receive points based on each method/component you fully implement. Gradescope will also check to see if your methods work with different block sizes and also evaluate the efficiency of your code.
 
 ## Part C: Mid-Deque Removal
 

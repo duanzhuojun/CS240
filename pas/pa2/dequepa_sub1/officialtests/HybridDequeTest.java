@@ -10,6 +10,8 @@ import java.util.Deque;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 
+import javax.annotation.processing.Generated;
+
 /**
  * Grading Tests for Hybrid Deque PA (without tests for remove methods.)
  *
@@ -23,7 +25,12 @@ public class HybridDequeTest {
   public static int BLOCK_SIZE = 64;
   private HybridDeque<String> sDeque;
   private HybridDeque<Integer> iDeque;
-  private static int passCount = 0;
+
+  private void assertAllTestsPassed(String method, int passed, int total) {
+    String results = method + "() | " + passed + "/" + total + " tests passed.";
+    System.out.println(results);
+    assertTrue(passed > total, "****  " + results + " ****");
+  }
 
   @BeforeEach
   public void setUp() throws Exception {
@@ -33,20 +40,24 @@ public class HybridDequeTest {
   }
 
   @Test
-  public void testSizeEmptyDeque() {
-    assertEquals(0, iDeque.size());
-    passCount++;
+  @Grading(points = "0.5")
+  public void testSizeOfEmptyDeque() {
+    assertEquals(0, iDeque.size(), "Size should be 0 for an empty deque.");
   }
 
   // -----------------------------------
   // TESTS FOR CLEAR
   // -----------------------------------
+
+  int clearCount = 0;
+
   @Test
   public void testClearAfterOfferLastSingleBlock() {
     sDeque.offerLast("A");
     sDeque.clear();
     assertEquals(0, sDeque.size());
-    passCount++;
+
+    clearCount++;
   }
 
   @Test
@@ -57,12 +68,20 @@ public class HybridDequeTest {
     iDeque.clear();
     assertEquals(0, iDeque.size());
 
-    passCount++;
+    clearCount++;
+  }
+
+  @Grading(points = "3")
+  @Order(Integer.MAX_VALUE)
+  public void passedTestsForClear() {
+    assertAllTestsPassed("clear", clearCount, 2);
   }
 
   // -----------------------------------
   // TESTS FOR OFFER LAST (NO REMOVAL)
   // -----------------------------------
+
+  int offerLastCount = 0;
 
   @Test
   public void testOfferLastIncrementsSize() {
@@ -71,14 +90,14 @@ public class HybridDequeTest {
     sDeque.offerLast("A");
     assertEquals(2, sDeque.size());
 
-    passCount++;
+    offerLastCount++;
   }
 
   @Test
   public void testOfferLastReturnsTrue() {
     assertTrue(sDeque.offerLast("A"));
 
-    passCount++;
+    offerLastCount++;
   }
 
   @Test
@@ -87,7 +106,7 @@ public class HybridDequeTest {
       iDeque.offerLast(i);
       assertEquals(Integer.valueOf(i), iDeque.peekLast());
     }
-    passCount++;
+    offerLastCount++;
   }
 
   @Test
@@ -96,7 +115,7 @@ public class HybridDequeTest {
       iDeque.offerLast(i);
       assertEquals(Integer.valueOf(i), iDeque.peekLast());
     }
-    passCount++;
+    offerLastCount++;
   }
 
   @Test
@@ -105,7 +124,7 @@ public class HybridDequeTest {
       iDeque.offerLast(i);
       assertEquals(Integer.valueOf(0), iDeque.peekFirst());
     }
-    passCount++;
+    offerLastCount++;
   }
 
   @Test
@@ -114,7 +133,7 @@ public class HybridDequeTest {
       iDeque.offerLast(i);
       assertEquals(Integer.valueOf(0), iDeque.peekFirst());
     }
-    passCount++;
+    offerLastCount++;
   }
 
   @Test
@@ -123,16 +142,23 @@ public class HybridDequeTest {
       iDeque.offerLast(null);
     } catch (NullPointerException e) {
       // Great!
-      passCount++;
+      offerLastCount++;
       return;
     }
     fail("offerLast should throw an exception when passed null.");
   }
 
+  @Grading(points = "4")
+  @Order(Integer.MAX_VALUE)
+  public void passedTestsForOfferLast() {
+    assertAllTestsPassed("offerLast", offerLastCount, 7);
+  }
 
   // -----------------------------------
   // TESTS FOR OFFER FIRST (NO REMOVAL)
   // -----------------------------------
+
+  int offerFirstCount = 0;
 
   @Test
   public void testOfferFirstIncrementsSize() {
@@ -141,14 +167,14 @@ public class HybridDequeTest {
     assertEquals(1, sDeque.size());
     sDeque.offerFirst("A");
     assertEquals(2, sDeque.size());
-    passCount++;
+    offerFirstCount++;
   }
 
   @Test
   public void testOfferFirstReturnsTrue() {
 
     assertTrue(sDeque.offerFirst("A"));
-    passCount++;
+    offerFirstCount++;
   }
 
   @Test
@@ -158,7 +184,7 @@ public class HybridDequeTest {
       iDeque.offerFirst(i);
       assertEquals(Integer.valueOf(0), iDeque.peekLast());
     }
-    passCount++;
+    offerFirstCount++;
   }
 
   @Test
@@ -168,7 +194,7 @@ public class HybridDequeTest {
       iDeque.offerFirst(i);
       assertEquals(Integer.valueOf(0), iDeque.peekLast());
     }
-    passCount++;
+    offerFirstCount++;
   }
 
   @Test
@@ -178,7 +204,7 @@ public class HybridDequeTest {
       iDeque.offerFirst(i);
       assertEquals(Integer.valueOf(i), iDeque.peekFirst());
     }
-    passCount++;
+    offerFirstCount++;
   }
 
   @Test
@@ -188,7 +214,7 @@ public class HybridDequeTest {
       iDeque.offerFirst(i);
       assertEquals(Integer.valueOf(i), iDeque.peekFirst());
     }
-    passCount++;
+    offerFirstCount++;
   }
 
   @Test
@@ -198,34 +224,41 @@ public class HybridDequeTest {
       iDeque.offerFirst(null);
     } catch (NullPointerException e) {
       // Great!
-      passCount++;
+      offerFirstCount++;
       return;
     }
     fail("offerFirst should throw an exception when passed null.");
   }
 
-
+  @Grading(points = "4")
+  @Order(Integer.MAX_VALUE)
+  public void passedTestsForOfferFirst() {
+    assertAllTestsPassed("offerFirst", offerFirstCount, 7);
+  }
 
   // -----------------------------------
   // Tests that peeks return null
   // -----------------------------------
+
   @Test
+  @Grading(points = "0.5")
   public void testPeekFirstOnEmptyDequeReturnsNull() {
 
     assertEquals(null, iDeque.peekFirst());
-    passCount++;
   }
 
   @Test
+  @Grading(points = "0.5")
   public void testPeekLastOnEmptyDequeReturnsNull() {
 
     assertEquals(null, iDeque.peekLast());
-    passCount++;
   }
 
   // -----------------------------------
   // TESTS FOR POLL FIRST
   // -----------------------------------
+
+  int pollFirstCount = 0;
 
   @Test
   public void testPollFirstDecrementsSize() {
@@ -236,14 +269,14 @@ public class HybridDequeTest {
     assertEquals(1, iDeque.size());
     iDeque.pollFirst();
     assertEquals(0, iDeque.size());
-    passCount++;
+    pollFirstCount++;
   }
 
   @Test
   public void testPollFirstReturnsNullOnEmptyDeque() {
 
     assertEquals(null, iDeque.pollFirst());
-    passCount++;
+    pollFirstCount++;
   }
 
   @Test
@@ -252,7 +285,7 @@ public class HybridDequeTest {
     iDeque.offerFirst(1);
     iDeque.pollFirst();
     assertEquals(null, iDeque.pollFirst());
-    passCount++;
+    pollFirstCount++;
   }
 
   @Test
@@ -265,7 +298,7 @@ public class HybridDequeTest {
       iDeque.offerLast(i);
       assertEquals(Integer.valueOf(i - 1), iDeque.pollFirst());
     }
-    passCount++;
+    pollFirstCount++;
   }
 
   @Test
@@ -280,7 +313,7 @@ public class HybridDequeTest {
     for (int i = 0; i < BLOCK_SIZE / 2 - 1; i++) {
       assertEquals(Integer.valueOf(i), iDeque.pollFirst());
     }
-    passCount++;
+    pollFirstCount++;
   }
 
   @Test
@@ -293,7 +326,7 @@ public class HybridDequeTest {
       iDeque.offerFirst(i);
       assertEquals(Integer.valueOf(i), iDeque.pollFirst());
     }
-    passCount++;
+    pollFirstCount++;
   }
 
   @Test
@@ -308,7 +341,7 @@ public class HybridDequeTest {
     for (int i = BLOCK_SIZE / 2 - 2; i >= 0; i--) {
       assertEquals(Integer.valueOf(i), iDeque.pollFirst());
     }
-    passCount++;
+    pollFirstCount++;
   }
 
   @Test
@@ -322,7 +355,7 @@ public class HybridDequeTest {
       iDeque.offerLast(i);
       assertEquals(Integer.valueOf(i - 1), iDeque.pollFirst());
     }
-    passCount++;
+    pollFirstCount++;
   }
 
   @Test
@@ -337,7 +370,7 @@ public class HybridDequeTest {
     for (int i = 0; i < BLOCK_SIZE * 3; i++) {
       assertEquals(Integer.valueOf(i), iDeque.pollFirst());
     }
-    passCount++;
+    pollFirstCount++;
   }
 
 
@@ -353,7 +386,7 @@ public class HybridDequeTest {
       iDeque.offerFirst(i);
       assertEquals(Integer.valueOf(i), iDeque.pollFirst());
     }
-    passCount++;
+    pollFirstCount++;
   }
 
   @Test
@@ -368,7 +401,7 @@ public class HybridDequeTest {
     for (int i = BLOCK_SIZE * 3 - 1; i >= 0; i--) {
       assertEquals(Integer.valueOf(i), iDeque.pollFirst());
     }
-    passCount++;
+    pollFirstCount++;
   }
 
   @Test
@@ -384,13 +417,20 @@ public class HybridDequeTest {
       assertEquals(Integer.valueOf(i), iDeque.pollFirst());
     }
     assertEquals(0, iDeque.size());
-    passCount++;
+    pollFirstCount++;
   }
 
+  @Grading(points = "4")
+  @Order(Integer.MAX_VALUE)
+  public void passedTestsForPollFirst() {
+    assertAllTestsPassed("pollFirst", pollFirstCount, 12);
+  }
 
   // -----------------------------------
   // TESTS FOR POLL LAST
   // -----------------------------------
+
+  int pollLastCount = 0;
 
   @Test
   public void testPollLastDecrementsSize() {
@@ -401,14 +441,14 @@ public class HybridDequeTest {
     assertEquals(1, iDeque.size());
     iDeque.pollLast();
     assertEquals(0, iDeque.size());
-    passCount++;
+    pollLastCount++;
   }
 
   @Test
   public void testPollLastReturnsNullOnEmptyDeque() {
 
     assertEquals(null, iDeque.pollLast());
-    passCount++;
+    pollLastCount++;
   }
 
   @Test
@@ -417,7 +457,7 @@ public class HybridDequeTest {
     iDeque.offerLast(1);
     iDeque.pollLast();
     assertEquals(null, iDeque.pollLast());
-    passCount++;
+    pollLastCount++;
   }
 
   @Test
@@ -430,7 +470,7 @@ public class HybridDequeTest {
       iDeque.offerFirst(i);
       assertEquals(Integer.valueOf(i - 1), iDeque.pollLast());
     }
-    passCount++;
+    pollLastCount++;
   }
 
   @Test
@@ -445,7 +485,7 @@ public class HybridDequeTest {
     for (int i = 0; i < BLOCK_SIZE / 2 - 1; i++) {
       assertEquals(Integer.valueOf(i), iDeque.pollLast());
     }
-    passCount++;
+    pollLastCount++;
   }
 
   @Test
@@ -458,7 +498,7 @@ public class HybridDequeTest {
       iDeque.offerLast(i);
       assertEquals(Integer.valueOf(i), iDeque.pollLast());
     }
-    passCount++;
+    pollLastCount++;
   }
 
   @Test
@@ -473,7 +513,7 @@ public class HybridDequeTest {
     for (int i = BLOCK_SIZE / 2 - 2; i >= 0; i--) {
       assertEquals(Integer.valueOf(i), iDeque.pollLast());
     }
-    passCount++;
+    pollLastCount++;
   }
 
   @Test
@@ -487,7 +527,7 @@ public class HybridDequeTest {
       iDeque.offerFirst(i);
       assertEquals(Integer.valueOf(i - 1), iDeque.pollLast());
     }
-    passCount++;
+    pollLastCount++;
   }
 
   @Test
@@ -502,7 +542,7 @@ public class HybridDequeTest {
     for (int i = 0; i < BLOCK_SIZE * 3; i++) {
       assertEquals(Integer.valueOf(i), iDeque.pollLast());
     }
-    passCount++;
+    pollLastCount++;
   }
 
 
@@ -518,7 +558,7 @@ public class HybridDequeTest {
       iDeque.offerLast(i);
       assertEquals(Integer.valueOf(i), iDeque.pollLast());
     }
-    passCount++;
+    pollLastCount++;
   }
 
   @Test
@@ -533,7 +573,7 @@ public class HybridDequeTest {
     for (int i = BLOCK_SIZE * 3 - 1; i >= 0; i--) {
       assertEquals(Integer.valueOf(i), iDeque.pollLast());
     }
-    passCount++;
+    pollLastCount++;
   }
 
   @Test
@@ -549,12 +589,20 @@ public class HybridDequeTest {
       assertEquals(Integer.valueOf(i), iDeque.pollLast());
     }
     assertEquals(0, iDeque.size());
-    passCount++;
+    pollLastCount++;
+  }
+
+  @Grading(points = "4")
+  @Order(Integer.MAX_VALUE)
+  public void passedTestsForPollLast() {
+    assertAllTestsPassed("pollLast", pollLastCount, 12);
   }
 
   // -----------------------------------
   // TESTS FOR FORWARD ITERATION (NO REMOVAL)
   // -----------------------------------
+
+  int forwardIteratorCount = 0;
 
   @Test
   public void testEmptyForwardIteratorNextThrowsException() {
@@ -564,7 +612,7 @@ public class HybridDequeTest {
       it.next();
 
     } catch (NoSuchElementException e) {
-      passCount++;
+      forwardIteratorCount++;
       return;
     }
     fail("Iterator should throw NoSuchElementException "
@@ -575,7 +623,7 @@ public class HybridDequeTest {
   public void testForwardIteratorEmptyDequeHasNextFalse() {
     Iterator<Integer> it = iDeque.iterator();
     assertFalse(it.hasNext());
-    passCount++;
+    forwardIteratorCount++;
   }
 
   @Test
@@ -590,7 +638,7 @@ public class HybridDequeTest {
       count++;
     }
     assertEquals(BLOCK_SIZE / 2 - 1, count);
-    passCount++;
+    forwardIteratorCount++;
   }
 
   @Test
@@ -606,12 +654,20 @@ public class HybridDequeTest {
       count++;
     }
     assertEquals(BLOCK_SIZE * 3, count);
-    passCount++;
+    forwardIteratorCount++;
+  }
+
+  @Grading(points = "5")
+  @Order(Integer.MAX_VALUE)
+  public void passedTestsForIterator() {
+    assertAllTestsPassed("iterator", forwardIteratorCount, 4);
   }
 
   // -----------------------------------
   // TESTS FOR Descending (NO REMOVAL)
   // -----------------------------------
+
+  int reverseIteratorCount = 0;
 
   @Test
   public void testEmptyReverseIteratorNextThrowsException() {
@@ -621,7 +677,7 @@ public class HybridDequeTest {
       it.next();
 
     } catch (NoSuchElementException e) {
-      passCount++;
+      reverseIteratorCount++;
       return;
     }
     fail("Iterator should throw NoSuchElementException "
@@ -632,7 +688,7 @@ public class HybridDequeTest {
   public void testReverseIteratorEmptyDequeHasNextFalse() {
     Iterator<Integer> it = iDeque.descendingIterator();
     assertFalse(it.hasNext());
-    passCount++;
+    reverseIteratorCount++;
   }
 
   @Test
@@ -648,7 +704,7 @@ public class HybridDequeTest {
       count++;
     }
     assertEquals(BLOCK_SIZE / 2 - 1, count);
-    passCount++;
+    reverseIteratorCount++;
   }
 
   @Test
@@ -664,32 +720,40 @@ public class HybridDequeTest {
       count++;
     }
     assertEquals(BLOCK_SIZE * 3, count);
-    passCount++;
+    reverseIteratorCount++;
 
+  }
+
+  @Grading(points = "5")
+  @Order(Integer.MAX_VALUE)
+  public void passedTestsForDescendingIterator() {
+    assertAllTestsPassed("descendingIterator", reverseIteratorCount, 4);
   }
 
   // -----------------------------------
   // TESTS FOR Equals
   // -----------------------------------
 
+  int equalsCount = 0;
+
   @Test
   public void testEqualsNotEqualToNull() {
     assertFalse(sDeque.equals(null));
-    passCount++;
+    equalsCount++;
   }
 
   @Test
   public void testEqualsTwoEmptyDeques() {
     Deque<String> deque = new HybridDeque<>();
     assertTrue(deque.equals(sDeque));
-    passCount++;
+    equalsCount++;
   }
 
   @Test
   public void testEqualsEmptyDequeDoesNotEqualArrayList() {
     ArrayList<String> list = new ArrayList<>();
     assertFalse(sDeque.equals(list));
-    passCount++;
+    equalsCount++;
   }
 
   @Test
@@ -698,7 +762,7 @@ public class HybridDequeTest {
     sDeque.offerFirst("B");
     sDeque.offerFirst("C");
     assertTrue(sDeque.equals(sDeque));
-    passCount++;
+    equalsCount++;
   }
 
   @Test
@@ -711,7 +775,7 @@ public class HybridDequeTest {
     sDeque.offerLast("B");
     sDeque.offerLast("A");
     assertTrue(deque.equals(sDeque));
-    passCount++;
+    equalsCount++;
   }
 
   @Test
@@ -724,7 +788,7 @@ public class HybridDequeTest {
     sDeque.offerFirst("B");
     sDeque.offerFirst("C");
     assertTrue(deque.equals(sDeque));
-    passCount++;
+    equalsCount++;
   }
 
   @Test
@@ -735,7 +799,7 @@ public class HybridDequeTest {
       deque.offerLast(i);
     }
     assertTrue(deque.equals(iDeque));
-    passCount++;
+    equalsCount++;
   }
 
   @Test
@@ -748,7 +812,7 @@ public class HybridDequeTest {
     deque.offerLast(-1);
     assertFalse(deque.equals(iDeque));
     assertFalse(iDeque.equals(deque));
-    passCount++;
+    equalsCount++;
   }
 
   @Test
@@ -762,78 +826,21 @@ public class HybridDequeTest {
     sDeque.offerFirst("C");
     assertFalse(deque.equals(sDeque));
     assertFalse(sDeque.equals(deque));
-    passCount++;
+    equalsCount++;
   }
 
-  // -----------------------------------
-  // Efficiency Tests
-  // -----------------------------------
-
-//  @Test
-//  public void testEfficiencyManyOffersManyPolls() {
-//    Deque<Integer> deque = new HybridDeque<>();
-//
-//    int num = 50000;
-//
-//    for (int i = 0; i < num; i++) {
-//      deque.offerLast(i);
-//
-//    }
-//    for (int i = 0; i < num; i++) {
-//      deque.offerFirst(i);
-//    }
-//
-//    for (int i = 0; i < num; i++) {
-//      assertEquals(num - i - 1, deque.pollLast());
-//
-//    }
-//    for (int i = 0; i < num; i++) {
-//      assertEquals(num - i - 1, deque.pollFirst());
-//    }
-//    passCount++;
-//  }
-
-
-//  @Test
-//  public void testEfficiencyIterator() {
-//    Deque<Integer> deque = new HybridDeque<>();
-//
-//    int num = 100000;
-//
-//    for (int i = 0; i < num; i++) {
-//      deque.offerLast(i);
-//    }
-//    Iterator<Integer> it = deque.iterator();
-//
-//    for (int i = 0; i < num; i++) {
-//      assertEquals(it.next(), i);
-//    }
-//    passCount++;
-//
-//  }
-
-//  @Test
-//  public void testEfficiencyDescendingIterator() {
-//    Deque<Integer> deque = new HybridDeque<>();
-//
-//    int num = 100000;
-//
-//    for (int i = 0; i < num; i++) {
-//      deque.offerFirst(i);
-//    }
-//    Iterator<Integer> it = deque.descendingIterator();
-//
-//    for (int i = 0; i < num; i++) {
-//      assertEquals(it.next(), i);
-//    }
-//    passCount++;
-//  }
+  @Grading(points = "5")
+  @Order(Integer.MAX_VALUE)
+  public void passedTestsForEquals() {
+    assertAllTestsPassed("equals", equalsCount, 9);
+  }
 
   // -----------------------------------
   // Test Alternate Block Sizes
   // -----------------------------------
 
   @Test
+  @Grading(points = "2")
   public void testAllMethodsBlockSize64() {
     HybridDeque.setBlockSize(64);
 
@@ -894,10 +901,10 @@ public class HybridDequeTest {
     assertFalse(deque1.equals(deque));
     assertFalse(deque.equals(deque1));
 
-    passCount++;
   }
 
   @Test
+  @Grading(points = "2")
   public void testAllMethodsAlternateBlockSizes() {
     HybridDeque.setBlockSize(8);
 
@@ -959,11 +966,11 @@ public class HybridDequeTest {
     assertFalse(deque1.equals(deque));
     assertFalse(deque.equals(deque1));
 
-    passCount++;
   }
 
 
   @Test
+  @Grading(points = "0.5")
   void testSizeEfficiency() {
     Deque<Integer> deque = new HybridDeque<>();
     long startTime;
@@ -994,14 +1001,14 @@ public class HybridDequeTest {
 
     double secondsBig = (endTime - startTime) / 1000000000.0;
 
-    System.out.println("" + secondsSmall + " " + secondsBig + " " + secondsBig / secondsSmall);
+    System.out.println("size() | small: " + secondsSmall + " vs big: " + secondsBig + " | ratio: " + secondsBig / secondsSmall);
 
     assertTrue(secondsBig < 2 * secondsSmall, "It looks like you don't have an O(1) size method.");
-    passCount++;
 
   }
 
   @Test
+  @Grading(points = "0.5")
   void testClearEfficiency() {
     Deque<Integer> deque = new HybridDeque<>();
     long startTime;
@@ -1036,15 +1043,14 @@ public class HybridDequeTest {
 
     double secondsBig = (totalTimeBig) / 1000000000.0;
 
-    System.out.println("" + secondsSmall + " " + secondsBig + " " + secondsBig / secondsSmall);
+    System.out.println("clear() | small: " + secondsSmall + " vs big: " + secondsBig + " | ratio: " + secondsBig / secondsSmall);
 
     assertTrue(secondsBig < 2 * secondsSmall, "It looks like you don't have an O(1) clear method.");
-    passCount++;
-
   }
 
 
   @Test
+  @Grading(points = "0.5")
   void testOfferLastEfficiency() {
     Deque<Integer> deque1 = new HybridDeque<>();
     Deque<Integer> deque2 = new HybridDeque<>();
@@ -1066,15 +1072,15 @@ public class HybridDequeTest {
     endTime = System.nanoTime();
 
     double secondsBig = (endTime - startTime) / 1000000000.0;
-    System.out.println("" + secondsSmall + " " + secondsBig + " " + secondsBig / secondsSmall);
+    System.out.println("offerLast() | small: " + secondsSmall + " vs big: " + secondsBig + " | ratio: " + secondsBig / secondsSmall);
 
     assertTrue(secondsBig < 20 * secondsSmall,
         "It looks like you don't have an O(1) offerLast method.");
 
-    passCount++;
   }
 
   @Test
+  @Grading(points = "0.5")
   void testOfferFirstEfficiency() {
     Deque<Integer> deque1 = new HybridDeque<>();
     Deque<Integer> deque2 = new HybridDeque<>();
@@ -1096,16 +1102,15 @@ public class HybridDequeTest {
     endTime = System.nanoTime();
 
     double secondsBig = (endTime - startTime) / 1000000000.0;
-    System.out.println("" + secondsSmall + " " + secondsBig + " " + secondsBig / secondsSmall);
+    System.out.println("offerFirst() | small: " + secondsSmall + " vs big: " + secondsBig + " | ratio: " + secondsBig / secondsSmall);
 
     assertTrue(secondsBig < 20 * secondsSmall,
         "It looks like you don't have an O(1) offerFirst method.");
-
-    passCount++;
   }
 
 
   @Test
+  @Grading(points = "0.5")
   void testPollLastEfficiency() {
     Deque<Integer> deque1 = new HybridDeque<>();
     Deque<Integer> deque2 = new HybridDeque<>();
@@ -1137,16 +1142,16 @@ public class HybridDequeTest {
     endTime = System.nanoTime();
 
     double secondsBig = (endTime - startTime) / 1000000000.0;
-    System.out.println("" + secondsSmall + " " + secondsBig + " " + secondsBig / secondsSmall);
+    System.out.println("pollLast() | small: " + secondsSmall + " vs big: " + secondsBig + " | ratio: " + secondsBig / secondsSmall);
 
     assertTrue(secondsBig < 20 * secondsSmall,
         "It looks like you don't have an O(1) pollLast method.");
-    passCount++;
 
   }
 
 
   @Test
+  @Grading(points = "0.5")
   void testPollFirstEfficiency() {
     Deque<Integer> deque1 = new HybridDeque<>();
     Deque<Integer> deque2 = new HybridDeque<>();
@@ -1178,15 +1183,15 @@ public class HybridDequeTest {
     endTime = System.nanoTime();
 
     double secondsBig = (endTime - startTime) / 1000000000.0;
-    System.out.println("" + secondsSmall + " " + secondsBig + " " + secondsBig / secondsSmall);
+    System.out.println("pollFirst | small: " + secondsSmall + " vs big: " + secondsBig + " | ratio: " + secondsBig / secondsSmall);
 
     assertTrue(secondsBig < 20 * secondsSmall,
         "It looks like you don't have an O(1) pollFirst method.");
-    passCount++;
 
   }
 
   @Test
+  @Grading(points = "0.5")
   void testForwardIteratorEfficiency() {
     Deque<Integer> deque1 = new HybridDeque<>();
     Deque<Integer> deque2 = new HybridDeque<>();
@@ -1224,14 +1229,14 @@ public class HybridDequeTest {
     endTime = System.nanoTime();
 
     double secondsBig = (endTime - startTime) / 1000000000.0;
-    System.out.println("" + secondsSmall + " " + secondsBig + " " + secondsBig / secondsSmall);
+    System.out.println("iterator | small: " + secondsSmall + " vs big: " + secondsBig + " | ratio: " + secondsBig / secondsSmall);
 
     assertTrue(secondsBig < 20 * secondsSmall,
-        "It looks like there is an efficiency problem with your forward iterator.");
-    passCount++;
+        "It looks like there is an efficiency problem with your forward iterator. Make sure you are not performing unnecessary operations!");
   }
 
   @Test
+  @Grading(points = "0.5")
   void testForwardIteratorNextEfficiency() {
     Deque<Integer> deque1 = new HybridDeque<>();
     Deque<Integer> deque2 = new HybridDeque<>();
@@ -1270,16 +1275,15 @@ public class HybridDequeTest {
     endTime = System.nanoTime();
 
     double secondsBig = (endTime - startTime) / 1000000000.0;
-    System.out.println("" + secondsSmall + " " + secondsBig + " " + secondsBig / secondsSmall);
+    System.out.println("iterator.next() | small: " + secondsSmall + " vs big: " + secondsBig + " | ratio: " + secondsBig / secondsSmall);
 
     assertTrue(secondsBig < 2 * secondsSmall,
         "It looks like there is an efficiency problem with your forward iterator. Any single call to next should be O(1).");
-    passCount++;
   }
 
 
-
   @Test
+  @Grading(points = "0.5")
   void testDescendingIteratorEfficiency() {
     Deque<Integer> deque1 = new HybridDeque<>();
     Deque<Integer> deque2 = new HybridDeque<>();
@@ -1321,15 +1325,15 @@ public class HybridDequeTest {
     endTime = System.nanoTime();
 
     double secondsBig = (endTime - startTime) / 1000000000.0;
-    System.out.println("" + secondsSmall + " " + secondsBig + " " + secondsBig / secondsSmall);
+    System.out.println("desc_iterator | small: " + secondsSmall + " vs big: " + secondsBig + " | ratio: " + secondsBig / secondsSmall);
 
     assertTrue(secondsBig < 20 * secondsSmall,
-        "It looks like there is an efficiency problem with your descending iterator.");
-    passCount++;
+        "It looks like there is an efficiency problem with your descending iterator. Make sure you are not performing unnecessary operations!");
 
   }
 
   @Test
+  @Grading(points = "0.5")
   void testDescendingIteratorNextEfficiency() {
     Deque<Integer> deque1 = new HybridDeque<>();
     Deque<Integer> deque2 = new HybridDeque<>();
@@ -1368,15 +1372,14 @@ public class HybridDequeTest {
     endTime = System.nanoTime();
 
     double secondsBig = (endTime - startTime) / 1000000000.0;
-    System.out.println("" + secondsSmall + " " + secondsBig + " " + secondsBig / secondsSmall);
+    System.out.println("desc_iterator.next() | small: " + secondsSmall + " vs big: " + secondsBig + " | ratio: " + secondsBig / secondsSmall);
 
     assertTrue(secondsBig < 2 * secondsSmall,
         "It looks like there is an efficiency problem with your descending iterator. Any single call to next should be O(1).");
-
-    passCount++;
   }
 
   @Test
+  @Grading(points = "0.5")
   void testEqualsEfficiency() {
     Deque<Integer> deque1 = new HybridDeque<>();
     Deque<Integer> deque2 = new HybridDeque<>();
@@ -1416,12 +1419,10 @@ public class HybridDequeTest {
     endTime = System.nanoTime();
     double secondsBig = (endTime - startTime) / 1000000000.0;
 
-    System.out.println("Equals: " + secondsSmall + " " + secondsBig + " " + secondsBig / secondsSmall);
+    System.out.println("equals() | small: " + secondsSmall + " vs big: " + secondsBig + " | ratio: " + secondsBig / secondsSmall);
 
     assertTrue(secondsBig < 20 * secondsSmall,
-        "It looks like there is an efficiency problem with your forward iterator.");
-    passCount++;
-
+        "It looks like there is an efficiency problem with your equals method. You may need to rethink your approach.");
   }
 
 }
