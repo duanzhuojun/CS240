@@ -38,11 +38,11 @@ async function checkPageUpdate() {
     if (curModified > lastModified) {
         console.log("Page modified at: " + Date(curModified).toLocaleString());
 
-        // Make dismissable toast with refresh link
+        // Make toast with refresh link
         Toastify({
             text: `Page has been updated! Click to refresh.`,
             duration: -1,
-            close: true,
+            close: false,
             gravity: "bottom",
             position: "center",
             style: {
