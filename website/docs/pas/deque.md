@@ -232,24 +232,33 @@ Read these if you are unfamiliar with the debugger in your IDE:
 
 #### Student Tests Required
 
-Note that we will *not* be providing copies of our Gradescope
-submission tests for this assignment.
+Note that we will *not* be providing copies of our Gradescope submission tests for this assignment.
 
-In order to get full credit for the testing portion of the grade, you must submit JUnit 5 tests that provide full *line coverage* of the `HybridDeque` class. You do not need to worry about branch coverage. Your tests should be in a separate file named `TestHybridDeque.java`.
+In order to get full credit for the testing portion of the grade, you must submit JUnit 5 tests that provide full *line coverage* of the `HybridDeque` class. Your tests should be in a separate file named `TestHybridDeque.java`.
 
-You can check coverage using your IDE:
+The CS Wiki has [a helpful guide](https://wiki.cs.jmu.edu/student/junit/v5) on writing JUnit tests. Use this to help you!
 
-* [VS Code Coverage](https://code.visualstudio.com/docs/editor/testing#_test-coverage)
-* [Eclipse Coverage](https://www.cs.cornell.edu/courses/JavaAndDS/files/codeCoverage.pdf)
-* [IntelliJ Coverage](https://www.jetbrains.com/help/idea/code-coverage.html)
+Here are some additional guidelines for tests:
+
+* Your code **must pass** your tests for Gradescope to run.
+    * You **must** submit tests to Gradescope in order to receive any points.
+* Tests do not need to conform to the style guide, meaning you <u>do not need to provide JavaDoc comments</u> for your tests.
+* You do not need to test any methods from Part C. Gradescope will display them as missed, but you can ignore them.
+* You do not need to worry about branch coverage. Gradescope will display branch coverage, but will not deduct points.
+* You can check coverage using your IDE:
+    * [VS Code Coverage](https://code.visualstudio.com/docs/editor/testing#_test-coverage)
+    * [Eclipse Coverage](https://www.cs.cornell.edu/courses/JavaAndDS/files/codeCoverage.pdf)
+    * [IntelliJ Coverage](https://www.jetbrains.com/help/idea/code-coverage.html)
 
 Just because you have 100% line coverage doesn't mean your tests are good OR your code is correct. You will need to write tests that cover all possible cases, including edge cases. Gradescope tests will be the final say on whether your code is correct. If your tests pass, but Gradescope says your code is incorrect, you are probably not testing thoroughly enough.
 
 ### Part B Submission
 
-Submit both `HybridDeque.java` and `TestHybridDeque.java` to Gradescope after you complete these methods.
+Submit both `HybridDeque.java` and `TestHybridDeque.java` to Gradescope after you complete these methods. Failure to submit tests will result in a 0% for the entire assignment.
 
 Gradescope will run multiple tests against each of the methods you implement. You will receive points based on each method/component you fully implement. Gradescope will also check to see if your methods work with different block sizes and also evaluate the efficiency of your code.
+
+The error messages from Gradescope will typically not be very helpful, but they <u>will</u> indicate which method is failing. See [the tips below](#gradescope-tips) for more info.
 
 ## Part C: Mid-Deque Removal
 
