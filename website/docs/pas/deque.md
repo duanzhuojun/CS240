@@ -133,6 +133,11 @@ for the initial step above:
 
 !!! hint
     Where would "A" be stored in the diagram above? It's **not** at index 0 in the block. Think about the `Cursor` class and what it represents.
+    The `leftCursor` should be pointing to the left-most item and the `rightCursor` should be pointing to right-most item.
+
+    If you call `offerLast()`, should the item be placed at the current position of `rightCursor`? Would that make sense? Or should it be the next position? Does that ensure both cursors are valid?
+
+==**Updated 2/19:**== In addition, when all items are removed from a block, that block needs to be deleted. In Java, this is done by making sure there are no remaining references pointing to that object. This way, the Hybrid Deque doesn't waste any space that it doesn't need.
 
 ## Part A: Hybrid Deque Readiness Quiz in Gradescope
 
@@ -282,6 +287,7 @@ Some issues to keep in mind while implementing removal:
   removed by shifting subsequent elements to the left. YOUR CODE
   DOESN'T NEED TO HANDLE THESE TWO CASES DIFFERENTLY. For the sake of
   simplicity, we suggest that you *always* shift elements to either the left or right.
+* ==**Updated 2/19:**== What do you do if after a removal, a block is empty? You should remove all references to that block (aka make all those references `null`), unless it is the only block left.
 
 ### Part C Submission
 
