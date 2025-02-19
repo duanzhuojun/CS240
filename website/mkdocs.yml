@@ -16,6 +16,7 @@ nav:
     - lab/collections.md
     - lab/iterators.md
     - "Lab 3: Linked Lists": lab/linkedlists.md
+    - "Lab 4: Linked Deque": lab/linkeddeque.md
   - Assignments:
     - "PA 1: Multiset": pas/multiset.md
     - "PA 2: Hybrid Deque": pas/deque.md

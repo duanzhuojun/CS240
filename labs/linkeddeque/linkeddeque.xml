@@ -1,0 +1,36 @@
+<gradescope_autograder type="gradingtier" tweak_script_url="https://w3.cs.jmu.edu/wangid/misc/fix_packages.py">
+
+  <criteria>
+  
+    <criterion name="Compile" 
+               description="Does your code compile on its own?" 
+               max_score="0" optional="false" success_required="yes" />
+
+    <criterion name="CompileOfficialTests" 
+               description="Does your code compile against the official tests?"
+               max_score="0" optional="false" success_required="yes" />
+
+    <criterion name="SelfTests" 
+               tool="JUnit" 
+               description="Does your code pass your tests?" 
+               max_score="2" optional="false" success_required="no">
+      <grader     class="edu.jmu.cs.gradingtier.unittests.junit.AllOrNothingUnitTestPenalizer" 
+                  options="" />
+      <summarizer class="edu.jmu.cs.gradingtier.unittests.junit.FailedUnitTestSummarizer" 
+                  options="hints:verbose" />
+    </criterion>    
+
+    <criterion name="OfficialTests" 
+               tool="JUnit" 
+               description="Does your code pass the official tests?" 
+               max_score="8" optional="false" success_required="no">
+      <grader     class="edu.jmu.cs.gradingtier.unittests.junit.VariablePercentagePerSuccessUnitTestRewarder" 
+                  options="conversion:truncate;max_score:10" />
+      <summarizer class="edu.jmu.cs.gradingtier.unittests.junit.FailedUnitTestSummarizer" 
+                  options="hints:verbose" />
+    </criterion>
+    
+  </criteria>
+
+
+</gradescope_autograder>
