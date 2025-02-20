@@ -120,17 +120,15 @@ public class LinkedDeque<E> extends AbstractDeque<E> {
 
     Node newNode = new Node(item, null, head);
 
-    if (head != null) {
-      head.prev = newNode; // This node is now the previous node of the head
+    if (size == 0) { // Consider the case when the deque is empty.
+      head = newNode;
+      tail = newNode;
+    } else { // Have at least one element in the deque.
+      head.prev = newNode;
+      head = newNode;
     }
 
-    head = newNode; // The new node is now the head
-
-    if (tail == null) {
-      tail = head; // If the deque was empty, the tail is also the head
-    }
-
-    size++; // Increase the size of the deque
+    size++;
     return true;
   }
 
@@ -147,6 +145,11 @@ public class LinkedDeque<E> extends AbstractDeque<E> {
   public E pollFirst() {
     // This should remove AND return the first element in the deque.
 
+    // There are three cases to consider:
+    // 1. The deque is empty.
+    // 2. The deque has only one element.
+    // 3. The deque has more than one element.
+
     // TODO
 
     return null;
@@ -155,6 +158,11 @@ public class LinkedDeque<E> extends AbstractDeque<E> {
   @Override
   public E pollLast() {
     // This should remove AND return the last element in the deque.
+
+    // There are three cases to consider:
+    // 1. The deque is empty.
+    // 2. The deque has only one element.
+    // 3. The deque has more than one element.
 
     // TODO
 
@@ -197,11 +205,14 @@ public class LinkedDeque<E> extends AbstractDeque<E> {
 
       // Hints:
       // 1. Make sure you know which node to remove. It's the last node visited by next().
-      // 2. You will need to update the references of the nodes before and after the node
-      //    to be removed.
-      // 3. Sometimes, there won't be a node before or after the node to be removed. In
-      //    cases, what should be updated instead?
-      // 4. Don't forget to update the size of the deque.
+      // 2. You will need to think about three possible cases:
+      //    a. If "last" is the first node in the deque.
+      //       (Tip: do you have a method do remove the first node?)
+      //    b. If "last" is the last node in the deque.
+      //       (Tip: do you have a method to remove the last node?)
+      //    c. If "last" is in the middle of the deque.
+      //       (The nodes before and after "last" need to be updated.)
+      // 3. Don't forget to update the size of the deque.
 
       // TODO
     }

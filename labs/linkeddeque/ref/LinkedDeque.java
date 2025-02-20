@@ -120,14 +120,12 @@ public class LinkedDeque<E> extends AbstractDeque<E> {
 
     Node newNode = new Node(item, null, head);
 
-    if (head != null) {
-      head.prev = newNode; // This node is now the previous node of the head
-    }
-
-    head = newNode; // The new node is now the head
-
-    if (tail == null) {
-      tail = head;
+    if (size == 0) {
+      head = newNode;
+      tail = newNode;
+    } else {
+      head.prev = newNode;
+      head = newNode;
     }
 
     size++;
@@ -140,14 +138,12 @@ public class LinkedDeque<E> extends AbstractDeque<E> {
 
     Node newNode = new Node(item, tail, null);
 
-    if (tail != null) {
+    if (size == 0) {
+      head = newNode;
+      tail = newNode;
+    } else {
       tail.next = newNode;
-    }
-
-    tail = newNode;
-
-    if (head == null) {
-      head = tail;
+      tail = newNode;
     }
 
     size++;
@@ -158,16 +154,17 @@ public class LinkedDeque<E> extends AbstractDeque<E> {
   public E pollFirst() {
     // This should remove AND return the first element in the deque.
 
-    if (head == null) {
+    if (size == 0) {
       return null;
     }
 
     E data = head.item;
-    head = head.next;
 
-    if (head == null) {
+    if (size == 1) {
+      head = null;
       tail = null;
     } else {
+      head = head.next;
       head.prev = null;
     }
 
@@ -179,16 +176,17 @@ public class LinkedDeque<E> extends AbstractDeque<E> {
   public E pollLast() {
     // This should remove AND return the last element in the deque.
 
-    if (tail == null) {
+    if (size == 0) {
       return null;
     }
 
     E data = tail.item;
-    tail = tail.prev;
 
-    if (tail == null) {
+    if (size == 1) {
       head = null;
+      tail = null;
     } else {
+      tail = tail.prev;
       tail.next = null;
     }
 
@@ -230,23 +228,17 @@ public class LinkedDeque<E> extends AbstractDeque<E> {
         throw new IllegalStateException();
       }
 
-      Node left = last.prev;
-      Node right = last.next;
-
-      if (left != null) {
-        left.next = right;
+      if (last == head) {
+        pollFirst();
+      } else if (last == tail) {
+        pollLast();
       } else {
-        head = right;
+        last.prev.next = last.next;
+        last.next.prev = last.prev;
+        size--;
       }
 
-      if (right != null) {
-        right.prev = left;
-      } else {
-        tail = left;
-      }
-
-      last = null;
-      size--;
+      last = null; // Don't allow remove() to be called twice in a row
     }
   }
 }
