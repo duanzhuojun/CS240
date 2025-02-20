@@ -77,6 +77,23 @@ Don't forget about the special case when the deque has only one element:
 
 Here, you'll need to update both `head` and `tail`.
 
+## Hints
+
+**For poll methods**, don't leave any references to the Node you remove!
+
+* For example, if I had [A, B, C] and called pollLast(), tail should be pointing to node B, and node B's .next should be null.
+* Otherwise, Java will not actually delete node C and your linked deque will still think it exists!
+
+**For the iterator's remove method**, here are a few tips:
+
+* Don't worry about "current". The "last" reference already points to the item you need to remove. Work with "last".
+* There are a few special cases to consider:
+    1. What if "last" points to the first item in the list (aka head)? Do you have a method you can call that removes the first item? Call it.
+    2. What if "last" points to the last item in the list (aka tail)? Do you have a method you can call that removes the last item? Call it.
+    3. Otherwise, you are removing from the middle. You are guaranteed that "last" is surrounded by two other nodes. Think about the references you need to change here.
+* After removing "last", don't hold a reference to it anymore! Set "last" to null.
+
+
 ## Submission
 
 Submit `LinkedDeque.java` and `TestLinkedDeque.java` to Gradescope. Your code must pass your own tests to receive full credit.

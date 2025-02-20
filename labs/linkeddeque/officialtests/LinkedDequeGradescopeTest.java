@@ -54,6 +54,7 @@ public class LinkedDequeGradescopeTest {
 
     assertEquals(149, deque.pollFirst(), "Expected 149 as the first element for [149, 159, 240].");
     assertEquals(2, deque.size(), "Testing size after calling pollFirst() once.");
+    assertEquals("[159, 240]", deque.toString(), "If pollFirst() is called on [149, 159, 240], there should no longer be any references to 149 in the deque!");
 
     assertEquals(159, deque.pollFirst(), "Expected 159 as the first element for [159, 240].");
     assertEquals(1, deque.size(), "Testing size after calling pollFirst() twice.");
@@ -73,6 +74,7 @@ public class LinkedDequeGradescopeTest {
 
     assertEquals(149, deque.pollLast(), "Expected 149 as the last element for [240, 159, 149].");
     assertEquals(2, deque.size(), "Testing size after calling pollLast() once.");
+    assertEquals("[240, 159]", deque.toString(), "If pollLast() is called on [240, 159, 149], there should no longer be any references to 149 in the deque!");
 
     assertEquals(159, deque.pollLast(), "Expected 159 as the last element for [240, 159].");
     assertEquals(1, deque.size(), "Testing size after calling pollLast() twice.");
