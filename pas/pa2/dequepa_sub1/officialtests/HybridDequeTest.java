@@ -1,6 +1,8 @@
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestClassOrder;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.ClassOrderer;
 import org.junit.jupiter.api.MethodOrderer.OrderAnnotation;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Order;
@@ -20,6 +22,7 @@ import java.util.NoSuchElementException;
  *
  */
 @TestMethodOrder(OrderAnnotation.class)
+@TestClassOrder(ClassOrderer.OrderAnnotation.class)
 public class HybridDequeTest {
 
   public static int BLOCK_SIZE = 64;
@@ -34,7 +37,6 @@ public class HybridDequeTest {
 
   @BeforeEach
   public void setUp() throws Exception {
-    System.out.println("Setting up...");
     HybridDeque.setBlockSize(BLOCK_SIZE);
     sDeque = new HybridDeque<>();
     iDeque = new HybridDeque<>();
@@ -45,6 +47,7 @@ public class HybridDequeTest {
   // -----------------------------------
 
   @Nested
+  @Order(1)
   @TestMethodOrder(OrderAnnotation.class)
   public class EmptyDequeTests {
 
@@ -81,6 +84,7 @@ public class HybridDequeTest {
   // -----------------------------------
 
   @Nested
+  @Order(2)
   @TestMethodOrder(OrderAnnotation.class)
   public class ClearTests {
 
@@ -119,6 +123,7 @@ public class HybridDequeTest {
   // -----------------------------------
 
   @Nested
+  @Order(3)
   @TestMethodOrder(OrderAnnotation.class)
   public class OfferLastTests {
 
@@ -202,6 +207,7 @@ public class HybridDequeTest {
   // -----------------------------------
 
   @Nested
+  @Order(4)
   @TestMethodOrder(OrderAnnotation.class)
   public class OfferFirstTests {
 
@@ -290,6 +296,7 @@ public class HybridDequeTest {
   // -----------------------------------
 
   @Nested
+  @Order(5)
   @TestMethodOrder(OrderAnnotation.class)
   public class PollFirstTests {
 
@@ -468,6 +475,7 @@ public class HybridDequeTest {
   // -----------------------------------
 
   @Nested
+  @Order(6)
   @TestMethodOrder(OrderAnnotation.class)
   public class PollLastTests {
 
@@ -646,6 +654,7 @@ public class HybridDequeTest {
   // -----------------------------------
 
   @Nested
+  @Order(7)
   @TestMethodOrder(OrderAnnotation.class)
   public class ForwardIteratorTests {
     private static int forwardIteratorCount = 0;
@@ -716,6 +725,7 @@ public class HybridDequeTest {
   // -----------------------------------
 
   @Nested
+  @Order(8)
   @TestMethodOrder(OrderAnnotation.class)
   public class ReverseIteratorTests {
     private static int reverseIteratorCount = 0;
@@ -788,6 +798,7 @@ public class HybridDequeTest {
   // -----------------------------------
 
   @Nested
+  @Order(9)
   @TestMethodOrder(OrderAnnotation.class)
   public class EqualsTests {
 
@@ -899,6 +910,7 @@ public class HybridDequeTest {
   // -----------------------------------
 
   @Nested
+  @Order(10)
   @TestMethodOrder(OrderAnnotation.class)
   public class AlternateBlockSizesTests {
 
@@ -1046,6 +1058,7 @@ public class HybridDequeTest {
   // -----------------------------------
 
   @Nested
+  @Order(11)
   @TestMethodOrder(OrderAnnotation.class)
   public class EfficiencyTests {
 
