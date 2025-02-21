@@ -26,10 +26,10 @@ public class HybridDequeTest {
   private HybridDeque<String> sDeque;
   private HybridDeque<Integer> iDeque;
 
-  private void assertAllTestsPassed(String method, int passed, int total) {
-    String results = method + "() | " + passed + "/" + total + " tests passed.";
+  private void assertAllTestsPassed(String name, int passed, int total) {
+    String results = name + " | " + passed + "/" + total + " tests passed.";
     System.out.println(results);
-    assertEquals(total, passed, "----->  " + results + "  <-----\t");
+    assertEquals(total, passed, "-----  " + results + "  -----\t");
   }
 
   @BeforeEach
@@ -847,8 +847,9 @@ public class HybridDequeTest {
   // Test Alternate Block Sizes
   // -----------------------------------
 
+  private static int alternateBlockSizesCount = 0;
+
   @Test
-  @Grading(points = "2")
   public void testAllMethodsBlockSize64() {
     HybridDeque.setBlockSize(64);
 
@@ -894,8 +895,6 @@ public class HybridDequeTest {
       assertEquals(i, it.next());
     }
 
-
-
     Deque<Integer> deque1 = new HybridDeque<>();
     deque.clear();
     for (int i = 0; i < num; i++) {
@@ -909,10 +908,10 @@ public class HybridDequeTest {
     assertFalse(deque1.equals(deque));
     assertFalse(deque.equals(deque1));
 
+    alternateBlockSizesCount++;
   }
 
   @Test
-  @Grading(points = "2")
   public void testAllMethodsAlternateBlockSizes() {
     HybridDeque.setBlockSize(8);
 
@@ -974,12 +973,21 @@ public class HybridDequeTest {
     assertFalse(deque1.equals(deque));
     assertFalse(deque.equals(deque1));
 
+    alternateBlockSizesCount++;
   }
 
-
   @Test
-  @Grading(points = "0.5")
-  void testSizeEfficiency() {
+  @Grading(points = "4")
+  @Order(Integer.MAX_VALUE)
+  public void passedTestsForBlockSize() {
+    assertAllTestsPassed("block size tests", alternateBlockSizesCount, 2);
+  }
+
+  // -----------------------------------
+  // TESTS FOR EFFICIENCY
+  // -----------------------------------
+
+  private double sizeEfficiency() {
     Deque<Integer> deque = new HybridDeque<>();
     long startTime;
     long endTime;
@@ -1010,14 +1018,26 @@ public class HybridDequeTest {
     double secondsBig = (endTime - startTime) / 1000000000.0;
 
     System.out.println("size() | small: " + secondsSmall + " vs big: " + secondsBig + " | ratio: " + secondsBig / secondsSmall);
-
-    assertTrue(secondsBig < 2 * secondsSmall, "It looks like you don't have an O(1) size method." + " (" + secondsBig / secondsSmall + ")");
-
+    
+    return secondsBig / secondsSmall;
   }
 
   @Test
   @Grading(points = "0.5")
-  void testClearEfficiency() {
+  void testSizeEfficiency() {
+    
+    final int TRIALS = 3;
+
+    double ratio = 0;
+    for (int i = 0; i < TRIALS; i++) {
+      ratio += sizeEfficiency();
+    }
+    ratio /= TRIALS;
+
+    assertTrue(ratio < 2, "It looks like you don't have an O(1) size method." + " (Instructor: " + (int)(ratio) + ")");
+  }
+
+  private double clearEfficiency() {
     Deque<Integer> deque = new HybridDeque<>();
     long startTime;
     long endTime;
@@ -1047,19 +1067,29 @@ public class HybridDequeTest {
       totalTimeBig += endTime - startTime;
     }
 
-
-
     double secondsBig = (totalTimeBig) / 1000000000.0;
 
     System.out.println("clear() | small: " + secondsSmall + " vs big: " + secondsBig + " | ratio: " + secondsBig / secondsSmall);
 
-    assertTrue(secondsBig < 2 * secondsSmall, "It looks like you don't have an O(1) clear method." + " (" + secondsBig / secondsSmall + ")");
+    return secondsBig / secondsSmall;
   }
-
 
   @Test
   @Grading(points = "0.5")
-  void testOfferLastEfficiency() {
+  void testClearEfficiency() {
+    
+    final int TRIALS = 3;
+
+    double ratio = 0;
+    for (int i = 0; i < TRIALS; i++) {
+      ratio += clearEfficiency();
+    }
+    ratio /= TRIALS;
+
+    assertTrue(ratio < 2, "It looks like you don't have an O(1) clear method." + " (Instructor: " + (int)(ratio) + ")");
+  }
+
+  private double offerLastEfficiency() {
     Deque<Integer> deque1 = new HybridDeque<>();
     Deque<Integer> deque2 = new HybridDeque<>();
     long startTime;
@@ -1082,14 +1112,25 @@ public class HybridDequeTest {
     double secondsBig = (endTime - startTime) / 1000000000.0;
     System.out.println("offerLast() | small: " + secondsSmall + " vs big: " + secondsBig + " | ratio: " + secondsBig / secondsSmall);
 
-    assertTrue(secondsBig < 20 * secondsSmall,
-        "It looks like you don't have an O(1) offerLast method." + " (" + secondsBig / secondsSmall + ")");
-
+    return secondsBig / secondsSmall;
   }
 
   @Test
   @Grading(points = "0.5")
-  void testOfferFirstEfficiency() {
+  void testOfferLastEfficiency() {
+    
+    final int TRIALS = 3;
+
+    double ratio = 0;
+    for (int i = 0; i < TRIALS; i++) {
+      ratio += offerLastEfficiency();
+    }
+    ratio /= TRIALS;
+
+    assertTrue(ratio < 20, "It looks like you don't have an O(1) offerLast method." + " (Instructor: " + (int)(ratio) + ")");
+  }
+
+  private double offerFirstEfficiency() {
     Deque<Integer> deque1 = new HybridDeque<>();
     Deque<Integer> deque2 = new HybridDeque<>();
     long startTime;
@@ -1112,14 +1153,25 @@ public class HybridDequeTest {
     double secondsBig = (endTime - startTime) / 1000000000.0;
     System.out.println("offerFirst() | small: " + secondsSmall + " vs big: " + secondsBig + " | ratio: " + secondsBig / secondsSmall);
 
-    assertTrue(secondsBig < 20 * secondsSmall,
-        "It looks like you don't have an O(1) offerFirst method." + " (" + secondsBig / secondsSmall + ")");
+    return secondsBig / secondsSmall;
   }
-
 
   @Test
   @Grading(points = "0.5")
-  void testPollLastEfficiency() {
+  void testOfferFirstEfficiency() {
+    
+    final int TRIALS = 3;
+
+    double ratio = 0;
+    for (int i = 0; i < TRIALS; i++) {
+      ratio += offerFirstEfficiency();
+    }
+    ratio /= TRIALS;
+
+    assertTrue(ratio < 20, "It looks like you don't have an O(1) offerFirst method." + " (" + (int)(ratio) + ")");
+  }
+
+  private double pollLastEfficiency() {
     Deque<Integer> deque1 = new HybridDeque<>();
     Deque<Integer> deque2 = new HybridDeque<>();
     long startTime;
@@ -1152,15 +1204,25 @@ public class HybridDequeTest {
     double secondsBig = (endTime - startTime) / 1000000000.0;
     System.out.println("pollLast() | small: " + secondsSmall + " vs big: " + secondsBig + " | ratio: " + secondsBig / secondsSmall);
 
-    assertTrue(secondsBig < 20 * secondsSmall,
-        "It looks like you don't have an O(1) pollLast method." + " (" + secondsBig / secondsSmall + ")");
-
+    return secondsBig / secondsSmall;
   }
-
 
   @Test
   @Grading(points = "0.5")
-  void testPollFirstEfficiency() {
+  void testPollLastEfficiency() {
+    
+    final int TRIALS = 3;
+
+    double ratio = 0;
+    for (int i = 0; i < TRIALS; i++) {
+      ratio += pollLastEfficiency();
+    }
+    ratio /= TRIALS;
+
+    assertTrue(ratio < 20, "It looks like you don't have an O(1) pollLast method." + " (" + (int)(ratio) + ")");
+  }
+
+  private double pollFirstEfficiency() {
     Deque<Integer> deque1 = new HybridDeque<>();
     Deque<Integer> deque2 = new HybridDeque<>();
     long startTime;
@@ -1193,14 +1255,25 @@ public class HybridDequeTest {
     double secondsBig = (endTime - startTime) / 1000000000.0;
     System.out.println("pollFirst | small: " + secondsSmall + " vs big: " + secondsBig + " | ratio: " + secondsBig / secondsSmall);
 
-    assertTrue(secondsBig < 20 * secondsSmall,
-        "It looks like you don't have an O(1) pollFirst method." + " (" + secondsBig / secondsSmall + ")");
-
+    return secondsBig / secondsSmall;
   }
 
   @Test
   @Grading(points = "0.5")
-  void testForwardIteratorEfficiency() {
+  void testPollFirstEfficiency() {
+    
+    final int TRIALS = 3;
+
+    double ratio = 0;
+    for (int i = 0; i < TRIALS; i++) {
+      ratio += pollFirstEfficiency();
+    }
+    ratio /= TRIALS;
+
+    assertTrue(ratio < 20, "It looks like you don't have an O(1) pollFirst method." + " (" + (int)(ratio) + ")");
+  }
+
+  private double forwardIteratorEfficiency() {
     Deque<Integer> deque1 = new HybridDeque<>();
     Deque<Integer> deque2 = new HybridDeque<>();
     long startTime;
@@ -1212,26 +1285,20 @@ public class HybridDequeTest {
     }
 
     startTime = System.nanoTime();
-    for (int trial = 0; trial < 3; trial++) {
-      for (Integer i : deque1) {
-        total += i;
-      }
+    for (Integer i : deque1) {
+      total += i;
     }
 
     endTime = System.nanoTime();
     double secondsSmall = (endTime - startTime) / 1000000000.0;
-
 
     for (int i = 0; i < 10000; i++) {
       deque2.offerFirst(i);
     }
 
     startTime = System.nanoTime();
-    for (int trial = 0; trial < 3; trial++) {
-
-      for (Integer i : deque2) {
-        total += i;
-      }
+    for (Integer i : deque2) {
+      total += i;
     }
 
     endTime = System.nanoTime();
@@ -1239,13 +1306,25 @@ public class HybridDequeTest {
     double secondsBig = (endTime - startTime) / 1000000000.0;
     System.out.println("iterator | small: " + secondsSmall + " vs big: " + secondsBig + " | ratio: " + secondsBig / secondsSmall);
 
-    assertTrue(secondsBig < 20 * secondsSmall,
-        "It looks like there is an efficiency problem with your forward iterator. Make sure you are not performing unnecessary operations!" + " (" + secondsBig / secondsSmall + ")");
+    return secondsBig / secondsSmall;
   }
 
   @Test
   @Grading(points = "0.5")
-  void testForwardIteratorNextEfficiency() {
+  void testForwardIteratorEfficiency() {
+    
+    final int TRIALS = 3;
+
+    double ratio = 0;
+    for (int i = 0; i < TRIALS; i++) {
+      ratio += forwardIteratorEfficiency();
+    }
+    ratio /= TRIALS;
+
+    assertTrue(ratio < 20, "It looks like there is an efficiency problem with your forward iterator. Make sure you are not performing unnecessary operations!" + " (" + (int)(ratio) + ")");
+  }
+
+  private double forwardIteratorNextEfficiency() {
     Deque<Integer> deque1 = new HybridDeque<>();
     Deque<Integer> deque2 = new HybridDeque<>();
     long startTime;
@@ -1278,21 +1357,30 @@ public class HybridDequeTest {
       it.next();
     }
 
-
-
     endTime = System.nanoTime();
 
     double secondsBig = (endTime - startTime) / 1000000000.0;
     System.out.println("iterator.next() | small: " + secondsSmall + " vs big: " + secondsBig + " | ratio: " + secondsBig / secondsSmall);
 
-    assertTrue(secondsBig < 2 * secondsSmall,
-        "It looks like there is an efficiency problem with your forward iterator. Any single call to next should be O(1)." + " (" + secondsBig / secondsSmall + ")");
+    return secondsBig / secondsSmall;
   }
-
 
   @Test
   @Grading(points = "0.5")
-  void testDescendingIteratorEfficiency() {
+  void testForwardIteratorNextEfficiency() {
+    
+    final int TRIALS = 3;
+
+    double ratio = 0;
+    for (int i = 0; i < TRIALS; i++) {
+      ratio += forwardIteratorNextEfficiency();
+    }
+    ratio /= TRIALS;
+
+    assertTrue(ratio < 2, "It looks like there is an efficiency problem with your forward iterator. Any single call to next should be O(1)." + " (" + (int)(ratio) + ")");
+  }
+
+  private double descendingIteratorEfficiency() {
     Deque<Integer> deque1 = new HybridDeque<>();
     Deque<Integer> deque2 = new HybridDeque<>();
     long startTime;
@@ -1305,11 +1393,9 @@ public class HybridDequeTest {
     Iterator<Integer> di;
 
     startTime = System.nanoTime();
-    for (int trial = 0; trial < 3; trial++) {
-      di = deque1.descendingIterator();
-      while (di.hasNext()) {
-        total += di.next();
-      }
+    di = deque1.descendingIterator();
+    while (di.hasNext()) {
+      total += di.next();
     }
 
     endTime = System.nanoTime();
@@ -1321,13 +1407,9 @@ public class HybridDequeTest {
     }
 
     startTime = System.nanoTime();
-    for (int trial = 0; trial < 3; trial++) {
-
-      di = deque2.descendingIterator();
-      while (di.hasNext()) {
-        total += di.next();
-      }
-
+    di = deque2.descendingIterator();
+    while (di.hasNext()) {
+      total += di.next();
     }
 
     endTime = System.nanoTime();
@@ -1335,14 +1417,25 @@ public class HybridDequeTest {
     double secondsBig = (endTime - startTime) / 1000000000.0;
     System.out.println("desc_iterator | small: " + secondsSmall + " vs big: " + secondsBig + " | ratio: " + secondsBig / secondsSmall);
 
-    assertTrue(secondsBig < 20 * secondsSmall,
-        "It looks like there is an efficiency problem with your descending iterator. Make sure you are not performing unnecessary operations!" + " (" + secondsBig / secondsSmall + ")");
-
+    return secondsBig / secondsSmall;
   }
 
   @Test
   @Grading(points = "0.5")
-  void testDescendingIteratorNextEfficiency() {
+  void testDescendingIteratorEfficiency() {
+    
+    final int TRIALS = 3;
+
+    double ratio = 0;
+    for (int i = 0; i < TRIALS; i++) {
+      ratio += descendingIteratorEfficiency();
+    }
+    ratio /= TRIALS;
+
+    assertTrue(ratio < 20, "It looks like there is an efficiency problem with your descending iterator. Make sure you are not performing unnecessary operations!" + " (" + (int)(ratio) + ")");
+  }
+
+  private double descendingIteratorNextEfficiency() {
     Deque<Integer> deque1 = new HybridDeque<>();
     Deque<Integer> deque2 = new HybridDeque<>();
     long startTime;
@@ -1375,20 +1468,30 @@ public class HybridDequeTest {
       it.next();
     }
 
-
-
     endTime = System.nanoTime();
 
     double secondsBig = (endTime - startTime) / 1000000000.0;
     System.out.println("desc_iterator.next() | small: " + secondsSmall + " vs big: " + secondsBig + " | ratio: " + secondsBig / secondsSmall);
 
-    assertTrue(secondsBig < 2 * secondsSmall,
-        "It looks like there is an efficiency problem with your descending iterator. Any single call to next should be O(1)." + " (" + secondsBig / secondsSmall + ")");
+    return secondsBig / secondsSmall;
   }
 
   @Test
   @Grading(points = "0.5")
-  void testEqualsEfficiency() {
+  void testDescendingIteratorNextEfficiency() {
+    
+    final int TRIALS = 3;
+
+    double ratio = 0;
+    for (int i = 0; i < TRIALS; i++) {
+      ratio += descendingIteratorNextEfficiency();
+    }
+    ratio /= TRIALS;
+
+    assertTrue(ratio < 2, "It looks like there is an efficiency problem with your descending iterator. Any single call to next should be O(1)." + " (" + (int)(ratio) + ")");
+  }
+
+  private double equalsEfficiency() {
     Deque<Integer> deque1 = new HybridDeque<>();
     Deque<Integer> deque2 = new HybridDeque<>();
     long startTime;
@@ -1429,8 +1532,22 @@ public class HybridDequeTest {
 
     System.out.println("equals() | small: " + secondsSmall + " vs big: " + secondsBig + " | ratio: " + secondsBig / secondsSmall);
 
-    assertTrue(secondsBig < 20 * secondsSmall,
-        "It looks like there is an efficiency problem with your equals method. You may need to rethink your approach." + " (" + secondsBig / secondsSmall + ")");
+    return secondsBig / secondsSmall;
+  }
+
+  @Test
+  @Grading(points = "0.5")
+  void testEqualsEfficiency() {
+    
+    final int TRIALS = 3;
+
+    double ratio = 0;
+    for (int i = 0; i < TRIALS; i++) {
+      ratio += equalsEfficiency();
+    }
+    ratio /= TRIALS;
+
+    assertTrue(ratio < 20, "It looks like there is an efficiency problem with your equals method. You may need to rethink your approach." + " (" + (int)(ratio) + ")");
   }
 
 }
