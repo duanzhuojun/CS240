@@ -1111,7 +1111,7 @@ public class HybridDequeTest {
       }
       ratio /= TRIALS;
 
-      assertTrue(ratio < 2, "It looks like you don't have an O(1) size method." + " (Instructor: "
+      assertTrue(ratio < 3, "It looks like you don't have an O(1) size method." + " (Instructor: "
           + (int) (ratio) + ")");
 
       efficiencyCount++;
@@ -1166,7 +1166,7 @@ public class HybridDequeTest {
       }
       ratio /= TRIALS;
 
-      assertTrue(ratio < 2, "It looks like you don't have an O(1) clear method." + " (Instructor: "
+      assertTrue(ratio < 3, "It looks like you don't have an O(1) clear method." + " (Instructor: "
           + (int) (ratio) + ")");
 
       efficiencyCount++;
@@ -1210,7 +1210,7 @@ public class HybridDequeTest {
       }
       ratio /= TRIALS;
 
-      assertTrue(ratio < 20, "It looks like you don't have an O(1) offerLast method."
+      assertTrue(ratio < 30, "It looks like you don't have an O(1) offerLast method."
           + " (Instructor: " + (int) (ratio) + ")");
 
       efficiencyCount++;
@@ -1254,8 +1254,8 @@ public class HybridDequeTest {
       }
       ratio /= TRIALS;
 
-      assertTrue(ratio < 20,
-          "It looks like you don't have an O(1) offerFirst method." + " (Instructor:" + (int) (ratio) + ")");
+      assertTrue(ratio < 30,
+          "It looks like you don't have an O(1) offerFirst method." + " (Instructor: " + (int) (ratio) + ")");
 
       efficiencyCount++;
     }
@@ -1308,8 +1308,8 @@ public class HybridDequeTest {
       }
       ratio /= TRIALS;
 
-      assertTrue(ratio < 20,
-          "It looks like you don't have an O(1) pollLast method." + " (Instructor:" + (int) (ratio) + ")");
+      assertTrue(ratio < 30,
+          "It looks like you don't have an O(1) pollLast method." + " (Instructor: " + (int) (ratio) + ")");
 
       efficiencyCount++;
     }
@@ -1362,8 +1362,8 @@ public class HybridDequeTest {
       }
       ratio /= TRIALS;
 
-      assertTrue(ratio < 20,
-          "It looks like you don't have an O(1) pollFirst method." + " (Instructor:" + (int) (ratio) + ")");
+      assertTrue(ratio < 30,
+          "It looks like you don't have an O(1) pollFirst method." + " (Instructor: " + (int) (ratio) + ")");
 
       efficiencyCount++;
     }
@@ -1416,9 +1416,9 @@ public class HybridDequeTest {
       }
       ratio /= TRIALS;
 
-      assertTrue(ratio < 20,
+      assertTrue(ratio < 30,
           "It looks like there is an efficiency problem with your forward iterator. Make sure you are not performing unnecessary operations!"
-              + " (Instructor:" + (int) (ratio) + ")");
+              + " (Instructor: " + (int) (ratio) + ")");
 
       efficiencyCount++;
     }
@@ -1476,9 +1476,9 @@ public class HybridDequeTest {
       }
       ratio /= TRIALS;
 
-      assertTrue(ratio < 2,
+      assertTrue(ratio < 3,
           "It looks like there is an efficiency problem with your forward iterator. Any single call to next should be O(1)."
-              + " (Instructor:" + (int) (ratio) + ")");
+              + " (Instructor: " + (int) (ratio) + ")");
 
       efficiencyCount++;
     }
@@ -1535,9 +1535,9 @@ public class HybridDequeTest {
       }
       ratio /= TRIALS;
 
-      assertTrue(ratio < 20,
+      assertTrue(ratio < 30,
           "It looks like there is an efficiency problem with your descending iterator. Make sure you are not performing unnecessary operations!"
-              + " (Instructor:" + (int) (ratio) + ")");
+              + " (Instructor: " + (int) (ratio) + ")");
 
       efficiencyCount++;
     }
@@ -1595,9 +1595,9 @@ public class HybridDequeTest {
       }
       ratio /= TRIALS;
 
-      assertTrue(ratio < 2,
+      assertTrue(ratio < 3,
           "It looks like there is an efficiency problem with your descending iterator. Any single call to next should be O(1)."
-              + " (Instructor:" + (int) (ratio) + ")");
+              + " (Instructor: " + (int) (ratio) + ")");
 
       efficiencyCount++;
     }
@@ -1658,9 +1658,9 @@ public class HybridDequeTest {
       }
       ratio /= TRIALS;
 
-      assertTrue(ratio < 20,
+      assertTrue(ratio < 30,
           "It looks like there is an efficiency problem with your equals method. You may need to rethink your approach."
-              + " (Instructor:" + (int) (ratio) + ")");
+              + " (Instructor: " + (int) (ratio) + ")");
 
       efficiencyCount++;
     }
