@@ -99,12 +99,27 @@ public class LinkedDeque<E> extends AbstractDeque<E> {
     sb.append("[");
 
     Node current = head;
-    while (current != null) {
+
+    // WARNING: This could cause an infinite loop if there is a cycle in the list.
+    // while (current != null) {
+    //   sb.append(current.item);
+    //   if (current.next != null) {
+    //     sb.append(", ");
+    //   }
+    //   current = current.next;
+    // }
+
+    for (int i = 0; i < size; i++) {
       sb.append(current.item);
-      if (current.next != null) {
+      if (i < size - 1) {
         sb.append(", ");
       }
       current = current.next;
+    }
+
+    // Check if there are more elements in the list
+    if (current != null) {
+      sb.append(", ...");
     }
 
     sb.append("]");
