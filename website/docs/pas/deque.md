@@ -329,3 +329,5 @@ well as correctness. In other words, if you code a $\Theta(1)$
 operation in such a way that it requires $\Theta(n)$ time to
 execute, your implementation will be considered incorrect even if it
 produces the expected result.
+
+==**Updated 2/28**==: The efficiency tests can sometimes be inaccurate. If you are receiving an efficiency error on Gradescope, please double-check your implementation. If you are sure that your implementation is correct, please reach out to your instructor. They can re-run the autograder for FREE without costing an additional submission.
