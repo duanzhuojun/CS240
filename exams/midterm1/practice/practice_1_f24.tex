@@ -1,0 +1,594 @@
+\documentclass[letterpaper,addpoints]{exam}
+\usepackage[12pt]{extsizes}
+\usepackage[top=.7in,left=.7in,right=1in,bottom=.75in]{geometry}
+
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{enumerate}
+\usepackage{amssymb}
+\usepackage{amsmath}
+
+
+\lstdefinestyle{basic}{
+    basicstyle=\footnotesize\ttfamily,%
+    frame=single,
+    language=Java,
+    showlines=true,
+    showstringspaces=false,%
+}
+
+\pagestyle{headandfoot}
+\runningheader{CS 240}{Practice Midterm \#1}{Page \thepage\ of \numpages}
+\runningheadrule
+
+%%KEY%%
+\printanswers
+
+\checkboxchar{$\Box$}
+
+\newcommand{\Lim}[1]{\raisebox{0.5ex}{\scalebox{0.8}{$\displaystyle \lim_{#1}\;$}}}
+
+%-----------------------------------
+\begin{document}
+%-----------------------------------
+\begin{center}
+
+{\huge CS 240 Practice Midterm \#1} \\
+\vspace{.1in}
+{\Large Spring 2025}
+
+\vspace{.5in}
+\makebox[4in]{Name:\enspace\hrulefill}
+
+
+%\gradetable
+
+\end{center}
+
+
+\vspace{1in} Please sign your name to indicate that you agree with the
+following honor code statement:
+
+\vspace{.1in}
+\textit{I have neither given nor received unauthorized assistance on this
+examination.} 
+
+\vspace{.4in}
+\makebox[2in]{\hrulefill}
+
+
+\vspace{0.75 in}
+
+
+The following formulas may be helpful:
+
+\renewcommand{\arraystretch}{2}
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+  \cline{1-1}
+  \cline{3-3}
+  \cline{5-5}
+  $\displaystyle\sum_{i=1}^n c = cn$ & ~ &
+  $\displaystyle\sum_{i=1}^n i = \displaystyle\frac{n(n+1)}{2}$ & ~ &
+  $\displaystyle\sum_{i=0}^n r^i = \displaystyle\frac{r^{n+1} - 1}{r - 1}$ \\
+  \cline{1-1}
+  \cline{3-3}
+  \cline{5-5}
+\end{tabular}
+\end{center}
+\begin{itemize}
+
+\vspace{0.25in}
+
+\item \textbf{Big-O Definition}: For $f(n)$ a non-negative function, $f(n)$ $\in$ $O(g(n))$ if and only if there exist positive constants $c$ and $n_0$ such that
+$$f(n) \leq c g(n) \text{  for all  } n>n_0$$
+
+
+\item \textbf{Big-$\Omega$ Definition}: For $f(n)$ a non-negative function, $f(n)$ $\in$ $\Omega(g(n))$ if and only if there exist positive constants $c$ and $n_0$ such that
+$$f(n) \geq c g(n) \text{  for all  } n>n_0$$
+
+\item \textbf{Big-$\Theta$ Definition}:$f(n) \in \Theta(g(n))$ iff 
+  $$f(n) \in O(g(n))  \text{ and } f(n) \in \Omega(g(n))$$
+  
+\end{itemize}
+
+\begin{itemize}
+\item \textbf{Limit Theorem Big $O$}: $f(n) \in O(g(n))$ if $\Lim{n \rightarrow \infty} \frac{f(n)}{g(n)} \ne \infty$ 
+
+\item \textbf{Limit Theorem Big $\Omega$}:  $f \in \Omega(g)$ if $\Lim{n \rightarrow \infty} \frac{f(n)}{g(n)} \ne 0$ 
+
+\item \textbf{Limit Theorem Big $\Theta$}: 
+$f \in \Theta(g)$ iff $\Lim{n \rightarrow \infty} \frac{f(n)}{g(n)} = c$ for some $c > 0$ and $c \ne \infty$.
+\end{itemize}
+
+\renewcommand{\arraystretch}{1}
+
+
+\newpage
+\begin{questions}
+\setlength\itemsep{2\baselineskip}
+ 
+  \question[4]  Indicate whether each of the following statements is true or false:
+  
+\renewcommand{\arraystretch}{2.0}
+  \begin{tabular}{l p{5in}}
+
+
+    \fillin[F] & When describing the asymptotic performance of an
+    algorithm it is important to specify the clock speed of the CPU
+    used for testing.\\
+
+
+    \fillin[F] & If $f(n) \in O(g(n))$ then $f(n) \leq g(n)$ for all $n$.\\
+
+
+    \fillin[T] & $\Theta(n^2) \cap \Theta(n) = \emptyset$ (recall that $\cap$ is set intersection and $\emptyset$ is the empty set.)\\
+
+
+
+    \fillin[F] & In general, If an algorithm requires $\Theta(n^2)$ steps to
+    complete, then doubling the size of the input should
+    approximately double the execution time.\\
+
+ 
+    \end{tabular}
+
+
+
+\question[6]
+
+The following figure illustrates the number of steps performed by four
+different algorithms as a function their input size.  Characterize the
+performance of each algorithm by completing the three tables below.
+You may assume that each function continues to follow the same growth
+pattern as $n$ approaches infinity.  Table 1 has been started for you.
+Hints: In Table 1, each box should contain exactly one answer.  In the
+other two tables each box may contain more than one answer, and
+answers may appear more than once.
+
+\begin{center}
+\includegraphics[height=.4\textwidth]{growth_funcs.pdf}
+\end{center}
+
+
+\ifprintanswers
+\begin{tabular}{p{1.75in} p{1.75in} p{1.75in}}
+Table 1 & Table 2 & Table 3 \\
+\begin{tabular}{|p{.7in}|l|}
+\hline
+A &  $\in \Theta(\log n)$  \\ \hline %A(n)
+D &  $\in \Theta(n)$  \\ \hline
+B &  $\in \Theta(n^2)$  \\ \hline %B(n)
+C &  $\in \Theta(2^n)$  \\ \hline %C(n)
+\end{tabular} 
+&
+\begin{tabular}{|p{.7in}|l|}
+\hline
+A &  $\in O(\log n)$  \\ \hline %A(n)
+A,D &  $\in O(n)$  \\ \hline % A(n), D(n)
+A,D,B &  $\in O(n^2)$  \\ \hline % A(n), D(n), E(n), B(n)
+all &  $\in O(2^n)$  \\ \hline % all five
+\end{tabular}
+&
+\begin{tabular}{|p{.7in}|l|}
+\hline
+all &  $\in \Omega(\log n)$  \\ \hline % all
+D,B,C &  $\in \Omega(n)$  \\ \hline  % D, E, B, C
+B,C &  $\in \Omega(n^2)$  \\ \hline % B, C
+C &  $\in \Omega(2^n)$  \\ \hline % C
+\end{tabular} \\
+\end{tabular}
+
+\else
+
+\begin{tabular}{p{1.75in} p{1.75in} p{1.75in}}
+Table 1 & Table 2 & Table 3 \\
+\begin{tabular}{|p{.7in}|l|}
+\hline
+ &  $\in \Theta(\log n)$  \\ \hline %A(n)
+D(n) &  $\in \Theta(n)$  \\ \hline
+ &  $\in \Theta(n^2)$  \\ \hline %B(n)
+ &  $\in \Theta(2^n)$  \\ \hline %C(n)
+\end{tabular} 
+&
+\begin{tabular}{|p{.7in}|l|}
+\hline
+ &  $\in O(\log n)$  \\ \hline %A(n)
+ &  $\in O(n)$  \\ \hline % A(n), D(n)
+ &  $\in O(n^2)$  \\ \hline % A(n), D(n), E(n), B(n)
+ &  $\in O(2^n)$  \\ \hline % all five
+\end{tabular}
+&
+\begin{tabular}{|p{.7in}|l|}
+\hline
+ &  $\in \Omega(\log n)$  \\ \hline % all
+ &  $\in \Omega(n)$  \\ \hline  % D, E, B, C
+ &  $\in \Omega(n^2)$  \\ \hline % B, C
+ &  $\in \Omega(2^n)$  \\ \hline % C
+\end{tabular} \\
+\end{tabular}
+
+\fi
+
+
+\newpage
+
+\includegraphics[width=\linewidth]{Exam_1/practice/240_cheatsheet.png}
+
+\question[3]
+
+Is $2n^3 + 5n^2 \in O(n^2)$?
+
+Justify your answer using any of the definitions provided above. You
+must show all steps for your answer: if you use the limit definition,
+it is not enough to state the value of the limit, you must apply limit
+rules to derive the answer.  If you use the non-limit definition, you
+must make an appropriate argument in terms of $c$ and $n_0$. A yes or
+no answer without justification will receive no credit.
+
+\begin{solutionorbox}[2.25in]
+
+  \textbf{Following the pattern we saw in lecture for similar questions:}
+  
+Let $f(x) = 2n^3 + 5n^2$ and $g(x) = n^2$.
+
+Using the limit definition of Big-O:
+\begin{align*}
+\lim_{n \to \infty} \frac{f(n)}{g(n)} = \lim_{n \to \infty} \frac{2n^3 + 5n^2}{n^2} \\
+= \lim_{n \to \infty} (\frac{2n^3}{n^2} + \frac{5n^2}{n^2}) \\
+= \lim_{n \to \infty} (2n + 5) \\
+= \infty + 5 \\
+= \infty, \\
+\therefore 2n^3 + 5n^2 \notin O(n^2)
+\end{align*}
+
+Alternatively, use a proof by contradiction. Assume there exists a constant \textit{c}, then find a logical contradiction.
+
+\end{solutionorbox}
+ 
+
+\question[3] Is $2n^3 + n^2 + 100 \in \Theta(n^3)$?  Show all work as
+described in the previous question.
+
+\begin{solutionorbox}[2.25in]  
+
+\textbf{Using the constants definition requires us to prove \textit{both} Big-O and Big-$\Omega$.}
+
+Instead, use the limit definition of Big-$\Theta$.
+
+Let $f(x) = 2n^3 + n^2 + 100$ and $g(x) = n^3$:
+\begin{align*}
+\lim_{n \to \infty} \frac{f(n)}{g(n)} = \lim_{n \to \infty} \frac{2n^3 + n^2 + 100}{n^3} \\
+= \lim_{n \to \infty} (\frac{2n^3}{n^3} + \frac{n^2}{n^3} + \frac{100}{n^3}) \\
+= \lim_{n \to \infty} (2 + \frac{1}{n} + \frac{100}{n^3}) \\
+= 2 + \frac{1}{\infty} + \frac{100}{\infty^3} \\
+= 2 + 0 + 0 \\
+= 2, \\
+and\; 2 \in (0, \infty), \\
+\therefore 2n^3 + n^2 + 100 \in \Theta(n^3)
+\end{align*}
+
+\end{solutionorbox}
+
+\newpage
+
+ \question[4] Fill in the following table with the \textbf{\underline{amortized}}
+ Big-$\Theta$ time complexity of the indicated list operations for
+ both \texttt{java.util.LinkedList} and
+ \texttt{java.util.ArrayList}. \\
+
+ \ifprintanswers
+
+
+ \begin{center}
+
+    \renewcommand{\arraystretch}{1.1}
+    \begin{tabular}{|l | l | l |}
+      \hline
+      {\bf Operation} & {\bf \texttt{LinkedList}} & {\bf  \texttt{ArrayList}} \\
+      \hline
+      {\tt list.size()}               & $\Theta(1)$ & $\Theta(1)$ \\
+      \hline
+      {\tt list.contains(item)}            & $\Theta(n)$ & $\Theta(n)$ \\
+      \hline
+      {\tt list.add(item)}            & $\Theta(1)$ & $\Theta(1)$ \\
+      \hline
+      {\tt list.remove(0)}            & $\Theta(1)$ & $\Theta(n)$ \\
+      \hline
+       {\tt list.get(list.size()/2)} & $\Theta(n)$ & $\Theta(1)$ \\
+      \hline
+      {\tt list.set(list.size()/2, item)} & $\Theta(n)$ & $\Theta(1)$ \\
+      \hline
+    \end{tabular}
+
+ \end{center}
+ 
+ \else
+ 
+\begin{center}
+
+    \renewcommand{\arraystretch}{1.1}
+    \begin{tabular}{|l | l | l |}
+      \hline
+      {\bf Operation} & {\bf \texttt{LinkedList}} & {\bf  \texttt{ArrayList}} \\
+      \hline
+      {\tt list.size()}               & ~ & ~ \\
+      \hline
+      {\tt list.contains(item)}            & ~ & ~ \\
+      \hline
+      {\tt list.add(item)}            & ~ & ~ \\
+      \hline
+      {\tt list.remove(0)}            & ~ & ~ \\
+      \hline
+       {\tt list.get(list.size()/2)} & ~ & ~ \\
+      \hline
+      {\tt list.set(list.size()/2, item)} & ~ & ~ \\
+      \hline
+    \end{tabular}
+
+ \end{center}
+ \fi
+
+ \question[2]
+  The code snippet below is taken from an implementation of a
+  circular-array-based Queue: 
+
+\begin{lstlisting}[style=basic]
+	  index++;
+	  if (index == data.length) {
+		  index = 0;
+	  }
+\end{lstlisting}
+
+Rewrite this snippet using the Java remainder operator (\texttt{\%}) instead
+of a conditional statement.
+
+\begin{solutionorbox}[.75in]
+  
+\verb#  index = (index + 1) % data.length;#
+
+  or
+
+\begin{verbatim}
+  index++;
+  index = index % data.length;
+
+\end{verbatim}
+\end{solutionorbox}
+
+
+\vspace{2em}
+
+\textbf{Note:} On the real exam, expect a coding problem related to the PA instead!
+
+
+\newpage
+\question
+
+
+\begin{parts}
+
+  \part[5] For the following method, construct a precise formula
+$T(n)$ for \emph{all array element accesses}. Using that formula, determine the Big-$\Theta$ complexity
+  for each call to the method. (You \textbf{DO NOT} need to provide a proof, only state the complexity class.)
+\begin{lstlisting}[style=basic]
+  public int mystery1(int numbers[]) {
+
+    int total = 0;
+ 
+    for (int i = 0; i < numbers.length; i++) {
+        total += numbers[i];  // Count this
+    }
+
+    for (int i = 0; i < numbers.length; i++) {
+      for (int j = 0; j < numbers.length; j++) {
+        total += numbers[j]; // Count this.
+      }
+    }
+
+    return total;
+  }
+\end{lstlisting}
+
+\begin{solutionorbox}[1in]
+$T(n) = n^2 + n$, so $T(n) \in \Theta(n^2)$
+\end{solutionorbox}
+
+
+\part[3] For the following method, construct a precise formula
+$T(n)$ for \emph{all array element accesses}. Using that formula, determine the Big-$\Theta$ complexity
+  for each call to the method. (You \textbf{DO NOT} need to provide a proof, only state the complexity class.)
+\begin{lstlisting}[style=basic]
+  public static int mystery2(int[] numbers) {
+    
+    int sum = 0; 
+    
+    for (int i = 0; i < numbers.length; i++) {
+
+        sum += numbers[i]; // Count this
+      
+        for (int j = 0; j <= i; j++) {
+            sum += numbers[j]; // Count this
+        }
+    }
+    
+    return sum;
+  }
+\end{lstlisting}
+
+\begin{solutionorbox}[1in]
+$T(n) = n + \frac{n(n+1)}{2} = n + \frac{n^2}{2} + \frac{n}{2} = \frac{1}{2}n^2 + \frac{3}{2}n,\; so\; T(n) \in \Theta(n^2)$
+\end{solutionorbox}
+
+  
+\end{parts}
+
+\newpage
+\question[10] Complete the \texttt{push} and \texttt{printContents} methods 
+so that they conform to the provided Javadoc comments.  Not all
+methods are shown, but your solutions should not rely on any methods that are not shown
+(for example, you should \emph{not} assume that an
+iterator is available).
+
+\vspace{0.1in}
+
+\ifprintanswers
+\begin{lstlisting}[style=basic,frame=none]
+/**
+ * Simple Linked Stack.
+ */
+public class LinkedStack<E> {
+
+    private Node<E> top;
+    private int size;
+
+    /** Private inner node class. */
+    private class Node<E> {
+        private E item;
+        private Node<E> next;
+
+        public Node(E item, Node<E> next) {
+            this.item = item;
+            this.next = next;
+        }
+
+        // No getters or setters! Just access the instance variables directly
+        // variables directly. For example:
+        //   E item = node.item
+    }
+
+    /**
+     * Stack constructor. (Notice that there is no sentinel node.)
+     */
+    public LinkedStack() {
+        top = null;
+        size = 0;
+    }
+
+    /**
+     * Push the provided item onto the top of the stack.
+     */
+    public void push(E item) { //UNFINISHED!
+       
+        top = new Node<E>(item, top);
+        size++;
+        
+    }
+
+    /**
+     * Prints the elements stored in the stack to System.out.
+     * A newline is printed after each element. The elements are
+     * printed starting at the top of the stack.
+     */
+    public void printContents() { //UNFINISHED!
+	
+        Node<E> cur = top;
+		
+        while (cur != null) {
+            System.out.println(cur.item);
+            cur = cur.next;
+        }
+        
+    }
+
+}
+
+\end{lstlisting}
+
+\else
+
+\vspace{.1in}
+
+\begin{lstlisting}[style=basic,frame=none]
+/**
+ * Simple Linked Stack.
+ */
+public class LinkedStack<E> {
+
+    private Node<E> top;
+    private int size;
+
+    /** Private inner node class. */
+    private class Node<E> {
+        private E item;
+        private Node<E> next;
+
+        public Node(E item, Node<E> next) {
+            this.item = item;
+            this.next = next;
+        }
+
+        // No getters or setters! Just access the instance
+        // variables directly. For example:
+        //   E item = node.item
+    }
+
+    /**
+     * Stack constructor. (Notice that there is NO sentinel node.)
+     */
+    public LinkedStack() {
+        top = null;
+        size = 0;
+    }
+
+    /**
+     * Push the provided item onto the top of the stack.
+     */
+    public void push(E item) { //UNFINISHED!
+
+
+
+
+
+
+
+
+
+
+          
+    }
+
+    // Continued on next page
+\end{lstlisting}
+\newpage
+\begin{lstlisting}[style=basic,frame=none]
+    
+    /**
+     * Prints the elements stored in the stack to System.out.
+     * A newline is printed after each element. The elements are
+     * printed starting at the top of the stack.
+     *
+     * YOUR ANSWER MUST NOT MODIFY THE STACK.
+     */
+    public void printContents() { //UNFINISHED!
+
+
+
+
+
+
+
+
+
+
+
+          
+
+
+
+
+          
+    }
+
+}
+\end{lstlisting}
+
+\fi
+
+\end{questions}
+
+\newpage
+THIS PAGE INTENTIONALLY LEFT BLANK
+
+
+\end{document}

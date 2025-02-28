@@ -1,0 +1,726 @@
+\documentclass[letterpaper,addpoints]{exam}
+\usepackage[12pt]{extsizes}
+\usepackage[top=.7in,left=.7in,right=1in,bottom=.75in]{geometry}
+
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{enumerate}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{courier}
+
+
+\lstdefinestyle{basic}{
+  basicstyle=\footnotesize\ttfamily,%
+  keywordstyle=\footnotesize\ttfamily,
+    frame=single,
+    language=Java,
+    showlines=true,
+    showstringspaces=false,%
+}
+\lstset{
+    escapeinside={(*}{*)}
+}
+
+
+\pagestyle{headandfoot}
+\runningheader{CS 240}{Midterm \#1 }{Page \thepage\ of \numpages}
+\runningheadrule
+
+%%KEY%%
+%\printanswers
+
+\checkboxchar{$\Box$}
+
+\NewDocumentEnvironment{bubbles}{ +b }{%
+    \checkboxchar{\(\bigcirc\)}
+    \begin{checkboxes}
+        #1
+    \end{checkboxes}
+}
+
+\newcommand{\Lim}[1]{\raisebox{0.5ex}{\scalebox{0.8}{$\displaystyle \lim_{#1}\;$}}}
+
+%-----------------------------------
+\begin{document}
+%-----------------------------------
+\begin{center}
+
+{\huge CS 240 Midterm \#1 } \\
+\vspace{.1in}
+{\large Version B} \\
+\vspace{.4in}
+{\Large Spring 2025}
+
+\vspace{1in}
+\makebox[4in]{Name:\enspace\hrulefill}
+
+
+%\gradetable
+
+\end{center}
+
+
+\vspace{1in} Please sign your name to indicate that you agree with the
+following honor code statement:
+
+\vspace{.1in}
+\textit{I have neither given nor received unauthorized assistance on this
+examination.} 
+
+\vspace{.4in}
+\makebox[2in]{\hrulefill}
+
+
+
+\vspace{2 in}
+
+
+DO NOT OPEN THE EXAM UNTIL INSTRUCTED!
+
+
+\vspace{2 in}
+
+\textbf{The last page is provided as a formula sheet and scratch paper.}
+\\
+
+Once the exam has started, you may tear off the last page.
+
+
+\newpage
+
+\begin{questions}
+\setlength\itemsep{2\baselineskip}
+
+  \question[4]  Indicate whether each of the following statements is true or false:
+  
+\renewcommand{\arraystretch}{2.0}
+  \begin{tabular}{l p{5in}}
+
+    \fillin[T] & \textit{Amortized analysis} is a method of analyzing the costs associated with a data structure that averages the worst operations out over time. \\
+
+    \fillin[T] & In general, if an algorithm requires $\Theta(8n)$ steps to complete, then reducing the input size by half should approximately cut the execution time in half. \\
+    
+    \fillin[F] & It may be possible to develop an $\Theta(n)$ algorithm for a $\Theta (n^2)$ problem. \\
+
+    \fillin[F] & In the context of algorithm analysis, \textit{upper bound} means the same thing as \textit{worst-case}.\\
+ 
+\end{tabular}
+
+\question[10] Complete the following methods according to the \textbf{Multiset}
+project specification and the provided JavaDoc comments.
+
+The updated UML diagram is provided below for your reference:
+
+Recall that \textbf{Multiset} and \textbf{ArrayList} also implement the \texttt{Collection<E>} and \texttt{Iterable<E>} interfaces (not pictured).
+
+% UML source code: https://www.mermaidchart.com/play#pako:eNqtU8Fu2kAQ_ZWVkSJQMUWVksPGstSmVEJqlEN761ZivR7DhmWm3R3T0DT_XhtsTICkl16s8cybN2_eaB8jQzlEMorjWKEhLOxcKhTCES2lME6HYM02oTdUshTglgp36Lr40eq51yuFufVg2BKKD1-bmrgtHdsA_E1FbXjh-HpyMedrFX0XjzWxEEkyRQZfaANpuku90XnetwwrKSYDkRE50HhaGgoypvQaDQQpLPKg_jQ4U_X4_qD9I2RtMTStd9l9JfeYeg58QyXyEajjhJ-ldqFPvAD_EknV6zVTNVpMm7DbegfxsKI1vCol2N_QPxzN9IW9xXmV3AUKn1qj33uvN59t4APHT3LnrI_BwQqQK_f2-GTSHmFl8a7210Nt8DM1HtbgA0xf2DU9J-5Q1Dkx_zw65vCwPfNQtLDucAflgZi0Lj7Ld20d4Njm169XLYXEIAry3V5CRUmWfqpSHgrYmiWTt1maZD69BV5QHrYN93qtRyVbN9q3qkjhyaHEaPQn3T8ehYE3DnZqsioorHOyBwB6GNjTEmSvuLpq4viXzXkh3_14GBpy5GVvPB63tVyHha6nSXEpLlviG3Kuebr_j3o2mymMnv4CYix55A
+
+\begin{center}
+\includegraphics[width=0.8\linewidth]{Exam_1/multiset_uml_minOccurrences.png}
+\end{center}
+
+
+\newpage
+
+\begin{parts}
+
+  \part[5]
+ 
+  Complete the \texttt{minOccurrences} method in the \textbf{ArrayListMultiset} class.
+
+\vspace{1em}
+  
+  When implementing \texttt{minOccurrences}, \underline{avoid redundant functionality} and \textit{make use of existing methods where applicable}.
+  Assume all methods from the \textbf{Multiset} interface have been implemented. 
+
+% Multiset<String> ms = ...;
+
+% int maxCount = 0;
+
+% for (String x : ms) {
+% 	int c = ms.getCount(x);
+% 	if ( > maxCount) {
+% 		maxCount = c;
+% 	}
+% }
+
+% return maxCount;
+
+\ifprintanswers
+  \begin{lstlisting}[style=basic,frame=none]
+
+  /**
+   * Return the smallest number of occurrence of any object in an
+   * ArrayListMultiset, or -1 if the ArrayListMultiset is empty.
+   *
+   * @return the smallest number of occurrences
+   */
+  public int minOccurrences() {
+    int minCount = 0;
+
+    for (String x : elements) {
+        int c = getCount(x);
+        if ( c < maxCount) {
+            minCount = c;
+        }
+    }
+    return minCount;
+  }
+  \end{lstlisting}
+\else
+  \begin{lstlisting}[style=basic,frame=none]
+
+  /**
+   * Return the smallest number of occurrences of any object in an
+   * ArrayListMultiset, or -1 if the ArrayListMultiset is empty.
+   *
+   * For example, if the ArrayListMultiset contains:
+   *     [A, A, A, B, B, C]
+   * then minOccurrences() should return 1. 
+   *
+   * @return the smallest number of occurrences
+   */
+  public int minOccurrences() {
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+  }
+  \end{lstlisting}
+\fi
+\newpage
+ \part[5]
+  Complete the \texttt{ReverseIterator} class below.  This is a \textbf{private inner class} in \texttt{ArrayListMultiset}. 
+
+
+\ifprintanswers
+   \begin{lstlisting}[style=basic,frame=none]
+  /**
+   * The ReverseIterator provides access to the elements in
+   * the ArrayListMultiset. Elements are returned in order
+   * from right to left.
+   */
+  private class ReverseIterator implements Iterable<E> {
+
+    // Instance variables
+    // Do NOT add any other instance variables!!!
+    private int index;
+
+    public ReverseIterator() {
+      // UNFINISHED
+      index = elements.size() - 1;
+
+
+
+    }
+    
+    @Override
+    public boolean hasNext() {
+      if (index >= 0) {return true;}
+      return false;
+
+
+
+
+      
+    }
+
+    @Override
+    public E next() {
+    
+      if (!hasNext()) {
+        throw new NoSuchElementException();
+      }
+      
+      // UNFINISHED
+      E item = elements.get(index);
+      index--;
+      return item;
+
+
+
+
+
+
+      
+    }
+
+  }
+
+  \end{lstlisting}
+\else
+  \begin{lstlisting}[style=basic,frame=none]
+  /**
+   * The ReverseIterator provides access to the elements in
+   * the ArrayListMultiset. Elements are returned in order
+   * from right to left.
+   */
+  private class ReverseIterator implements Iterator<E> {
+
+    // Instance variables
+    // Do NOT add any other instance variables!!!
+    private int index;
+
+    public ReverseIterator() {
+      // UNFINISHED
+
+
+
+
+    }
+    
+    @Override
+    public boolean hasNext() {
+      // UNFINISHED
+
+
+
+
+      
+    }
+
+    @Override
+    public E next() {
+    
+      if (!hasNext()) {
+        throw new NoSuchElementException();
+      }      
+      
+      // UNFINISHED
+
+
+
+
+
+
+
+
+      
+    }
+
+  }
+
+  \end{lstlisting}
+\fi
+\end{parts}
+%%%%%% solution
+% index--;
+%%%%%% solution
+% if (index >= 0) return true;
+% return false;
+%%%%%% solution
+% E item = elements.get(index);
+% index--;
+% return item;
+
+\newpage
+
+\question[3]
+
+Is $10n^3 + 3n \in O(n^3)?$
+
+Justify your answer using \textbf{the non-limit/constants definition} and make an appropriate argument in terms of $c$ and $n_0$.
+In addition, \underline{show all steps} for your answer to get full credits. 
+
+\begin{solutionorbox}[3in]
+
+\textbf{Following the pattern we saw in lecture for similar questions:}
+  
+Let $f(n) = 5n^2 + n$ and $g(n) = 3n^2$.\\
+Observe that $3n^3 \leq 3n^3$, and $3n \leq 3n^3$ for $n \geq 1$.\\
+Choose $n_0 = 1$, and find $c$ such that $f(n) \leq c * g(n)$ for $n > 1$:\\
+$10n^3 + 3n \le 10n^3 + 3n^3$\\
+$10n^3 + 3n \leq 13n^3$\\
+$10n^3 + 3n \leq 13n^3$\\
+So $c=13, n_0=1$ will satisfy the definition of Big-O.
+
+\end{solutionorbox}
+
+
+\question[3] Is $log_2(n) + n \in \Theta(n^2)$?  
+
+Justify your answer using the \textbf{limit definition}, it is not enough to state the value of the limit, you must apply limit rules to derive the answer.
+In addition, \underline{show all steps} for your answer to get full credits.
+
+\begin{solutionorbox}[3in]  
+Let $f(n) = log_2(n) + n$ and $g(n) = n^2$.\\
+Using the limit definition, find $\Lim{n \to \infty} \frac{f(n)}{g(n)}$:
+\begin{align*}
+\lim_{n \to \infty} \frac{f(n)}{g(n)} = \lim_{n \to \infty} \frac{log_2(n) + n}{n^2} \\
+= \lim_{n \to \infty} (\frac{log_2(n)}{n^2}) + \lim_{n \to \infty} (\frac{n}{n^2}) \\
+(L'H) = \lim_{n \to \infty} (\frac{1/(n*ln(2))}{2n}) + \lim_{n \to \infty} (\frac{1}{n}) \\
+= \lim_{n \to \infty} (\frac{1}{2n * n * ln(2)}) + 0 \\
+= 0 + 0 \\
+= 0 \\
+0 \notin (0, \infty) \\
+\\
+\therefore log_2(n) + n \notin \Theta(n^2)
+\end{align*}
+
+\end{solutionorbox}
+
+\newpage
+
+ \question[4]
+
+ For each of the following list operations, determine which implementation is generally faster: \texttt{java.util.LinkedList} or \texttt{java.util.ArrayList}.
+ 
+If there is no difference in performance, write \textbf{SAME}.
+If \texttt{java.util.LinkedList} is faster, write \textbf{L}.
+If \texttt{java.util.ArrayList} is faster, write \textbf{A}.
+
+ \vspace{1em}
+
+ As a reminder, \texttt{LinkedList} is doubly-linked with both a head and tail reference, and recall that \texttt{ArrayList} is dynamic. (For \texttt{ArrayList}, you must consider the \textbf{amortized} performance)
+
+ \ifprintanswers
+
+
+ \begin{center}
+
+    \renewcommand{\arraystretch}{1.1}
+    \begin{tabular}{|l | l |}
+      \hline
+      {\bf Operation} & {\bf Faster?}\\
+      \hline
+       {\tt list.add(item)}            & SAME \\
+      \hline
+      {\tt list.add(0, item)}            & L\\
+      \hline
+      {\tt list.remove(0)}            &L \\
+      \hline
+      {\tt list.contains(item)}            & SAME  \\
+      \hline
+     
+       {\tt list.get(list.size()/2)} & A \\
+      \hline
+      {\tt list.set(list.size()/2, item)} & A \\
+      \hline
+    \end{tabular}
+
+ \end{center}
+ 
+ \else
+ 
+\begin{center}
+
+    \renewcommand{\arraystretch}{1.1}
+    \begin{tabular}{|l | p{4cm} |}
+      \hline
+      {\bf Operation} & {\bf Faster?}\\
+      \hline
+      {\tt list.add(item)}            & \\
+      \hline
+      {\tt list.add(0, item)}            & \\
+      \hline
+      {\tt list.remove(0)}            & \\
+      \hline
+      {\tt list.contains(item)}            &  \\
+      \hline
+       {\tt list.get(list.size()/2)} &  \\
+      \hline
+      {\tt list.set(list.size()/2, item)} &  \\
+      \hline
+    \end{tabular}
+
+
+ \end{center}
+ \fi
+
+
+\question[2]
+
+Assume that you are developing a Java implementation of the Queue ADT. 
+
+\begin{parts}
+    \part Considering time efficiency, which collection type would be a better choice for storing the queue elements: \textbf{java.util.ArrayList}
+or \textbf{java.util.LinkedList}? Or would they be equally good choices?
+
+\vspace{.5em}
+
+\begin{bubbles}
+ \choice java.util.ArrayList
+ \correctchoice java.util.LinkedList % correct
+ \choice Equally
+\end{bubbles}
+
+\vspace{1em}
+    \part Briefly justify your answer for the question above.
+    \begin{solutionorbox}[2in]
+
+In a LinkedList, adding or removing elements from either end has constant time complexity (O(1)). In an ArrayList, adding or removing elements from the head requires O(n) time due to the need for shifting elements.
+
+\end{solutionorbox}
+\end{parts}
+
+
+\newpage
+\question
+
+
+\begin{parts}
+
+  \part[5] For the following method, construct a precise \textbf{worst-case} formula
+  $W(n)$ for \emph{all underlined array element accesses}. Using that formula, determine the  Big-$\Theta$ complexity
+  for each call to the method. (You \textbf{DO NOT} need to prove the  Big-$\Theta$ relationship.)
+  \begin{lstlisting}[style=basic]
+  public static int processArr(int[] values) {
+    int[] counts = new int[99];
+    int total = 0;
+
+    for (int i = 0; i < values.length; i++) {
+      for (int j = 0; j < values.length; j++) {
+        int index = ((*\underline{values[i]}*) + (*\underline{values[j]}*)) % 10;
+        (*\underline{counts[index]++}*);
+      }
+    }
+
+    for (int k = 0; k < 99; k++) {
+      total += (*\underline{counts[k]}*);
+    }
+
+    return total;
+  }
+
+  \end{lstlisting}
+
+  \vspace{.2in}
+   \setlength\fillinlinelength{1.4in}
+  Exact growth function: \fillin[$3n^2 + 99$]  \hspace*{.5in} Big-$\Theta$ class: \fillin[$\Theta(n^2)$]
+  \vspace{.2in}
+
+
+
+  \part[3]  For the following method, construct a precise \textbf{worst-case} formula
+  $W(n)$ and a precise \textbf{best-case} formula
+  $B(n)$ for \emph{all assignments to count}. 
+  
+
+  \begin{lstlisting}[style=basic]
+  public static int mystery(double[] numbers, int target) {
+  
+    int (*\underline{count = 0}*);
+    
+    int j = 0;
+    while(numbers[j] < target){
+      (*\underline{count++}*);
+      j++;
+    }
+    
+    (*\underline{count++}*);
+    
+    return count;
+  }
+  \end{lstlisting}
+
+  \begin{itemize}
+      \item \vspace{.2in} Worst case exact growth function $W(n) = $ \fillin[$n + 2$] 
+ \item \vspace{.2in}  Best case exact growth function $B(n) = $ \fillin[$2$]
+  \end{itemize}
+
+  
+  
+  \vspace{.2in}
+
+
+  
+\end{parts}
+\newpage
+
+
+\question[6] Consider a linked structure with a \texttt{head} reference to the first \texttt{Node} in the sequence, and each \texttt{Node} has both an \texttt{item} and a reference to the \texttt{next} node.
+
+\textbf{Complete the \texttt{printEveryOther()} method as described below.}
+
+{\small Not all methods are shown, but your solutions should not rely on any methods that are not shown (for example, you should \emph{not} assume that an iterator is available).}
+
+
+\vspace{0.1in}
+
+\ifprintanswers
+\begin{lstlisting}[style=basic,frame=none]
+public class MyLinkedList<E> {
+
+    private Node<E> head;
+
+    /** Private inner node class. */
+    private class Node<E> {
+        private E item;
+        private Node<E> next;
+        
+        // No getters or setters! Just access the instance variables directly
+        // variables directly. For example:
+        //   E item = node.item;
+    }
+
+    /** Constructor. (Notice that there is NO sentinel/empty node.) */
+    public MyLinkedList() {
+        head = null;
+        size = 0;
+    }
+
+    /**
+     * Prints every item (one per line) with even index, starting with the item in head.
+     * E.g. a list with A->B->C->D would print out (on separate lines):  A C
+     */
+    public void printEveryOther() {
+        Node curr = head;
+        boolean print = true;
+        
+        while (curr != null) {
+            if (print) {
+                System.out.println(curr.item);
+            }
+
+            curr = curr.next;
+            print = !print;
+        }
+
+            OR
+
+        Node curr = head;
+        for (int i = 0; i < size; i += 2) {
+            ... // Same code inside the loop
+        }
+    }
+}
+
+\end{lstlisting}
+
+\else
+
+\vspace{.1in}
+
+\begin{lstlisting}[style=basic,frame=none]
+public class MyLinkedList<E> {
+
+    private Node<E> head;
+    private int size;
+
+    /** Private inner node class. */
+    private class Node<E> {
+        private E item;
+        private Node<E> next;
+        
+        // No getters or setters! Just access the instance variables directly.
+        // For example:    E item = node.item;
+    }
+
+    /** Constructor. (Notice that there is NO sentinel/empty node.) */
+    public MyLinkedList() {
+        head = null;
+        size = 0;
+    }
+
+    /**
+     * Prints every other item (one per line), starting with the item in head.
+     * E.g. a list with A->B->C->D would print out (on separate lines): A C
+     * 
+     * This method should NOT modify the list.
+     */
+    public void printEveryOther() {  // UNFINISHED
+\end{lstlisting}
+\vspace{3.25in}
+\begin{lstlisting}[style=basic,frame=none]
+    }
+}
+\end{lstlisting}
+
+\fi
+
+\end{questions}
+
+
+The following formulas may be helpful:
+
+\vspace{0.25in}
+
+\begin{itemize}
+
+\item  \textbf{Derivatives:}
+
+\begin{table}[h]
+    \centering
+    \renewcommand{\arraystretch}{2}
+    \begin{tabular}{|c|c|c|c|c|c|c|c|}
+        \hline
+        
+        \rule{0pt}{25pt}\textbf{Function} & $c$ & $n$ & $n^k$ & $log_2(n)$ & $2^n$ & $ln (n)$ & $e^n$ \\ \hline
+        
+        \rule{0pt}{25pt}\textbf{Derivative}  & 0   & 1   & $kn^{k-1}$   & $\frac{1}{n\ *\ ln\ 2}$   & $2^n * ln(n)$   & $\frac{1}{n}$   & $e^n$   \\ 
+        \hline
+    \end{tabular}
+    \label{tab:placeholder_label}
+\end{table}
+
+\item \textbf{L'Hôpital's Rule: }
+
+$\text{If } \lim_{n \to \infty} f(n) = \lim_{n \to \infty} g(n) = 0 \text{ or } \pm\infty, \text{ and if } f'(n) \text{ and } g'(n) \text{ exist }$, then
+
+
+\[
+\lim_{x \to \infty} \frac{f(n)}{g(n)} = \lim_{x \to \infty} \frac{f'(n)}{g'(n)}.
+\]
+
+\vspace{0.5in}
+
+\item \textbf{Big-O Definition}: For $f(n)$ a non-negative function, $f(n)$ $\in$ $O(g(n))$ if and only if there exist positive constants $c$ and $n_0$ such that
+$$f(n) \leq c * g(n) \text{  for all  } n>n_0$$
+
+
+\item \textbf{Big-$\Omega$ Definition}: For $f(n)$ a non-negative function, $f(n)$ $\in$ $\Omega(g(n))$ if and only if there exist positive constants $c$ and $n_0$ such that
+$$f(n) \geq c * g(n) \text{  for all  } n>n_0$$
+
+\item \textbf{Big-$\Theta$ Definition}:$f(n) \in \Theta(g(n))$ iff 
+  $$f(n) \in O(g(n))  \text{ and } f(n) \in \Omega(g(n))$$
+  
+\vspace{0.5in}
+
+\item \textbf{Limit Theorem Big $O$}: $f(n) \in O(g(n))$ if $\Lim{n \rightarrow \infty} \frac{f(n)}{g(n)} \in [0, \infty)$ 
+
+\vspace{.5em}
+
+\item \textbf{Limit Theorem Big $\Omega$}:  $f(n) \in \Omega(g(n))$ if $\Lim{n \rightarrow \infty} \frac{f(n)}{g(n)} \in (0, \infty]$ 
+
+\vspace{.5em}
+
+\item \textbf{Limit Theorem Big $\Theta$}: 
+$f(n) \in \Theta(g(n))$ iff $\Lim{n \rightarrow \infty} \frac{f(n)}{g(n)} \in (0, \infty)$
+\end{itemize}
+
+\renewcommand{\arraystretch}{1}
+
+
+\newpage
+
+\newpage
+THIS PAGE INTENTIONALLY LEFT BLANK
+
+\vspace{0.3in}
+
+\textbf{Turn this in when you are done!}
+
+\end{document}
