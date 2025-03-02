@@ -248,7 +248,9 @@ Here are some additional guidelines for tests:
 * Your code **must pass** your tests for Gradescope to run.
     * You **must** submit tests to Gradescope in order to receive any points.
 * Tests do not need to conform to the style guide, meaning you <u>do not need to provide JavaDoc comments</u> for your tests.
-* You do not need to test any methods from Part C. Gradescope will display them as missed, but you can ignore them.
+* ==Updated 3/2:== You do not need to test any methods from Part C. Gradescope will display them as missed, but you can ignore them.
+    * However, any other methods included in the `HybridDeque.java` file _must_ be tested, including `Cursor` methods!
+    * If there are methods you don't ever use, then you should either test them or remove them. (Or think about if you should use them!)
 * You do not need to worry about branch coverage. Gradescope will display branch coverage, but will not deduct points.
 * You can check coverage using your IDE:
     * [VS Code Coverage](https://code.visualstudio.com/docs/editor/testing#_test-coverage)
