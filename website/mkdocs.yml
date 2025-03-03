@@ -12,6 +12,7 @@ nav:
     - act/arraylist.md
     - "Activity 4: Algorithm Analysis": act/algorithm_analysis.md
     - "Activity 5: Limit Definitions": act/limit_definitions.md
+    - "Activity 6: Developing Recurrences": act/developing_recurrences.md
   - Labs:
     - lab/collections.md
     - lab/iterators.md
