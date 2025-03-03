@@ -263,6 +263,8 @@ Just because you have 100% line coverage doesn't mean your tests are good OR you
 
 Submit both `HybridDeque.java` and `TestHybridDeque.java` to Gradescope after you complete these methods. Failure to submit tests will result in a 0% for the entire assignment.
 
+==**Updated 3/3:**== You will need to have all methods in the `HybridDeque` class defined in order for the autograder to run. You do <u>not need to implement methods from Part C</u>, but they should exist in your code. You may just have them throw an `UnsupportedOperationException` if you wish.
+
 Gradescope will run multiple tests against each of the methods you implement. You will receive points based on each method/component you fully implement. Gradescope will also check to see if your methods work with different block sizes and also evaluate the efficiency of your code.
 
 The error messages from Gradescope will typically not be very helpful, but they <u>will</u> indicate which method is failing. See [the tips below](#gradescope-tips) for more info.
