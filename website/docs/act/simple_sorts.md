@@ -51,6 +51,9 @@ If a section is hidden behind a "Continue" button, you should make sure that you
 <!-- SECTION_END -->
 <!-- SECTION_START -->
 
+!!! tip "Don't have physical objects?"
+    You can use a virtual deck of cards online: [**Deck of Cards**](https://deck.of.cards/old/)
+
 2. Using cards, pieces of paper, dice, or other objects, arrange the following numbers in an array like so:
 
     | Index | 0 | 1 | 2 | 3 |
