@@ -1,0 +1,39 @@
+<gradescope_autograder type="gradingtier" max_submissions="10" penalty_per_extra_submission="-1">
+ 
+
+  <criteria>
+  
+    <criterion name="Compile" 
+               description="Does your code compile on its own?" 
+               max_score="0" optional="false" success_required="yes" />
+
+    <criterion name="CompileOfficialTests" 
+               description="Does your code compile against the official tests?"
+               max_score="0" optional="false" success_required="yes" />
+ 
+    <criterion name="Style" 
+               tool="Checkstyle" options="configuration:google_checks.xml"  
+               description="Does your code contain style defects?" 
+               max_score="5" optional="false" success_required="no">
+
+      <grader     class="edu.jmu.cs.gradingtier.style.checkstyle.SeverityBasedPerDefectStylePenalizer" 
+                  options="default_deduction:1; excluded_files:.*Test.*" />
+      <summarizer class="edu.jmu.cs.gradingtier.style.checkstyle.ByFileStyleSummarizer" 
+                  options="excluded_files:.*Test.*" />
+    </criterion>
+    
+    <criterion name="OfficialTests" 
+               tool="JUnit" 
+               description="Does your code pass the official tests?" 
+               max_score="60" optional="false" success_required="no">
+      <grader     class="edu.jmu.cs.gradingtier.unittests.junit.VariablePointsPerSuccessUnitTestRewarder" 
+                  options="conversion:ceiling;max_score:60" />
+      <summarizer class="edu.jmu.cs.gradingtier.unittests.junit.FailedUnitTestSummarizer" 
+                  options="hints:verbose" />
+    </criterion>
+
+   
+    
+  </criteria>
+ 
+</gradescope_autograder>
