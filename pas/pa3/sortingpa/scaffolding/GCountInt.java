@@ -1,8 +1,10 @@
+package pas.sorting;
+
 /**
- * This class is similar to the Integer class, except that it maintains a static
- * count variable to keep track of the number of times the compareTo method is
- * called. This is useful for profiling sorting algorithms.
- * 
+ * This class is similar to the Integer class, except that it maintains a static count variable to
+ * keep track of the number of times the compareTo method is called. This is useful for profiling
+ * sorting algorithms.
+ *
  * @author CS 240 Instructors
  * @version 10/15/2021
  *
@@ -14,7 +16,7 @@ public class GCountInt implements Comparable<GCountInt> {
 
   /**
    * Initialize the integer value.
-   * 
+   *
    * @param value Integer to store
    */
   public GCountInt(int value) {
@@ -56,7 +58,7 @@ public class GCountInt implements Comparable<GCountInt> {
 
   /**
    * Return the total number of comparisons since the last reset.
-   * 
+   *
    * @return count of comparisons
    */
   public static int getComparisonCount() {
@@ -64,20 +66,17 @@ public class GCountInt implements Comparable<GCountInt> {
   }
 
   /**
-   * Return an array of CountInt's corresponding to the provided array of
-   * Integers.
-   * 
+   * Return an array of CountInt's corresponding to the provided array of Integers.
+   *
    * @param numbers The array to copy
    * @return CountInt version of the array.
    */
-  public static GCountInt[] copyIntegerArray(Integer[] numbers) {
-    GCountInt[] result = new GCountInt[numbers.length];
+  public static ArrayWrapper<GCountInt> copyIntegerArray(ArrayWrapper<Integer> numbers) {
+    ArrayWrapper<GCountInt> result = new ArrayWrapper<>(numbers.length());
 
-    for (int i = 0; i < numbers.length; i++) {
-      result[i] = new GCountInt(numbers[i]);
+    for (int i = 0; i < numbers.length(); i++) {
+      result.set(i, new GCountInt(numbers.get(i)));
     }
     return result;
   }
-
-
 }

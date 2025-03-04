@@ -1,8 +1,10 @@
+package pas.sorting;
+
 import java.util.Random;
 
 /**
  * Sequence generators for testing sort algorithms.
- * 
+ *
  * @author CS 240 Instructors
  * @version 3/2024
  *
@@ -15,26 +17,26 @@ public class Generators {
    * Generate a random sequence of Integers with the indicated size. The entries in the resulting
    * sequence will be drawn from all possible integers with equal probability.
    */
-  public static Integer[] generateRandom(int size) {
+  public static ArrayWrapper<Integer> generateRandom(int size) {
     if (gen == null) {
       gen = new Random();
     }
-    Integer[] result = new Integer[size];
+    ArrayWrapper<Integer> result = new ArrayWrapper<>(size);
 
     for (int i = 0; i < size; i++) {
-      result[i] = gen.nextInt();
+      result.set(i, gen.nextInt());
     }
     return result;
   }
 
   /**
-   * Generate an sequence of Integers with the indicated size. The entries in the resulting sequence
+   * Generate a sequence of Integers with the indicated size. The entries in the resulting sequence
    * will be in the range 0 to size-1.
    */
-  public static Integer[] generateOrdered(int size) {
-    Integer[] result = new Integer[size];
+  public static ArrayWrapper<Integer> generateOrdered(int size) {
+    ArrayWrapper<Integer> result = new ArrayWrapper<>(size);
     for (int i = 0; i < size; ++i) {
-      result[i] = i;
+      result.set(i, i);
     }
     return result;
   }
@@ -42,14 +44,14 @@ public class Generators {
   /**
    * Generate a worst-case input array for quicksort.
    */
-  public static Integer[] generateEvil(int size) {
+  public static ArrayWrapper<Integer> generateEvil(int size) {
 
     // Space for the result
-    Integer[] result = new Integer[size];
+    ArrayWrapper<Integer> result = new ArrayWrapper<>(size);
 
-    int[] indices = new int[size];
+    ArrayWrapper<Integer> indices = new ArrayWrapper<>(size);
     for (int i = 0; i < size; i++) {
-      indices[i] = i;
+      indices.set(i, i);
     }
 
     for (int k = size - 1; k >= 0; k--) {
@@ -59,19 +61,13 @@ public class Generators {
 
       // so we want to make the value that originated at this index the
       // largest remaining.
-      result[indices[mid]] = k;
+      result.set(indices.get(mid), k);
 
       // quicksort would then perform this swap to move whatever was
       // at mid to the end.
-      int tmp = indices[mid];
-      indices[mid] = indices[k];
-      indices[k] = tmp;
+      indices.swap(mid, k);
     }
 
     return result;
-
   }
-
-
-
 }

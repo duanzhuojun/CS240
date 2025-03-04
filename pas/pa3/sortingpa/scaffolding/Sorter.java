@@ -1,3 +1,5 @@
+package pas.sorting;
+
 /**
  * Functional interface for sorting methods.
  *
@@ -7,5 +9,5 @@
  */
 @FunctionalInterface
 public interface Sorter<T extends Comparable<T>> {
-  void sort(T[] items);
+  void sort(ArrayWrapper<T> items);
 }
