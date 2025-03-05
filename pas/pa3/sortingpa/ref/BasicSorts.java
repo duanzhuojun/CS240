@@ -21,11 +21,10 @@ public class BasicSorts {
       T cur = items.get(i);
       int j = i;
       for (; (j > 0) && (cur.compareTo(items.get(j - 1)) < 0); j--) {
-        // items[j] = items[j - 1];
         items.set(j, items.get(j - 1));
 
       }
-      // items[j] = cur;
+
       items.set(j, cur);
     }
   }
@@ -38,10 +37,9 @@ public class BasicSorts {
       T cur = items.get(i);
       int j = i;
       for (; (j > start) && (cur.compareTo(items.get(j - 1)) < 0); j--) {
-        // items[j] = items[j - 1];
         items.set(j, items.get(j - 1));
       }
-      // items[j] = cur;
+
       items.set(j, cur);
     }
   }
@@ -59,19 +57,9 @@ public class BasicSorts {
           bigindex = j; // Remember bigger index
         }
       }
-      // swap(items, bigindex, items.length() - i - 1); // Put it into place
+
       items.swap(bigindex, items.length() - i - 1);
     }
-  }
-
-
-  /**
-   * Swap items i and j in the provided array.
-   */
-  public static <T extends Comparable<T>> void swap(T[] items, int i, int j) {
-    T tmp = items[i];
-    items[i] = items[j];
-    items[j] = tmp;
   }
 
 }

@@ -124,8 +124,8 @@ public class GradescopeImprovedMergeTest {
     Sorter<GCountInt> mSorter = (items) -> MergeSort.mergeSort(items);
     Sorter<GCountInt> mSorterNew = (items) -> MergeSortImproved.mergeSortHalfSpace(items);
 
-    ArrayWrapper<GCountInt> values1 = GCountInt.copyIntegerArray(gen.generate(100000));
-    ArrayWrapper<GCountInt> values2 = SortTestUtils.copyOf(values1);
+    ArrayWrapper<GCountInt> values1 = new ArrayWrapper<>(GCountInt.copyIntegerArray(gen.generate(100000)));
+    ArrayWrapper<GCountInt> values2 = ArrayWrapper.copyOf(values1);
 
     mSorter.sort(values1);
     int totalMerge = GCountInt.getComparisonCount();

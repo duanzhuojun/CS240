@@ -101,7 +101,7 @@ class GradescopeIntroSortTest {
     // sorter = (items) -> QuickSort.quickSort(items);
     Generator gen = (size) -> Generators.generateEvil(size);
 
-    ArrayWrapper<GCountInt> values = GCountInt.copyIntegerArray(gen.generate(250));
+    ArrayWrapper<GCountInt> values = new ArrayWrapper<>(GCountInt.copyIntegerArray(gen.generate(250)));
 
     GCountInt.resetComparisonCount();
     sorter.sort(values);
@@ -124,8 +124,8 @@ class GradescopeIntroSortTest {
     Sorter<GCountInt> qSorter = (items) -> QuickSort.quickSort(items);
 
 
-    ArrayWrapper<GCountInt> values1 = GCountInt.copyIntegerArray(gen.generate(100000));
-    ArrayWrapper<GCountInt> values2 = SortTestUtils.copyOf(values1);
+    ArrayWrapper<GCountInt> values1 = new ArrayWrapper<>(GCountInt.copyIntegerArray(gen.generate(100000)));
+    ArrayWrapper<GCountInt> values2 = ArrayWrapper.copyOf(values1);
 
     GCountInt.resetComparisonCount();
     iSorter.sort(values1);
@@ -146,18 +146,18 @@ class GradescopeIntroSortTest {
   private static int SORT_SIZE = 1000;
 
   private static ArrayWrapper<Integer> getNumbers() {
-    ArrayWrapper<Integer> numbers = new ArrayWrapper<>(SORT_SIZE);
+    Integer[] numbers = new Integer[SORT_SIZE];
     for (int i = 0; i < SORT_SIZE; i++) {
-      numbers.set(i, SORT_SIZE - i - 1);
+      numbers[i] = SORT_SIZE - i - 1;
     }
-    return numbers;
+    return new ArrayWrapper<>(numbers);
   }
 
   @Test
   @Order(9)
   public void testmergeSubsortAdaptiveSortWholeArrayReverseOrder() {
     ArrayWrapper<Integer> numbers = getNumbers();
-    ArrayWrapper<Integer> copy = SortTestUtils.copyOf(numbers);
+    ArrayWrapper<Integer> copy = ArrayWrapper.copyOf(numbers);
     MergeSortImproved.mergeSubsortAdaptive(numbers, 0, numbers.length() - 1);
     SortTestUtils.sort(copy, 0, numbers.length());
     SortTestUtils.assertArrayEquals(copy, numbers);
@@ -168,7 +168,7 @@ class GradescopeIntroSortTest {
   @Order(10)
   public void testmergeSubsortAdaptiveSortAllButLastReverseOrder() {
     ArrayWrapper<Integer> numbers = getNumbers();
-    ArrayWrapper<Integer> copy = SortTestUtils.copyOf(numbers);
+    ArrayWrapper<Integer> copy = ArrayWrapper.copyOf(numbers);
     MergeSortImproved.mergeSubsortAdaptive(numbers, 0, numbers.length() - 2);
     SortTestUtils.sort(copy, 0, numbers.length() - 1);
     SortTestUtils.assertArrayEquals(copy, numbers);
@@ -179,7 +179,7 @@ class GradescopeIntroSortTest {
   @Order(11)
   public void testmergeSubsortAdaptiveSortAllButFirstReverseOrder() {
     ArrayWrapper<Integer> numbers = getNumbers();
-    ArrayWrapper<Integer> copy = SortTestUtils.copyOf(numbers);
+    ArrayWrapper<Integer> copy = ArrayWrapper.copyOf(numbers);
     MergeSortImproved.mergeSubsortAdaptive(numbers, 1, numbers.length() - 1);
     SortTestUtils.sort(copy, 1, numbers.length());
     SortTestUtils.assertArrayEquals(copy, numbers);
@@ -191,7 +191,7 @@ class GradescopeIntroSortTest {
   @Order(12)
   public void testmergeSubsortAdaptiveSortAllButFirstAndLastReverseOrder() {
     ArrayWrapper<Integer> numbers = getNumbers();
-    ArrayWrapper<Integer> copy = SortTestUtils.copyOf(numbers);
+    ArrayWrapper<Integer> copy = ArrayWrapper.copyOf(numbers);
     MergeSortImproved.mergeSubsortAdaptive(numbers, 1, numbers.length() - 2);
     SortTestUtils.sort(copy, 1, numbers.length() - 1);
     SortTestUtils.assertArrayEquals(copy, numbers);

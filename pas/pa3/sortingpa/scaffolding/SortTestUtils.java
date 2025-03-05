@@ -23,24 +23,6 @@ public class SortTestUtils {
     }
   }
 
-  protected static <T> ArrayWrapper<T> copyOf(ArrayWrapper<T> original) {
-
-    ArrayWrapper<T> copy = new ArrayWrapper<>(original.length());
-    for (int i = 0; i < original.length(); i++) {
-      copy.set(i, original.get(i));
-    }
-    return copy;
-  }
-
-  protected static <T> ArrayWrapper<T> copyOf(T[] original) {
-
-    ArrayWrapper<T> copy = new ArrayWrapper<>(original.length);
-    for (int i = 0; i < original.length; i++) {
-      copy.set(i, original[i]);
-    }
-    return copy;
-  }
-
   protected static <T extends Comparable<T>> void sort(ArrayWrapper<T> array) {
 
     insertionSort(array, 0, array.length() - 1);
@@ -89,7 +71,7 @@ public class SortTestUtils {
    */
   protected static void checkSortOrdering(ArrayWrapper<Integer> numbers, Sorter<Integer> sorter) {
 
-    ArrayWrapper<Integer> copy = copyOf(numbers);
+    ArrayWrapper<Integer> copy = ArrayWrapper.copyOf(numbers);
     sort(copy);
     sorter.sort(numbers);
     for (int i = 0; i < numbers.length(); i++) {
@@ -99,7 +81,7 @@ public class SortTestUtils {
 
   protected static void checkSortStability(ArrayWrapper<Integer> numbers, Sorter<Integer> sorter) {
 
-    ArrayWrapper<Integer> copy = copyOf(numbers);
+    ArrayWrapper<Integer> copy = ArrayWrapper.copyOf(numbers);
     sort(copy);
     sorter.sort(numbers);
     for (int i = 0; i < numbers.length(); i++) {

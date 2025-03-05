@@ -17,26 +17,38 @@ public class Generators {
    * Generate a random sequence of Integers with the indicated size. The entries in the resulting
    * sequence will be drawn from all possible integers with equal probability.
    */
-  public static ArrayWrapper<Integer> generateRandom(int size) {
+  public static Integer[] generateRandom(int size) {
     if (gen == null) {
       gen = new Random();
     }
-    ArrayWrapper<Integer> result = new ArrayWrapper<>(size);
+    Integer[] result = new Integer[size];
 
     for (int i = 0; i < size; i++) {
-      result.set(i, gen.nextInt());
+      result[i] = gen.nextInt();
+    }
+    return result;
+  }
+
+  /**
+   * Generate an sequence of Integers with the indicated size. The entries in the resulting sequence
+   * will be in the range 0 to size-1.
+   */
+  public static Integer[] generateOrdered(int size) {
+    Integer[] result = new Integer[size];
+    for (int i = 0; i < size; ++i) {
+      result[i] = i;
     }
     return result;
   }
 
   /**
    * Generate a sequence of Integers with the indicated size. The entries in the resulting sequence
-   * will be in the range 0 to size-1.
+   * will be in the range size-1 to 0.
    */
-  public static ArrayWrapper<Integer> generateOrdered(int size) {
-    ArrayWrapper<Integer> result = new ArrayWrapper<>(size);
+  public static Integer[] generateReverse(int size) {
+    Integer[] result = new Integer[size];
     for (int i = 0; i < size; ++i) {
-      result.set(i, i);
+      result[i] = size - i - 1;
     }
     return result;
   }
@@ -44,14 +56,14 @@ public class Generators {
   /**
    * Generate a worst-case input array for quicksort.
    */
-  public static ArrayWrapper<Integer> generateEvil(int size) {
+  public static Integer[] generateEvil(int size) {
 
     // Space for the result
-    ArrayWrapper<Integer> result = new ArrayWrapper<>(size);
+    Integer[] result = new Integer[size];
 
-    ArrayWrapper<Integer> indices = new ArrayWrapper<>(size);
+    int[] indices = new int[size];
     for (int i = 0; i < size; i++) {
-      indices.set(i, i);
+      indices[i] = i;
     }
 
     for (int k = size - 1; k >= 0; k--) {
@@ -61,11 +73,13 @@ public class Generators {
 
       // so we want to make the value that originated at this index the
       // largest remaining.
-      result.set(indices.get(mid), k);
+      result[indices[mid]] = k;
 
       // quicksort would then perform this swap to move whatever was
       // at mid to the end.
-      indices.swap(mid, k);
+      int tmp = indices[mid];
+      indices[mid] = indices[k];
+      indices[k] = tmp;
     }
 
     return result;

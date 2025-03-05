@@ -16,5 +16,5 @@ public interface Generator {
    * @param size The length of the resulting array
    * @return The populated array
    */
-  ArrayWrapper<Integer> generate(int size);
+  Integer[] generate(int size);
 }
