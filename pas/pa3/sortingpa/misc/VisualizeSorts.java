@@ -13,7 +13,7 @@ import org.knowm.xchart.XYChartBuilder;
 public class VisualizeSorts {
 
   private static final int MAX_N = 100;
-  private static final int NUM_TRIALS = 5;
+  private static final int NUM_TRIALS = 3;
 
   public static void main(String[] args) {
     plotBasicSorts();
@@ -40,18 +40,21 @@ public class VisualizeSorts {
         ArrayWrapper<Integer> data3 = ArrayWrapper.copyOf(data);
         ArrayWrapper<Integer> data4 = ArrayWrapper.copyOf(data);
 
+        ArrayWrapper.resetTotalOperations(); // Always call RESET before sorting
         BasicSorts.insertionSort(data);
-        averageOperationsInsertion += data.getOperationCount();
+        averageOperationsInsertion += ArrayWrapper.getTotalOperations();
 
+        ArrayWrapper.resetTotalOperations();
         BasicSorts.selectionSort(data2);
-        averageOperationsSelection += data2.getOperationCount();
+        averageOperationsSelection += ArrayWrapper.getTotalOperations();
 
         ArrayWrapper.resetTotalOperations();
         MergeSort.mergeSort(data3);
-        averageOperationsMerge += ArrayWrapper.getTotalOperations(); // Needed because MergeSort uses multiple arrays
+        averageOperationsMerge += ArrayWrapper.getTotalOperations();
 
+        ArrayWrapper.resetTotalOperations();
         QuickSort.quickSort(data4);
-        averageOperationsQuick += data4.getOperationCount();
+        averageOperationsQuick += ArrayWrapper.getTotalOperations();
       }
 
       averageOperationsInsertion /= NUM_TRIALS;

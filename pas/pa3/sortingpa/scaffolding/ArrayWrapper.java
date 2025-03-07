@@ -14,13 +14,16 @@ public class ArrayWrapper<E> {
 
   /**
    * Reset the total number of operations performed on all arrays.
+   * 
+   * Do NOT call this method in your sorting algorithms. It should be used
+   * for testing and running experiments only.
    */
   protected static void resetTotalOperations() {
     totalOperations = 0;
   }
 
   /**
-   * Get the total number of operations performed on all arrays.
+   * Get the total number of operations performed since the last reset.
    *
    * @return the total number of operations
    */
@@ -29,7 +32,7 @@ public class ArrayWrapper<E> {
   }
 
   /**
-   * Create a new ArrayWrapper with a copy of the given array.
+   * Create a new ArrayWrapper with a COPY of the given array.
    *
    * @param <T> the type of the elements in the array
    * @param original the array to copy
@@ -42,7 +45,7 @@ public class ArrayWrapper<E> {
   }
 
   /**
-   * Create a new ArrayWrapper with a copy of the given ArrayWrapper.
+   * Create a new ArrayWrapper with a COPY of the given ArrayWrapper.
    *
    * @param <T> the type of the elements in the array
    * @param original the ArrayWrapper to copy
@@ -58,7 +61,6 @@ public class ArrayWrapper<E> {
   // Instance variables and methods below
 
   private E[] data;
-  private int operations;
 
   /**
    * Create a new array with the given length.
@@ -72,8 +74,6 @@ public class ArrayWrapper<E> {
     }
 
     data = (E[]) new Object[length];
-    operations = 0;
-
     totalOperations += length; // Treat allocation of array as operations
   }
 
@@ -88,17 +88,7 @@ public class ArrayWrapper<E> {
     }
 
     data = array;
-    operations = 0;
-
     totalOperations += array.length; // Treat allocation of array as operations
-  }
-
-  /**
-   * Increment the number of operations performed on this array.
-   */
-  private void incrementOperations() {
-    operations++;
-    totalOperations++;
   }
 
   /**
@@ -113,7 +103,7 @@ public class ArrayWrapper<E> {
       throw new ArrayIndexOutOfBoundsException("Index " + index + " is out of bounds.");
     }
 
-    incrementOperations();
+    totalOperations++;
     return data[index];
   }
 
@@ -129,7 +119,7 @@ public class ArrayWrapper<E> {
       throw new ArrayIndexOutOfBoundsException("Index " + index + " is out of bounds.");
     }
 
-    incrementOperations();
+    totalOperations++;
     data[index] = value;
   }
 
@@ -162,15 +152,6 @@ public class ArrayWrapper<E> {
    */
   public int length() {
     return data.length;
-  }
-
-  /**
-   * Get the number of operations performed on this array.
-   *
-   * @return the number of operations
-   */
-  public int getOperationCount() {
-    return operations;
   }
 
   /**
