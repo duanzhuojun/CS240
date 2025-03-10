@@ -17,8 +17,15 @@ practice, most code libraries follow one of two paths: either they
 provide a modified version of quicksort that is able to avoid
 worst-case behavior on typical inputs, or they provide a modified
 version of merge sort that is able to close some of the performance
-gap through careful optimizations<sup>*</sup>.
+gap through careful optimizations[^1].
 
+[^1]: The second approach has recently become popular. Both Python (starting
+in version 2.3) and Java (starting in version 7) use Timsort as their
+default sorting algorithm. Timsort is a modified version of merge sort
+that includes several enhancements: it uses a more space-efficient
+merge operation, it takes advantage of partially sorted arrays by
+finding and merging existing sorted regions, and it uses a
+non-recursive binary insertion sort to handle short unsorted regions.
 
 The objective of this assignment is to write modified versions of
 merge and quicksort that exhibit better performance than the standard
@@ -31,36 +38,59 @@ the impact of your improvements.
 The following zip file contains starter code, including the sort
 implementations provided by our textbook.
 
-[sorting.zip](sorting.zip)
+[**sorting.zip**](sorting.zip)
 
 This zip file has the following contents:
 
-*   Sorting algorithms:
-    * `BasicSorts.java` - Includes selection sort and insertion sort. (UNFINISHED.  See Part 2 below.)
+* Sorting algorithms:
+    * `BasicSorts.java` - Includes selection sort and insertion sort. (UNFINISHED. See Part 2 below.)
     * `MergeSort.java` - Includes merge sort.
     * `QuickSort.java` - Includes quicksort.
     * `MergeSortImproved.java`  (UNFINISHED.  See Parts 1 & 2 below.)
     * `IntrospectiveSort.java` (UNFINISHED. See Part 3 below.)
-* An application for  timing sorting algorithms:
-    * `SortProfiler.java`
-    * `Sorter.java` - Functional Interface for sorting methods.
-    * `Generator.java` - Functional Interface for generator methods.
-    * `Generators.java` - Static methods for generating test data.
-* Array wrapper class:
+* An example of how to analyze the performance of sorting algorithms:
+    * `AnalyzeSorts.java` - A simple driver that demonstrates how to count operations for the basic provided sorts
+* And the **ArrayWrapper** class:
     * The `ArrayWrapper.java` class provides a wrapper around a standard Java array, allowing for more controlled manipulation and analysis of sorting algorithms.
-      * Instead of directly sorting a Java array, all operations must be performed on an `ArrayWrapper` object. This class internally maintains an array and provides methods such as `get`, `set`, and `swap` to access and modify its values.
-      * Additionally, `ArrayWrapper` includes the `getTotalOperations` method, which tracks the total number of operations performed since the last reset. The primary motivation for using `ArrayWrapper` instead of a raw Java array is to facilitate efficiency analysis.
-      * When comparing sorting algorithms, a common approach is to implement them and measure their execution times, a technique known as `empirical comparison`. However, fair empirical comparisons can be challenging since the runtime of many sorting algorithms depends on the specific characteristics of the input values. By using the `ArrayWrapper` class, we can analyze sorting algorithms more effectively by measuring the cost in terms of the number of operations performed on the underlying array, providing a more controlled and insightful comparison.
+    * Instead of directly sorting a Java array, all operations must be performed on an `ArrayWrapper` object. This class internally maintains an array and provides methods such as `get`, `set`, and `swap` to access and modify its values.
+    * Additionally, `ArrayWrapper` includes the `getTotalOperations` method, which tracks the total number of operations performed since the last reset. The primary motivation for using `ArrayWrapper` instead of a raw Java array is to facilitate performance analysis.
 
+### Array Wrapper Example
 
-Note that `SortProfiler` relies on the [JOpt Simple](http://jopt-simple.github.io/jopt-simple/) library for
-handling command-line arguments. You will need to have
-[jopt-simple-5.0.4.jar](https://repo1.maven.org/maven2/net/sf/jopt-simple/jopt-simple/5.0.4/jopt-simple-5.0.4.jar)
-in your classpath to use the application.
+You can use the ArrayWrapper like so:
+
+```java
+ArrayWrapper<Integer> myArray = new ArrayWrapper<>(10); // Create an array of size 10
+
+myArray.set(0, 5); // Set the first element (index 0) to 5
+myArray.set(1, 3); // Set the second element (index 1) to 3
+
+myArray.swap(0, 1); // Swap the first and second elements
+
+int firstElement = myArray.get(0); // Get the first element
+System.out.println(firstElement); // Should print 3
+
+int length = myArray.length(); // Get the length of the array (NOTE: This is a METHOD)
+System.out.println(length); // Should print 10
+```
+
+The ArrayWrapper class allows you to count operations performed by a sorting algorithm. You are **not** allowed to use regular Java arrays for this assignment. You <u>must</u> use the provided `ArrayWrapper` class.
+
+Additionally, you may not call `resetTotalOperations` in your sorting algorithms. This method is only for use in the `AnalyzeSorts` class when measuring the number of operations.
+
+!!! info "Measuring Time vs. Counting Operations"
+    When comparing sorting algorithms, one approach is to implement them and measure their execution times. However, fair comparisons can be challenging since the runtime of many sorting algorithms depends on the specific characteristics of the input values, the performance of the computer, and other real-world factors.
+    
+    By using the `ArrayWrapper` class, we can analyze sorting algorithms more effectively by measuring the cost in terms of the number of operations performed on the underlying array, providing a more controlled and insightful comparison.
 
 ## Part 1 - Improved Merges
 
-In this part, you need to complete the `mergeSortHalfSpace` method in `MergeSortImproved.java`.
+In this part, you need to complete the `mergeSortHalfSpace` methods in `MergeSortImproved.java`.
+
+!!! note "Recursive Helper Method"
+    Because the `mergeSortHalfSpace` method is recursive, you will need to implement a recursive helper method that takes additional parameters to specify the range of the array to sort. This helper method should be kept private.
+
+    See the provided `mergeSort` method in `MergeSort.java` for an example!
 
 The merge algorithm described in our textbook consists of the
 following two stages:
@@ -77,23 +107,18 @@ cuts both of those values from $n$ to around $n/2$:
     2. Merge the values from the temporary array and the second
        pre-sorted half into the original array.
 
-
 Some ASCII graphics will help illustrate this process. Suppose these
 are the two sorted sub-arrays that need to be merged:
 
 Original sorted sub-arrays:
-<div style="border-style:solid; padding:3px; margin:3px; background-color:floralwhite;">
 ```
       ________________________________________
   ...| 1 | 3 | 5 | 7 | 9 | 2 | 4 | 6 | 8 | 10 |...
       ----------------------------------------
  start-^           mid-^               end-^
 ```
-</div>
-
 <br/>
 Instantiate a temporary array large enough for the first sorted sub-array:
-<div style="border-style:solid; padding:3px; margin:3px; background-color:floralwhite;">
 ```
       ___________________
      |   |   |   |   |   |
@@ -105,11 +130,8 @@ Instantiate a temporary array large enough for the first sorted sub-array:
       ----------------------------------------
  start-^           mid-^               end-^
 ```
-</div>
-
 <br/>
 Copy the sorted first half into the temporary array:
-<div style="border-style:solid; padding:3px; margin:3px; background-color:floralwhite;">
 ```
          ___________________
         | 1 | 3 | 5 | 7 | 9 |
@@ -119,14 +141,11 @@ Copy the sorted first half into the temporary array:
      ...|   |   |   |   |   | 2 | 4 | 6 | 8 | 10 |...
          ----------------------------------------
 ```
-</div>
-
 <br/>
 Initialize `tmpIndex` to be the index of the first position (0) in the
 temporary array, `rightIndex` to be the index of the first position of the
 sorted right half, and `mergeIndex` to be the next available position for
 merging:
-<div style="border-style:solid; padding:3px; margin:3px; background-color:floralwhite;">
 ```
           ___________________
          | 1 | 3 | 5 | 7 | 9 |
@@ -137,13 +156,9 @@ merging:
          ----------------------------------------
 mergeIndex-^        rightIndex-^
 ```
-</div>
-
-
 <br/>
 Since `temp[tmpIndex] < items[rightIndex]`, `temp[tmpIndex]` is copied to `items[mergeIndex]`.
 `tmpIndex` and `mergeIndex` are incremented.
-<div style="border-style:solid; padding:3px; margin:3px; background-color:floralwhite;">
 ```
        ___________________
       | 1 | 3 | 5 | 7 | 9 |
@@ -154,12 +169,9 @@ Since `temp[tmpIndex] < items[rightIndex]`, `temp[tmpIndex]` is copied to `items
        ----------------------------------------
  mergeIndex-^    rightIndex-^
 ```
-</div>
-
 <br/>
 Since `items[rightIndex] < temp[tmpIndex]`, `items[rightIndex]` is copied to `items[mergeIndex]`.
 `rightIndex` and `mergeIndex` are incremented.
-<div style="border-style:solid; padding:3px; margin:3px; background-color:floralwhite;">
 ```
        ___________________
       | 1 | 3 | 5 | 7 | 9 |
@@ -170,11 +182,8 @@ Since `items[rightIndex] < temp[tmpIndex]`, `items[rightIndex]` is copied to `it
        ----------------------------------------
      mergeIndex-^    rightIndex-^
 ```
-</div>
-
 <br/>
 Continue Merging until complete:
-<div style="border-style:solid; padding:3px; margin:3px; background-color:floralwhite;">
 ```
        ___________________
       | 1 | 3 | 5 | 7 | 9 |
@@ -183,23 +192,18 @@ Continue Merging until complete:
    ...| 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |...
        ----------------------------------------
 ```
-</div>
 
-Use the sort profiling tool to test your finished implementation. You
-should not expect your improved merge sort to be dramatically faster
-than the provided implementation. Since array assignments are very
-fast relative to calls to `compareTo`, the speed impact will be
-minimal.  The main advantage here is the savings in space.
-
+We recommend writing tests to verify that your implementation is correct and sorting the array as expected.
 
 ## Part 2 - Switching Strategies
 
-In this part, you need to complete
+In this part, you need to complete:
 
 1. `insertionSubsort` method in `BasicSorts.java`.
 
-2. the `mergeSortAdaptive` and `mergeSubsortAdaptive` methods in `MergeSortImproved.java`, where `mergeSubsortAdaptive` is the helper method for `mergeSortAdaptive`.
+2. The `mergeSortAdaptive` methods in `MergeSortImproved.java`.
 
+    * Again, one of these methods will be a recursive helper method.
 
 The next improvement is based on the observation that merge sort is
 actually slower than simple $\Theta(n^2)$ sorts for small input
@@ -209,17 +213,14 @@ that asymptotic analysis is only concerned with rates of growth. A
 $\Theta(n \log n)$ algorithm will always be faster than a
 $\Theta(n^2)$ algorithm eventually, but that doesn't mean the
 $\Theta(n^2)$ algorithm can't be faster for small inputs. The
-following figure was created by timing merge sort and insertion sort
-on small randomly ordered arrays from size 2 to size 150:
+following figure was created by comparing merge sort and insertion sort
+on small randomly ordered arrays from size 2 to size 100:
 
+![](sorting/performance.png)
 
-<img src="timings.svg" alt="Sort timings" style=" display: block;
-    margin-left: auto;
-    margin-right: auto">
-
-As you can see, insertion sort is faster until around $n = 100$. At
+As you can see, insertion sort is faster until around $n = 37$. At
 that point, merge sort becomes faster and it remains faster for all
-larger inputs.
+larger inputs. One of the largest costs of merge sort is the overhead needed to create a temp array at the start of the process.
 
 A a reminder, the following pseudocode describes the overall logic of
 the merge sort Algorithm:
@@ -253,49 +254,48 @@ The following pseudocode describes this alternate approach:
 Choosing an appropriate value for `MERGE_SORT_THRESHOLD` requires some
 experimentation. One of the requirements of this assignment is that
 you select an appropriate threshold value and provide data to justify
-your choice. *Simply selecting the crossover point based on the figure
-above is not a reasonable strategy*.  The point where the two lines
-cross represents the input size where the two sorts are **equally**
-fast.  Switching strategies at that input size will result in no
-speedup at all.
+your choice.
+
+!!! warning "Common Misconception"
+    **Simply selecting the crossover point (n=37) based on the figure
+    above is not a reasonable strategy**.  The point where the two lines
+    cross represents the input size where the two sorts are *equally*
+    fast. Switching strategies at that input size will result in no
+    speedup at all.
+
+    In fact, do not use the figure above to select a threshold value. Nor should you make your own version of the figure above. The figure is provided to illustrate a point, not to be used as a guide for selecting a threshold value.
 
 The only way to determine an appropriate choice for
 `MERGE_SORT_THRESHOLD` is to systematically experiment with different
-values until you find the one that leads to the best overall sorting
-performance. You should create a driver method that iterates over
-different values of `MERGE_SORT_THRESHOLD` and uses `SortProfiler` to
-evaluate each. The following minimal driver class illustrates how
-`SortProfiler` objects can be used directly without invoking the
-command line application:
+threshold values until you find the one that leads to the best overall sorting
+performance.
 
-```java
-import java.util.List;
+You will need to create a method in `AnalyzeSorts.java` that tests how well `mergeSortAdaptive` performs for different values of `MERGE_SORT_THRESHOLD`. Your goal is to figure out which threshold value leads to the lowest number of operations for `mergeSortAdaptive`. You should repeat your experiment for a few different values of `n` to ensure you have picked a threshold that works well across a range of input sizes.
 
-public class ProfileDriver {
-  public static void main(String[] args) {
+You will report on your findings and make a graph for [Part 4](#part-4---experimental-analysis).
 
-    // Create a SortProfiler object.
-    // See the JavaDoc for an explanation of the parameters.
-    SortProfiler sp = new SortProfiler(List.of(MergeSort::mergeSort),
-                                       List.of("mergesort"),
-                                       1, 10, 100, 100,
-                                       Generators::generateRandom);
+??? hint "Hint: Expected Graph"
+    You should end up with a graph that looks something like this:
 
-    // Run the profiler and send the output to stdout.
-    sp.run(System.out);
-  }
+    ![](sorting/threshold_comparison.png)
 
-}
-```
+    You can see how the graph dips down then increases after some point. That dip will mark the ideal threshold value for `MERGE_SORT_THRESHOLD`. You should plot multiple values of `n` so that you can pick a threshold that works for multiple input sizes. Do not just try to replicate the example above; you should be more thorough in your analysis.
 
 Finally, note that we have provided an implementation of insertion
 sort that works on a full array, but you will need a version that
 works on a sub-array for this part of the assignment.
 
-
 ## Part 3 - Introspective Sort
 
-In this part, complete the `introspectiveSort` method in `IntrospectiveSort.java`.
+In this part, you will complete:
+
+1. The `introspectiveSort` method in `IntrospectiveSort.java`.
+
+    * This will also require a recursive helper method.
+
+2. The `mergeSubsortAdaptive` method in `MergeSortImproved.java`.
+
+    * You need this so that you can call it from `introspectiveSort`.
 
 As mentioned above, quicksort is usually very fast.  There are
 relatively few pathological inputs that result in $\Theta(n^2)$
@@ -316,15 +316,16 @@ It is possible to detect pathological inputs by tracking the recursion
 depth of the quicksort algorithm.  When quicksort is working well,
 the partition operation typically moves the pivot item somewhere near
 the center of the current sub-sequence. When this is the case, the
-maximum recursion depth will be $\Theta(\log n)$. Therefore, introspective
-sort switches strategies when the recursion depth exceeds $2 \lfloor
+maximum recursion depth will be $\Theta(\log n)$.
+
+Therefore, introspective
+sort should switch strategies when the recursion depth exceeds $2 \lfloor
 \log_2 n\rfloor$.
 
 Note that the provided version of merge sort sorts a full
 array. Introspective sort needs to be able to call a version of merge
 sort that can sort a portion of a provided array.  The
 `MergeSortImproved` class provides a declaration for such a method.
-
 
 ## Part 4 - Experimental Analysis
 
@@ -340,58 +341,47 @@ would be *very* happy if we could write a version of merge sort that is
 twice as fast, even if the asymptotic worst-case performance were still $\Theta(n \log
 n)$.)
 
-In order to help you evaluate your sorting improvements we are
-providing a command-line tool that can be used to systematically
-evaluate the run-time performance of different sorting algorithms.
+In order to help you evaluate your sorting improvements, we have given you an example in `AnalyzeSorts.java` that demonstrates how to count the number of operations performed by the four basic sorting algorithms and produce the results in a [comma-separated value (CSV)](https://en.wikipedia.org/wiki/Comma-separated_values) format. You can use this example as a starting point for your own experiments.
 
-Running the tool with no arguments should produce the following help
-message:
+### Graphing the Results
 
+The example in `AnalyzeSorts.java` produces values like the following:
 
 ```
-Option (* = required)         Description
----------------------         -----------
-* -s <Integer: NUMBER>        Starting (smallest) input size
-* -i <Integer: NUMBER>        Input size increment
-* -m <Integer: NUMBER>        Maximum input size to test
-* -t <Integer: NUMBER>        Number of trials for each input size
--w [String: SORT1,SORT2,...]  Comma separated list of sorts. Options include
-                                insertion, selection, merge, merge_half,
-                                merge_adaptive, quick, introspective and
-                                timsort. Default is to execute all sorts.
--g [String: GENERATOR]        Sequence generator. Options include random,
-                                ordered or evil. The default is random
+n,insertion,selection,merge,quick
+1,0,0,1,9
+2,5,6,12,11
+3,6,14,29,23
+4,19,24,46,30
+5,29,36,65,48
+6,35,50,90,51
+7,44,66,113,66
+8,61,84,138,76
+...
 ```
 
-For example, we could compare the performance of quicksort and
-introspective sort on small inputs by executing the tool as follows:
+This is essentially a table of values! The first row is the header row, and the subsequent rows are the data. You can see how the first column represents `n`, followed by the number of operations for each sorting algorithm at that input size.
 
-```
-$ java SortProfiler -s 1000 -i 1000 -m 10000 -t 10 -w quick,introspective
-```
+CSV data can be easily imported into a spreadsheet program like Microsoft Excel, Google Sheets, or even Desmos. You can then use the spreadsheet program to create graphs that compare the performance of the different sorting algorithms.
 
-The resulting output would look something like the following:
+For example, you can copy the CSV data (including headers), paste it into Google Sheets, and then click "Split data into columns" to turn it into a table. In Excel, you can use the "Paste > Use Text Import Wizard" to do the same thing.
 
-```
-N,	quick,	introspective
-1000,	0.00009277,	0.00000085
-2000,	0.00021152,	0.00000086
-3000,	0.00030850,	0.00000088
-4000,	0.00043710,	0.00000090
-5000,	0.00055941,	0.00000088
-6000,	0.00068144,	0.00000087
-7000,	0.00081457,	0.00000091
-8000,	0.00095075,	0.00000087
-9000,	0.00105827,	0.00000089
-10000,	0.00117701,	0.00000087
-```
+Afterwards, you will need to plot your results into an interpretable chart/graph. You should be able to figure out how to do this for your respective spreadsheet program.
 
-(Introspective sort is *very* fast here because it hasn't been
-implemented yet.)
+* [Google Sheets](https://support.google.com/docs/answer/190718)
+* [Excel](https://support.microsoft.com/en-us/office/create-a-chart-from-start-to-finish-0baf399e-dd61-4e18-8a73-b3fd5d5680c2)
+* [Desmos](https://help.desmos.com/hc/en-us/articles/4405489674381-Tables)
 
-For this part of the project you will prepare a short document that
-quantifies the performance improvements you were able to achieve. This
-document should take the form of the following figures:
+It is up to you what types of graph you want to use, as long as it clearly demonstrates the required information. You will be graded based on your choice of graph, how clearly labeled and interpretable it is, and how well it supports your conclusions.
+
+### Your Report
+
+For this part of the project you will prepare a short report that
+quantifies the performance improvements you were able to achieve.
+
+The report will be in the form of a quiz on Gradescope. You will submit each figure/graph followed by a short paragraph describing the results illustrated in the figure.
+
+You will need the following:
 
 *  Figure 1 - Improved Merges.  This figure should compare the
    performance of `mergeSortHalfSpace` to the original merge sort
@@ -399,7 +389,7 @@ document should take the form of the following figures:
    both random and ordered inputs. To avoid clutter, it may be helpful
    to plot the results for random inputs and ordered inputs
    separately.
-*  Figure 2 - Threshold Selection.  This figure should show the data
+*  Figure 2 - Threshold Selection.  This figure should show the graphed data
    you used to select an appropriate threshold for switching
    strategies in `mergeSortAdaptive`.
 *  Figure 3 - Switching Strategies.  This figure should compare your tuned
@@ -413,26 +403,26 @@ document should take the form of the following figures:
    quicksort inputs.
 
 Each figure must have clearly labeled axes, a caption, and appropriate
-legends. There must be a paragraph describing the results illustrated
-in each figure. The description must provide enough information for
-the reader to understand the point of the experiment and how the data
-supports the conclusion.
+legends. 
+
+The description must provide enough information for the reader to understand the point of the experiment and how the data supports the conclusion. You can describe things like what you expected, how the graph shows that, and your final conclusion. If there are any unexpected results, you should definitely mention them in your paragraphs. 
 
 ## Submission
 
-Submit the following five files through Gradescope:
+Submit the following four files to Gradescope:
 
 * `BasicSorts.java`
 * `MergeSortImproved.java`
 * `IntrospectiveSort.java`
-* `SortAnalysis.pdf` - The document containing your analysis
-* `WhateverYouChooseToCallIt.java` - The driver class that you used to select `MERGE_SORT_THRESHOLD`.
+* `AnalyzeSorts.java`
 
 Test your code locally at each stage of development, and reason about
 its correctness. When you are reasonably confident in your solution,
 submit your code to Gradescope to run the autograder's unit
 tests. There will be a point deduction for excessive Gradescope
 submissions.
+
+You will only receive points for passing all tests for each of the three sorting algorithms, so make sure to test and debug your code thoroughly before submitting.
 
 ## Grading
 
@@ -449,7 +439,7 @@ submissions.
 </tr>
 
 <tr>
-<td>Experimental Results Document </td><td>25 points</td>
+<td>Experimental Results Report</td><td>25 points</td>
 </tr>
 <tr>
 <td>Instructor Style Points</td><td>10 points</td>
@@ -466,15 +456,5 @@ are more than 20 submissions, -1 for each additional submission beyond
 
 </table>
 
-The grading of your evaluation document will be based on the quality
+The grading of your experimental evaluation will be based on the quality
 of the figures as well as the clarity of your writing.
-
-<hr>
-
-<sup>*</sup>The second approach has recently become popular. Both Python (starting
-in version 2.3) and Java (starting in version 7) use Timsort as their
-default sorting algorithm. Timsort is a modified version of merge sort
-that includes several enhancements: it uses a more space-efficient
-merge operation, it takes advantage of partially sorted arrays by
-finding and merging existing sorted regions, and it uses a
-non-recursive binary insertion sort to handle short unsorted regions.

@@ -8,7 +8,7 @@ import java.util.Random;
  * @author CS 240 Instructors and YOUR NAME
  * @version Spring 2025
  */
-public class AnalyzePerformance {
+public class AnalyzeSorts {
 
   ////////////////////////////////////////////////////////////////////////////////////////
   // Code to generate arrays for testing (DO NOT MODIFY)
