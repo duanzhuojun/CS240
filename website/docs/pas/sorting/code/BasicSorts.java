@@ -1,4 +1,5 @@
 package pas.sorting;
+
 /*
  * OpenDSA Project Distributed under the MIT License
  *
@@ -7,12 +8,16 @@ package pas.sorting;
 
 /**
  * Basic n^2 sorting algorithms.
- *
+ * 
+ * @author CS 240 Instructors and YOUR NAME
+ * @version Spring 2025
  */
 public class BasicSorts {
 
   /**
    * Insertion sort the array.
+   * 
+   * @param items The array to sort
    */
   public static <T extends Comparable<T>> void insertionSort(ArrayWrapper<T> items) {
 
@@ -22,20 +27,27 @@ public class BasicSorts {
       for (; (j > 0) && (cur.compareTo(items.get(j - 1)) < 0); j--) {
         items.set(j, items.get(j - 1));
       }
+
       items.set(j, cur);
     }
   }
 
   /**
    * Insertion sort just the indicated region of the array.
+   * 
+   * @param items The array to sort
+   * @param start The first index of the region to sort
+   * @param end The last index of the region to sort (inclusive)
    */
   public static <T extends Comparable<T>> void insertionSubsort(ArrayWrapper<T> items, int start, int end) {
-    // UNFINISHED.
-  }
 
+    // TODO Part 2
+  }
 
   /**
    * Selection sort the provided array.
+   * 
+   * @param items The array to sort
    */
   public static <T extends Comparable<T>> void selectionSort(ArrayWrapper<T> items) {
 
@@ -46,9 +58,8 @@ public class BasicSorts {
           bigindex = j; // Remember bigger index
         }
       }
-      items.swap(bigindex, items.length() - i - 1); // Put it into place
+
+      items.swap(bigindex, items.length() - i - 1);
     }
   }
-
-
 }

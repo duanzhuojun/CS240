@@ -14,7 +14,7 @@ public class ArrayWrapper<E> {
 
   /**
    * Reset the total number of operations performed on all arrays.
-   *
+   * 
    * Do NOT call this method in your sorting algorithms. It should be used
    * for testing and running experiments only.
    */
