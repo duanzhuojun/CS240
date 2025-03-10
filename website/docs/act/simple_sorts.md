@@ -19,10 +19,8 @@ If a section is hidden behind a "Continue" button, you should make sure that you
 
 </div>
 
-!!! success "Collaboration Encouraged"
-    I encourage you to **work with a partner** for in-class activities! Feel free to divvy up roles, compare solutions, and learn from each other.
-    
-    If the assignment requires you to submit your work, make sure to include the names of all team members in the submission.
+!!! success "Collaboration Required"
+    You will need a partner for this activity. One person will be the "Sorter" and the other will be the "Counter". You will switch roles throughout the activity.
 
 {{ question("<b>Your Name(s):</b>") }}
 
@@ -60,7 +58,7 @@ If a section is hidden behind a "Continue" button, you should make sure that you
     | ----: |:-:|:-:|:-:|:-:|
     | Value | 4 | 2 | 5 | 3 |
 
-    * Note that the array ==has a length of 4==, even if physically you may have room for more elements.
+    * Note that the array ==has a length of 4==, even if _physically_ you may have room for more elements.
         * When tracing through the code, treat `arr.length` as **4**!
 
 <!-- SECTION_END -->
