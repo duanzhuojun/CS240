@@ -14,6 +14,7 @@ nav:
     - "Activity 5: Limit Definitions": act/limit_definitions.md
     - "Activity 6: Developing Recurrences": act/developing_recurrences.md
     - "Activity 7: Solving Recurrences": act/solving_recurrences.md
+    - "Activity 8: Simple Sorts": act/simple_sorts.md
   - Labs:
     - lab/collections.md
     - lab/iterators.md
