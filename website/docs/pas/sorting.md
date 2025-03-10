@@ -1,5 +1,3 @@
-% Improved Sorts
-
 ## Introduction - What is the World's Best Sorting Algorithm?
 
 There is no single best sorting algorithm. Quicksort is the fastest
