@@ -1,5 +1,4 @@
 package pas.sorting;
-
 /*
  * OpenDSA Project Distributed under the MIT License
  *
@@ -21,11 +20,8 @@ public class BasicSorts {
       T cur = items.get(i);
       int j = i;
       for (; (j > 0) && (cur.compareTo(items.get(j - 1)) < 0); j--) {
-        // items[j] = items[j - 1];
         items.set(j, items.get(j - 1));
-
       }
-      // items[j] = cur;
       items.set(j, cur);
     }
   }
@@ -34,16 +30,7 @@ public class BasicSorts {
    * Insertion sort just the indicated region of the array.
    */
   public static <T extends Comparable<T>> void insertionSubsort(ArrayWrapper<T> items, int start, int end) {
-    for (int i = start + 1; i < end + 1; i++) {
-      T cur = items.get(i);
-      int j = i;
-      for (; (j > start) && (cur.compareTo(items.get(j - 1)) < 0); j--) {
-        // items[j] = items[j - 1];
-        items.set(j, items.get(j - 1));
-      }
-      // items[j] = cur;
-      items.set(j, cur);
-    }
+    // UNFINISHED.
   }
 
 
@@ -59,8 +46,7 @@ public class BasicSorts {
           bigindex = j; // Remember bigger index
         }
       }
-      // swap(items, bigindex, items.length() - i - 1); // Put it into place
-      items.swap(bigindex, items.length() - i - 1);
+      items.swap(bigindex, items.length() - i - 1); // Put it into place
     }
   }
 

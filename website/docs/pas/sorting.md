@@ -194,7 +194,9 @@ minimal.  The main advantage here is the savings in space.
 
 ## Part 2 - Switching Strategies
 
-In this part, you need to complete the `mergeSortAdaptive` and `mergeSubsortAdaptive` methods in `MergeSortImproved.java`, where `mergeSubsortAdaptive` is the helper method for `mergeSortAdaptive`.
+In this part, you need to complete
+- `insertionSubsort` method in `BasicSorts.java`.
+- the `mergeSortAdaptive` and `mergeSubsortAdaptive` methods in `MergeSortImproved.java`, where `mergeSubsortAdaptive` is the helper method for `mergeSortAdaptive`.
 
 The next improvement is based on the observation that merge sort is
 actually slower than simple $\Theta(n^2)$ sorts for small input
