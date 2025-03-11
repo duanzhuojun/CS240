@@ -14,7 +14,7 @@ public class MergeSortImproved {
    * @param items The array to sort
    */
   public static <T extends Comparable<T>> void mergeSortHalfSpace(ArrayWrapper<T> items) {
-    
+
     // TODO Part 1
   }
 
@@ -22,12 +22,12 @@ public class MergeSortImproved {
    * Recursive helper method for the mergeSortHalfSpace algorithm.
    *
    * @param items The array to sort
-   * @param temp Temporary array for merge operation
-   * @param left Index of the left end of the region to sort
+   * @param temp  Temporary array for merge operation
+   * @param left  Index of the left end of the region to sort
    * @param right Index of the right end of the region to sort
    */
-  private static <T extends Comparable<T>> void mergeSortHalfSpace(ArrayWrapper<T> items, int left,
-      int right) {
+  private static <T extends Comparable<T>> void mergeSortHalfSpace(ArrayWrapper<T> items,
+      ArrayWrapper<T> temp, int left, int right) {
 
     // TODO Part 1
   }
@@ -36,12 +36,13 @@ public class MergeSortImproved {
    * Merge two sorted sub-arrays.
    * 
    * @param items The array to sort
-   * @param left Index of the left end of the region to merge
-   * @param mid Index of the midpoint of the region to merge
+   * @param temp  Temporary array for merge operation
+   * @param left  Index of the left end of the region to merge
+   * @param mid   Index of the midpoint of the region to merge
    * @param right Index of the right end of the region to merge (inclusive)
    */
-  private static <T extends Comparable<T>> void mergeHalfSpace(ArrayWrapper<T> items, int left,
-      int mid, int right) {
+  private static <T extends Comparable<T>> void mergeHalfSpace(ArrayWrapper<T> items,
+      ArrayWrapper<T> temp, int left, int mid, int right) {
 
     // TODO Part 1
   }
@@ -67,7 +68,7 @@ public class MergeSortImproved {
    * @param items The array to sort
    */
   public static <T extends Comparable<T>> void mergeSortAdaptive(ArrayWrapper<T> items) {
-    
+
     // TODO Part 2
   }
 
@@ -75,7 +76,8 @@ public class MergeSortImproved {
    * Recursive helper method for the mergeSortAdaptive algorithm.
    * 
    * @param items The array to sort
-   * @param left Index of the left end of the region to sort
+   * @param temp  Temporary array for merge operation
+   * @param left  Index of the left end of the region to sort
    * @param right Index of the right end of the region to sort (inclusive)
    */
   private static <T extends Comparable<T>> void mergeSortAdaptive(ArrayWrapper<T> items,
@@ -85,11 +87,12 @@ public class MergeSortImproved {
   }
 
   /**
-   * The same as the public mergeSortAdaptive, but allows specifying the range to sort.
+   * The same as the public mergeSortAdaptive, but allows specifying the range to
+   * sort.
    * 
    * @param items The array to sort
    * @param start Index of the start of the range to sort
-   * @param end Index of the end of the range to sort (inclusive)
+   * @param end   Index of the end of the range to sort (inclusive)
    */
   public static <T extends Comparable<T>> void mergeSubsortAdaptive(ArrayWrapper<T> items,
       int start, int end) {
