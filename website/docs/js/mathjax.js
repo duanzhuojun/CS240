@@ -12,8 +12,13 @@ window.MathJax = {
   };
   
   document$.subscribe(() => { 
-    MathJax.startup.output.clearFontCache()
-    MathJax.typesetClear()
-    MathJax.texReset()
-    MathJax.typesetPromise()
+    // Fix to avoid MathJax rendering issues
+    if (MathJax.startup.output && MathJax.startup.output.clearFontCache) {
+      MathJax.startup.output.clearFontCache();
+    } else if (MathJax.startup.output && MathJax.startup.output.clearCache) {
+      MathJax.startup.output.clearCache();
+    }
+    MathJax.typesetClear();
+    MathJax.texReset();
+    MathJax.typesetPromise();
   })
