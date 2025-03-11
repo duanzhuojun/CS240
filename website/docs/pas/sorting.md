@@ -35,6 +35,8 @@ improve some aspect of the algorithm's performance without requiring a
 great deal of additional code. You will also experimentally evaluate
 the impact of your improvements.
 
+## Starter Code
+
 The following zip file contains starter code, including the sort
 implementations provided by our textbook.
 
@@ -55,7 +57,7 @@ This zip file has the following contents:
     * Instead of directly sorting a Java array, all operations must be performed on an `ArrayWrapper` object. This class internally maintains an array and provides methods such as `get`, `set`, and `swap` to access and modify its values.
     * Additionally, `ArrayWrapper` includes the `getTotalOperations` method, which tracks the total number of operations performed since the last reset. The primary motivation for using `ArrayWrapper` instead of a raw Java array is to facilitate performance analysis.
 
-### Array Wrapper Example
+### ArrayWrapper Example
 
 You can use the ArrayWrapper like so:
 
@@ -67,16 +69,15 @@ myArray.set(1, 3); // Set the second element (index 1) to 3
 
 myArray.swap(0, 1); // Swap the first and second elements
 
-int firstElement = myArray.get(0); // Get the first element
-System.out.println(firstElement); // Should print 3
-
-int length = myArray.length(); // Get the length of the array (NOTE: This is a METHOD)
-System.out.println(length); // Should print 10
+for (int i = 0; i < myArray.length(); i++) { // NOTE: .length() is a METHOD!
+    int value = myArray.get(i);
+    System.out.println(value);
+}
 ```
 
 The ArrayWrapper class allows you to count operations performed by a sorting algorithm. You are **not** allowed to use regular Java arrays for this assignment. You <u>must</u> use the provided `ArrayWrapper` class.
 
-Additionally, you may not call `resetTotalOperations` in your sorting algorithms. This method is only for use in the `AnalyzeSorts` class when measuring the number of operations.
+Additionally, you <u>may not</u> call `resetTotalOperations` in your sorting algorithms. This method is only for use in the `AnalyzeSorts` class when measuring the number of operations.
 
 !!! info "Measuring Time vs. Counting Operations"
     When comparing sorting algorithms, one approach is to implement them and measure their execution times. However, fair comparisons can be challenging since the runtime of many sorting algorithms depends on the specific characteristics of the input values, the performance of the computer, and other real-world factors.
@@ -220,7 +221,7 @@ on small randomly ordered arrays from size 2 to size 100:
 
 As you can see, insertion sort is faster until around $n = 37$. At
 that point, merge sort becomes faster and it remains faster for all
-larger inputs. One of the largest costs of merge sort is the overhead needed to create a temp array at the start of the process.
+larger inputs. One of the largest costs of merge sort is the overhead needed to create a temp array at the start of the process and the need to copy values to this temp array for every merge.
 
 A a reminder, the following pseudocode describes the overall logic of
 the merge sort Algorithm:
@@ -272,14 +273,14 @@ performance.
 
 You will need to create a method in `AnalyzeSorts.java` that tests how well `mergeSortAdaptive` performs for different values of `MERGE_SORT_THRESHOLD`. Your goal is to figure out which threshold value leads to the lowest number of operations for `mergeSortAdaptive`. You should repeat your experiment for a few different values of `n` to ensure you have picked a threshold that works well across a range of input sizes.
 
-You will report on your findings and make a graph for [Part 4](#part-4---experimental-analysis).
+You will report on your findings and make a graph for [Part 4](#part-4-experimental-analysis).
 
 ??? hint "Hint: Expected Graph"
     You should end up with a graph that looks something like this:
 
     ![](sorting/threshold_comparison.png)
 
-    You can see how the graph dips down then increases after some point. That dip will mark the ideal threshold value for `MERGE_SORT_THRESHOLD`. You should plot multiple values of `n` so that you can pick a threshold that works for multiple input sizes. Do not just try to replicate the example above; you should be more thorough in your analysis.
+    You can see how the graph dips down then increases after some point. The lowest point in that dip will mark the ideal threshold value for `MERGE_SORT_THRESHOLD`. You should plot multiple values of `n` so that you can pick a threshold that works for multiple input sizes. Do not just try to replicate the example above; you should be more thorough in your analysis.
 
 Finally, note that we have provided an implementation of insertion
 sort that works on a full array, but you will need a version that
@@ -423,6 +424,8 @@ tests. There will be a point deduction for excessive Gradescope
 submissions.
 
 You will only receive points for passing all tests for each of the three sorting algorithms, so make sure to test and debug your code thoroughly before submitting.
+
+Don't forget to submit your experimental results report to a separate Gradescope assignment!
 
 ## Grading
 

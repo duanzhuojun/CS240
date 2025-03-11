@@ -46,7 +46,7 @@ async function checkPageUpdate() {
             gravity: "bottom",
             position: "center",
             style: {
-                background: "rgb(69, 0, 132)",
+                background: "rgb(255, 95, 21)",
                 color: "white",
                 fontSize: "2em"
             },

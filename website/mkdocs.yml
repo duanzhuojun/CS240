@@ -62,11 +62,11 @@ extra_css:
   - css/extra.css
   - css/discoverii.css
 extra_javascript:
-  - js/jspdf_2.5.1.min.js
-  - js/discoverii.js
   - js/mathjax.js
   - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
   - https://cdn.jsdelivr.net/npm/toastify-js
+  - js/jspdf_2.5.1.min.js
+  - js/discoverii.js
   - js/autorefresh.js
 plugins:
   - search

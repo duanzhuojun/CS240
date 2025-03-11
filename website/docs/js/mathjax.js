@@ -12,7 +12,7 @@ window.MathJax = {
   };
   
   document$.subscribe(() => { 
-    MathJax.startup.output.clearCache()
+    MathJax.startup.output.clearFontCache()
     MathJax.typesetClear()
     MathJax.texReset()
     MathJax.typesetPromise()
