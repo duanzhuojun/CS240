@@ -15,6 +15,7 @@ nav:
     - "Activity 6: Developing Recurrences": act/developing_recurrences.md
     - "Activity 7: Solving Recurrences": act/solving_recurrences.md
     - "Activity 8: Simple Sorts": act/simple_sorts.md
+    - "Activity 9: Merge and Quick Sort": act/merge_and_quick.md
   - Labs:
     - lab/collections.md
     - lab/iterators.md

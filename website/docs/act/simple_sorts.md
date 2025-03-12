@@ -7,7 +7,7 @@
 
 **Time to Complete:** 45 minutes
 
-**To Receive Credit:** attendance or Canvas submission
+**To Receive Credit:** Submit individual PDF to Canvas
 
 **Instructions:**
 
