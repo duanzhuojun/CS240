@@ -226,7 +226,7 @@ Then step through your code using the debugger to determine why the error is occ
 
 Read these if you are unfamiliar with the debugger in your IDE:
 
-* [VS Code Debugging](https://code.visualstudio.com/docs/java/java-debugging#_run-and-debug)
+* [VS Code Debugging](https://code.visualstudio.com/docs/editor/debugging)
 * [Eclipse Debugging](https://www.geeksforgeeks.org/how-to-debug-a-java-project-in-eclipse/)
 * [IntelliJ Debugging](https://www.jetbrains.com/help/idea/debugging-your-first-java-application.html)
 
