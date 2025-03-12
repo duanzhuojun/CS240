@@ -1,5 +1,10 @@
 ## Introduction - What is the World's Best Sorting Algorithm?
 
+!!! warning "Preview"
+    This assignment is given to you as a preview. There may be small parts that will change in the coming week -- these will be noted.
+
+    You are free to start working on this assignment. Any updates will be minor and will not affect the core of the assignment.
+
 There is no single best sorting algorithm. Quicksort is the fastest
 known comparison-based sorting algorithm when applied to large,
 unordered, sequences. It also has the advantage of being an in-place
@@ -205,6 +210,7 @@ In this part, you need to complete:
 2. The `mergeSortAdaptive` methods in `MergeSortImproved.java`.
 
     * Again, one of these methods will be a recursive helper method.
+    * `mergeSortAdaptive` should use the `mergeSortHalfSpace` method from Part 1.
 
 The next improvement is based on the observation that merge sort is
 actually slower than simple $\Theta(n^2)$ sorts for small input

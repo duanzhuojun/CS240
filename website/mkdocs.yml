@@ -24,6 +24,7 @@ nav:
   - Assignments:
     - "PA 1: Multiset": pas/multiset.md
     - "PA 2: Hybrid Deque": pas/deque.md
+    - "PA 3: Sorting": pas/sorting.md
   - Resources:
     - resources.md
     - misc/setup.md
