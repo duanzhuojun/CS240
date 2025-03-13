@@ -199,7 +199,9 @@ Continue Merging until complete:
        ----------------------------------------
 ```
 
-We recommend writing tests to verify that your implementation is correct and sorting the array as expected.
+We recommend writing tests to verify that your implementation is correct and sorting the array as expected. The `AnalyzeSorts` class provides a few protected methods that can help generate test cases for you.
+
+We have also given you the example code for the regular `mergeSort` -- reference it when writing your `mergeSortHalfSpace` method.
 
 ## Part 2 - Switching Strategies
 
@@ -279,14 +281,14 @@ performance.
 
 You will need to create a method in `AnalyzeSorts.java` that tests how well `mergeSortAdaptive` performs for different values of `MERGE_SORT_THRESHOLD`. Your goal is to figure out which threshold value leads to the lowest number of operations for `mergeSortAdaptive`. You should repeat your experiment for a few different values of `n` to ensure you have picked a threshold that works well across a range of input sizes.
 
-You will report on your findings and make a graph for [Part 4](#part-4-experimental-analysis).
+You should thoroughly test your implementation to ensure that it is working correctly ==before== running any experiments. You will then report on your findings and make a graph for [Part 4](#part-4-experimental-analysis).
 
 ??? hint "Hint: Expected Graph"
     You should end up with a graph that looks something like this:
 
     ![](sorting/threshold_comparison.png)
 
-    You can see how the graph dips down then increases after some point. The lowest point in that dip will mark the ideal threshold value for `MERGE_SORT_THRESHOLD`. You should plot multiple values of `n` so that you can pick a threshold that works for multiple input sizes. Do not just try to replicate the example above; you should be more thorough in your analysis.
+    You can see how the graph dips down then increases after some point. The **lowest point in that dip** will mark the ideal threshold value for `MERGE_SORT_THRESHOLD`. You should plot multiple values of `n` so that you can pick a threshold that works for multiple input sizes. Do not just try to replicate the example above; you should be more thorough in your analysis.
 
 Finally, note that we have provided an implementation of insertion
 sort that works on a full array, but you will need a version that
@@ -299,6 +301,7 @@ In this part, you will complete:
 1. The `introspectiveSort` method in `IntrospectiveSort.java`.
 
     * This will also require a recursive helper method.
+    * Do not rewrite the entire quicksort algorithm -- you should be able to call certain methods from `QuickSort.java`.
 
 2. The `mergeSubsortAdaptive` method in `MergeSortImproved.java`.
 

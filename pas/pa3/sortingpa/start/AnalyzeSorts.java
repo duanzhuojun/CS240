@@ -21,7 +21,7 @@ public class AnalyzeSorts {
    * @param size The size of the array to generate
    * @return The generated array
    */
-  private static ArrayWrapper<Integer> generateRandom(int size) {
+  public static ArrayWrapper<Integer> generateRandom(int size) {
     Random gen = new Random(SEED);
     ArrayWrapper<Integer> result = new ArrayWrapper<>(size);
 
@@ -38,7 +38,7 @@ public class AnalyzeSorts {
    * @param size The size of the array to generate
    * @return The generated array
    */
-  private static ArrayWrapper<Integer> generateOrdered(int size) {
+  public static ArrayWrapper<Integer> generateOrdered(int size) {
     ArrayWrapper<Integer> result = new ArrayWrapper<>(size);
 
     for (int i = 0; i < size; i++) {
@@ -54,7 +54,7 @@ public class AnalyzeSorts {
    * @param size The size of the array to generate
    * @return The generated array
    */
-  private static ArrayWrapper<Integer> generateReverse(int size) {
+  public static ArrayWrapper<Integer> generateReverse(int size) {
     ArrayWrapper<Integer> result = new ArrayWrapper<>(size);
 
     for (int i = 0; i < size; i++) {
@@ -70,7 +70,7 @@ public class AnalyzeSorts {
    * @param size The size of the array to generate
    * @return The generated array
    */
-  private static ArrayWrapper<Integer> generateEvil(int size) {
+  public static ArrayWrapper<Integer> generateEvil(int size) {
     ArrayWrapper<Integer> result = new ArrayWrapper<>(size);
     ArrayWrapper<Integer> indices = new ArrayWrapper<>(size);
 
