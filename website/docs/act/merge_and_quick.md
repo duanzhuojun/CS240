@@ -416,7 +416,10 @@ If a section is hidden behind a "Continue" button, you should make sure that you
 
 9. I want you to have a clear understanding of how this method works.
 
-    * Arrange the following items to match the current state of the array:
+    !!! tip "Don't have physical objects?"
+    You can use a virtual deck of cards online: [**Deck of Cards**](https://deck.of.cards/old/)
+
+    * Using cards, pieces of paper, dice, or other objects, arrange the following numbers in an array like so:
 
         | Index | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
         | ----: |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
