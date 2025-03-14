@@ -301,7 +301,7 @@ In this part, you will complete:
 1. The `introspectiveSort` method in `IntrospectiveSort.java`.
 
     * This will also require a recursive helper method.
-    * Do not rewrite the entire quicksort algorithm -- you should be able to call certain methods from `QuickSort.java`.
+    * ==**Updated 3/14:**== Do not rewrite the partition algorithm -- you should be able to call certain methods from `QuickSort.java`.
 
 2. The `mergeSubsortAdaptive` method in `MergeSortImproved.java`.
 
@@ -382,7 +382,26 @@ Afterwards, you will need to plot your results into an interpretable chart/graph
 * [Excel](https://support.microsoft.com/en-us/office/create-a-chart-from-start-to-finish-0baf399e-dd61-4e18-8a73-b3fd5d5680c2)
 * [Desmos](https://help.desmos.com/hc/en-us/articles/4405489674381-Tables)
 
-It is up to you what types of graph you want to use, as long as it clearly demonstrates the required information. You will be graded based on your choice of graph, how clearly labeled and interpretable it is, and how well it supports your conclusions.
+### Recommendations
+
+==**Updated 3/14:**==
+
+When creating your graphs, you should consider the following:
+
+* We recommend creating "XY scatterplots", where the X axis represents `n`, and the Y axis represents the number of operations.
+    * See [Part 2](#part-2-switching-strategies) for an example!
+* You should ==adjust the Y-axis range== to easily see the entirety of the data.
+    * If you use a 1-to-1 XY scale, the graph will be too tall and skinny to be useful.
+    * As in the example from [Part 2](#part-2-switching-strategies), you may want to plot operations by the thousands, so that the graph is more readable.
+* If you are comparing two algorithms, they should be plotted on the same graph (otherwise, it is difficult to compare them).
+    * Make sure to use different colors or symbols to differentiate between the two algorithms.
+    * You should also include a legend to indicate which color/symbol corresponds to which algorithm.
+* If recommended, you may elect to create two graphs for some parts.
+    * Such as one graph for random inputs and another for ordered inputs.
+    * Within each graph, you should still plot all algorithms together.
+* Make sure to label your axes and include a title for your graph.
+
+You will be graded based on how clearly labeled and interpretable your graph is and how well it supports your conclusions.
 
 ### Your Report
 
@@ -413,7 +432,7 @@ You will need the following:
    quicksort inputs.
 
 Each figure must have clearly labeled axes, a caption, and appropriate
-legends. 
+legends. Again, make sure your axes are scaled appropriately to show all the data clearly in a reasonable amount of space. We should not see any extremely tall or wide graphs.
 
 The description must provide enough information for the reader to understand the point of the experiment and how the data supports the conclusion. You can describe things like what you expected, how the graph shows that, and your final conclusion. If there are any unexpected results, you should definitely mention them in your paragraphs. 
 
@@ -426,13 +445,9 @@ Submit the following four files to Gradescope:
 * `IntrospectiveSort.java`
 * `AnalyzeSorts.java`
 
-Test your code locally at each stage of development, and reason about
-its correctness. When you are reasonably confident in your solution,
-submit your code to Gradescope to run the autograder's unit
-tests. There will be a point deduction for excessive Gradescope
-submissions.
+==**Updated 3/14:**== You will only receive points for a sorting algorithm after passing <u>all</u> its respective tests, so make sure to test and debug your code thoroughly.
 
-You will only receive points for passing all tests for each of the three sorting algorithms, so make sure to test and debug your code thoroughly before submitting.
+There will be a point deduction for excessive Gradescope submissions, but we recommend you **submit least 1-2 times after completing each part**. This will help you catch any issues early and ensure you are on the right track.
 
 Don't forget to submit your experimental results report to a separate Gradescope assignment!
 
