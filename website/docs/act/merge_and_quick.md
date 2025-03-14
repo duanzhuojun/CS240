@@ -169,13 +169,13 @@ If a section is hidden behind a "Continue" button, you should make sure that you
         ??? solution
             In this case, we compare elements 7 times.
 
-            1\. `1` vs `2`
-            2\. `3` vs `2`
-            3\. `3` vs `4`
-            4\. `5` vs `4`
-            5\. `5` vs `6`
-            6\. `7` vs `6`
-            7\. `7` vs `8`
+            1\. `1` vs `2`  
+            2\. `3` vs `2`  
+            3\. `3` vs `4`  
+            4\. `5` vs `4`  
+            5\. `5` vs `6`  
+            6\. `7` vs `6`  
+            7\. `7` vs `8`  
 
             Hmm, that's a lot of comparisons, but no more than the total number of elements!
 
@@ -206,10 +206,10 @@ If a section is hidden behind a "Continue" button, you should make sure that you
         ??? solution
             In the best-case scenario, we would need 4 comparisons.
 
-            1\. `1` vs `5`
-            2\. `2` vs `5`
-            3\. `3` vs `5`
-            4\. `4` vs `5`
+            1\. `1` vs `5`  
+            2\. `2` vs `5`  
+            3\. `3` vs `5`  
+            4\. `4` vs `5`  
 
             Hmm, that's conveniently the same as the number of elements in one list!
 
