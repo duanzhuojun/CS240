@@ -7,24 +7,27 @@ nav:
     - schedule.md
     - syllabus.md
   - Activities:
-    - act/fundamentals.md
-    - act/undobox.md
-    - act/arraylist.md
-    - "Activity 4: Algorithm Analysis": act/algorithm_analysis.md
-    - "Activity 5: Limit Definitions": act/limit_definitions.md
-    - "Activity 6: Developing Recurrences": act/developing_recurrences.md
-    - "Activity 7: Solving Recurrences": act/solving_recurrences.md
-    - "Activity 8: Simple Sorts": act/simple_sorts.md
+    # - "Activity 11: Binary Search Trees": act/binary_search_trees.md
+    # - "Activity 10: Trees": act/trees.md
     - "Activity 9: Merge and Quick Sort": act/merge_and_quick.md
+    - "Activity 8: Simple Sorts": act/simple_sorts.md
+    - "Activity 7: Solving Recurrences": act/solving_recurrences.md
+    - "Activity 6: Developing Recurrences": act/developing_recurrences.md
+    - "Activity 5: Limit Definitions": act/limit_definitions.md
+    - "Activity 4: Algorithm Analysis": act/algorithm_analysis.md
+    - act/arraylist.md
+    - act/undobox.md
+    - act/fundamentals.md
   - Labs:
-    - lab/collections.md
-    - lab/iterators.md
-    - "Lab 3: Linked Lists": lab/linkedlists.md
+    # - "Lab 5: Tree Exercises": lab/tree_exercises.md
     - "Lab 4: Linked Deque": lab/linkeddeque.md
+    - "Lab 3: Linked Lists": lab/linkedlists.md
+    - lab/iterators.md
+    - lab/collections.md
   - Assignments:
-    - "PA 1: Multiset": pas/multiset.md
-    - "PA 2: Hybrid Deque": pas/deque.md
     - "PA 3: Sorting": pas/sorting.md
+    - "PA 2: Hybrid Deque": pas/deque.md
+    - "PA 1: Multiset": pas/multiset.md
   - Resources:
     - resources.md
     - misc/setup.md
