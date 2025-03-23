@@ -207,7 +207,7 @@ In this part, you need to complete:
 2. The `mergeSortAdaptive` methods in `MergeSortImproved.java`.
 
     * Again, one of these methods will be a recursive helper method.
-    * `mergeSortAdaptive` should use the `mergeHalfSpace` method from Part 1 to merge two sub-arrays.
+    * ==**Updated 3/23:**== `mergeSortAdaptive` should use the `mergeHalfSpace` method from Part 1 to merge two sub-arrays.
 
 The next improvement is based on the observation that merge sort is
 actually slower than simple $\Theta(n^2)$ sorts for small input
@@ -327,7 +327,7 @@ Therefore, introspective
 sort should switch strategies when the recursion depth exceeds $2 \lfloor
 \log_2 n\rfloor$.
 
-There are a number of possible variations on the basic Introsort algorithm. Your implementation should conform to the following pseudocode:
+==**Updated 3/23:**== There are a number of possible variations on the basic Introsort algorithm. Your implementation should conform to the following pseudocode:
 
     introspective_sort(array)
         introspective_sort(array, 2 ⌊log₂(array.length)⌋)
