@@ -327,6 +327,26 @@ Therefore, introspective
 sort should switch strategies when the recursion depth exceeds $2 \lfloor
 \log_2 n\rfloor$.
 
+There are a number of possible variations on the basic Introsort algorithm. Your implementation should conform to the following pseudocode:
+
+    introspective_sort(array)
+        introspective_sort(array, 2 ⌊log₂(array.length)⌋)
+
+    introspective_sort(sub-array, depth-limit)
+        If depth-limit is 0
+            merge_sort(sub-array)
+        Otherwise
+            If sub-array has 0 or 1 entries
+                return
+            Otherwise
+                pivot ← partition(sub-array)
+                introspective_sort(sub-array[0 to pivot - 1],
+                                   depth-limit - 1) 
+                introspective_sort(sub-array[pivot + 1 to end],
+                                   depth-limit - 1)
+
+Note that the provided version of merge sort sorts a full array. Introspective sort needs to be able to call a version of merge sort that can sort a portion of a provided array. The MergeSortImproved class provides a declaration for such a method.
+
 Note that the provided version of merge sort sorts a full
 array. Introspective sort needs to be able to call a version of merge
 sort that can sort a portion of a provided array.  The
