@@ -207,7 +207,7 @@ In this part, you need to complete:
 2. The `mergeSortAdaptive` methods in `MergeSortImproved.java`.
 
     * Again, one of these methods will be a recursive helper method.
-    * `mergeSortAdaptive` should use the `mergeSortHalfSpace` method from Part 1.
+    * `mergeSortAdaptive` should use the `mergeHalfSpace` method from Part 1 to merge two sub-arrays.
 
 The next improvement is based on the observation that merge sort is
 actually slower than simple $\Theta(n^2)$ sorts for small input
@@ -312,7 +312,7 @@ $\Theta(n^2)$ performance, the algorithm switches strategies to a sorting
 algorithm with guaranteed $O(n \log n)$ performance. Typically, heap
 sort is used as the alternative, since it is in-place and takes $\Theta(n
 \log n)$ time in the worst case. Since we haven't yet studied heap
-sort, your version of introspective sort should use the improved merge
+sort, your version of introspective sort should use the adaptive merge
 sort from Part 2 as the alternate sorting algorithm. The resulting
 algorithm is almost as fast as quick sort for most inputs, but has a
 worst case performance of $\Theta(n \log n)$.
