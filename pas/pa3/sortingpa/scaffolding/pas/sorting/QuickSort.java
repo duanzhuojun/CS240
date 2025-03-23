@@ -10,11 +10,16 @@ package pas.sorting;
 
 /**
  * Quicksort class.
+ * 
+ * @author CS 240 Instructors and YOUR NAME
+ * @version Spring 2025
  */
 public class QuickSort {
 
   /**
    * Quicksort the provided array.
+   * 
+   * @param items The array to sort
    */
   public static <T extends Comparable<T>> void quickSort(ArrayWrapper<T> items) {
     if (items.length() > 0) {
@@ -27,7 +32,7 @@ public class QuickSort {
    *
    * @param items The items to sort
    * @param left The starting index of the region to sort
-   * @param right The ending index of the region to sort.
+   * @param right The ending index of the region to sort. (inclusive)
    */
   private static <T extends Comparable<T>> void quickSort(ArrayWrapper<T> items, int left, int right) {
     int pivotindex = findPivot(items, left, right);
@@ -45,6 +50,11 @@ public class QuickSort {
 
   /**
    * Helper method to select the pivot point.
+   * 
+   * @param items The array to sort
+   * @param left The left boundary of the region to sort
+   * @param right The right boundary of the region to sort (inclusive)
+   * @return The index of the pivot item.
    */
   protected static <T extends Comparable<T>> int findPivot(ArrayWrapper<T> items, int left, int right) {
     return (left + right) / 2;
@@ -55,18 +65,19 @@ public class QuickSort {
    * its final sorted position, with all smaller elements moved to the left and
    * all larger elements moved to the right.
    *
+   * @param items The array to partition
+   * @param left The left boundary of the region to partition
+   * @param right The right boundary of the region to partition (inclusive)
+   * @param pivotindex The index of the pivot item
    * @return The final index of the pivot item.
    */
   protected static <T extends Comparable<T>> int partition(ArrayWrapper<T> items, int left, int right,
       int pivotindex) {
 
-    // T pivot = items[pivotindex];
     T pivot = items.get(pivotindex);
-    // BasicSorts.swap(items, pivotindex, right); // Stick the pivot at end
-    items.swap(pivotindex, right);
+    items.swap(pivotindex, right); // Stick the pivot at end
     pivotindex = right; // remember where it is.
     right--;
-
 
     while (left <= right) { // Move bounds inward until they meet
       while (items.get(left).compareTo(pivot) < 0) {
@@ -76,15 +87,11 @@ public class QuickSort {
         right--;
       }
       if (right > left) {
-        // BasicSorts.swap(items, left, right); // Swap out-of-place values
         items.swap(left, right);
       }
     }
-    // BasicSorts.swap(items, left, pivotindex); // Put pivot in place
     items.swap(left, pivotindex);
 
     return left; // Return first position in right partition
   }
-
-
 }

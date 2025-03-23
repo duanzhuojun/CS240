@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
 import org.junit.jupiter.api.MethodOrderer.OrderAnnotation;
+import edu.jmu.cs.gradingtier.unittests.junit.Grading;
 
 @TestMethodOrder(OrderAnnotation.class)
 class GradescopeIntroSortTest {
@@ -22,7 +23,7 @@ class GradescopeIntroSortTest {
 
   @Test
   @Order(1)
-  public void test50SortTest() {
+  public void test50RandomInputs() {
     ArrayWrapper<Integer> curSequence;
     for (int i = 0; i < 50; i++) {
       curSequence = SortTestUtils.randomSequence(i);
@@ -196,5 +197,12 @@ class GradescopeIntroSortTest {
     SortTestUtils.sort(copy, 1, numbers.length() - 1);
     SortTestUtils.assertArrayEquals(copy, numbers);
     passedCount++;
+  }
+
+  @Test
+  @Order(Integer.MAX_VALUE)
+  @Grading(points = "20")
+  public void testsPassed() {
+    assertEquals(12, passedCount, "=== introspectiveSort: Passed " + passedCount + "/12 tests; must pass all to receive credit ===");
   }
 }
