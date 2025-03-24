@@ -39,7 +39,8 @@ public class BasicSorts {
    * @param start The first index of the region to sort
    * @param end The last index of the region to sort (inclusive)
    */
-  public static <T extends Comparable<T>> void insertionSubsort(ArrayWrapper<T> items, int start, int end) {
+  public static <T extends Comparable<T>> void insertionSubsort(ArrayWrapper<T> items,
+      int start, int end) {
 
     // TODO Part 2
   }

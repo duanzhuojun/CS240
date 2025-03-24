@@ -24,8 +24,8 @@ public class IntrospectiveSort {
    * @param left leftmost index of sub-array
    * @param right rightmost index of sub-array (inclusive)
    */
-  private static <T extends Comparable<T>> void introspectiveSort(ArrayWrapper<T> items, int depthLimit,
-      int left, int right) {
+  private static <T extends Comparable<T>> void introspectiveSort(ArrayWrapper<T> items,
+      int depthLimit, int left, int right) {
 
     // TODO Part 3
   }

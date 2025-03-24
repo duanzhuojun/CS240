@@ -134,7 +134,7 @@ public class AnalyzeSorts {
 
       // Finally, print the results!
       System.out.printf("%d,%d,%d,%d,%d\n",
-        n, insertionOperations, selectionOperations, mergeOperations, quickOperations);
+          n, insertionOperations, selectionOperations, mergeOperations, quickOperations);
     }
   }
 

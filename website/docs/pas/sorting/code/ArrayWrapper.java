@@ -2,6 +2,8 @@ package pas.sorting;
 
 /**
  * An array that also tracks the number of operations performed on it.
+ * 
+ * DO NOT MODIFY THIS CLASS!
  *
  * @param <E> the type of the elements in the array
  *
