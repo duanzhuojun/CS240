@@ -1,4 +1,4 @@
-<gradescope_autograder type="gradingtier" max_submissions="10" penalty_per_extra_submission="-1">
+<gradescope_autograder type="gradingtier" max_submissions="20" penalty_per_extra_submission="-1" tweak_script_url="https://w3.cs.jmu.edu/wangid/misc/fix_packages.py">
  
 
   <criteria>
@@ -32,8 +32,6 @@
                   options="hints:verbose" />
     </criterion>
 
-   
-    
   </criteria>
  
 </gradescope_autograder>

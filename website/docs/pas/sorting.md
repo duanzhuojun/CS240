@@ -1,10 +1,5 @@
 ## Introduction - What is the World's Best Sorting Algorithm?
 
-!!! warning "Preview"
-    This assignment is given to you as a preview. There may be small parts that will change in the coming week -- these will be noted.
-
-    You are free to start working on this assignment. Any updates will be minor and will not affect the core of the assignment.
-
 There is no single best sorting algorithm. Quicksort is the fastest
 known comparison-based sorting algorithm when applied to large,
 unordered, sequences. It also has the advantage of being an in-place
@@ -212,7 +207,7 @@ In this part, you need to complete:
 2. The `mergeSortAdaptive` methods in `MergeSortImproved.java`.
 
     * Again, one of these methods will be a recursive helper method.
-    * `mergeSortAdaptive` should use the `mergeSortHalfSpace` method from Part 1.
+    * ==**Updated 3/23:**== `mergeSortAdaptive` should use the `mergeHalfSpace` method from Part 1 to merge two sub-arrays.
 
 The next improvement is based on the observation that merge sort is
 actually slower than simple $\Theta(n^2)$ sorts for small input
@@ -317,7 +312,7 @@ $\Theta(n^2)$ performance, the algorithm switches strategies to a sorting
 algorithm with guaranteed $O(n \log n)$ performance. Typically, heap
 sort is used as the alternative, since it is in-place and takes $\Theta(n
 \log n)$ time in the worst case. Since we haven't yet studied heap
-sort, your version of introspective sort should use the improved merge
+sort, your version of introspective sort should use the adaptive merge
 sort from Part 2 as the alternate sorting algorithm. The resulting
 algorithm is almost as fast as quick sort for most inputs, but has a
 worst case performance of $\Theta(n \log n)$.
@@ -331,6 +326,26 @@ maximum recursion depth will be $\Theta(\log n)$.
 Therefore, introspective
 sort should switch strategies when the recursion depth exceeds $2 \lfloor
 \log_2 n\rfloor$.
+
+==**Updated 3/23:**== There are a number of possible variations on the basic Introsort algorithm. Your implementation should conform to the following pseudocode:
+
+    introspective_sort(array)
+        introspective_sort(array, 2 ⌊log₂(array.length)⌋)
+
+    introspective_sort(sub-array, depth-limit)
+        If depth-limit is 0
+            merge_sort(sub-array)
+        Otherwise
+            If sub-array has 0 or 1 entries
+                return
+            Otherwise
+                pivot ← partition(sub-array)
+                introspective_sort(sub-array[0 to pivot - 1],
+                                   depth-limit - 1) 
+                introspective_sort(sub-array[pivot + 1 to end],
+                                   depth-limit - 1)
+
+Note that the provided version of merge sort sorts a full array. Introspective sort needs to be able to call a version of merge sort that can sort a portion of a provided array. The MergeSortImproved class provides a declaration for such a method.
 
 Note that the provided version of merge sort sorts a full
 array. Introspective sort needs to be able to call a version of merge
@@ -412,22 +427,22 @@ The report will be in the form of a quiz on Gradescope. You will submit each fig
 
 You will need the following:
 
-*  Figure 1 - Improved Merges.  This figure should compare the
+*  **Figure 1 - Improved Merges.**  This figure should compare the
    performance of `mergeSortHalfSpace` to the original merge sort
    implementation as well as quicksort. Results should be shown for
    both random and ordered inputs. To avoid clutter, it may be helpful
    to plot the results for random inputs and ordered inputs
    separately.
-*  Figure 2 - Threshold Selection.  This figure should show the graphed data
+*  **Figure 2 - Threshold Selection.**  This figure should show the graphed data
    you used to select an appropriate threshold for switching
    strategies in `mergeSortAdaptive`.
-*  Figure 3 - Switching Strategies.  This figure should compare your tuned
+*  **Figure 3 - Switching Strategies.**  This figure should compare your tuned
    `mergeSortAdaptive` to the previous two merge sort implementations as well
    as quicksort. Results should be shown for both random and ordered
    inputs.
-*  Figure 4 - Introspective Sort (Random Inputs).  This figure should compare
+*  **Figure 4 - Introspective Sort (Random Inputs).**  This figure should compare
    introspective sort to quicksort for randomly generated inputs.
-*  Figure 5 - Introspective Sort (Pathological Inputs).  This figure
+*  **Figure 5 - Introspective Sort (Pathological Inputs).**  This figure
    should compare introspective sort to quicksort for worst-case
    quicksort inputs.
 
@@ -447,7 +462,7 @@ Submit the following four files to Gradescope:
 
 ==**Updated 3/14:**== You will only receive points for a sorting algorithm after passing <u>all</u> its respective tests, so make sure to test and debug your code thoroughly.
 
-There will be a point deduction for excessive Gradescope submissions, but we recommend you **submit least 1-2 times after completing each part**. This will help you catch any issues early and ensure you are on the right track.
+There will be a point deduction for excessive Gradescope submissions, but we recommend ==submitting to Gradescope immediately after finishing each part==. Then go back and test/debug your code, and spend **2-3 more submissions to fix any errors**. This will help you catch any issues early and ensure you are on the right track.
 
 Don't forget to submit your experimental results report to a separate Gradescope assignment!
 
@@ -476,8 +491,7 @@ Don't forget to submit your experimental results report to a separate Gradescope
 <td>Gradescope Style Checks</td><td>5 points</td>
 </tr>
 
-<tr> <td>Excessive Submission Deduction</td><td> -5 points if there
-are more than 20 submissions, -1 for each additional submission beyond
+<tr> <td>Excessive Submission Deduction</td><td> You have 20 free submissions, with -1 for each additional submission beyond
 20.</td> </tr>
 
 
