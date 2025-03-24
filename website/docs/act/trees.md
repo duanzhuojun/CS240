@@ -155,7 +155,12 @@ graph TB;
             * The depth of node A is 2.
             * Nodes C and B are on level 1.
 
-1. The ***height*** of a tree is the maximum depth of any node in the tree.
+1. The ***height*** of a tree is the maximum <u>depth</u> of any node in the tree.
+
+    !!! warning "Common Misconception"
+        <u>Don't count the nodes</u> when determining the height. Count the **number of edges** from the root to the furthest leaf.
+
+        The root doesn't count as a level, so the height of a tree with only a root is 0.
 
     * {{ question("What is the height of the tree?", 1) }}
 
