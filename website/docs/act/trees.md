@@ -240,7 +240,16 @@ Take a look at these two trees, that each have 7 nodes:
 3. Tree A is an example of a ***balanced tree***:
 
     * A balanced binary tree is a binary tree where the height of the left and right ***subtrees*** of every node differ by at most one.
-        * A ***subtree*** is a subset of a tree. Imagine cutting off a branch of a tree and looking at the smaller tree that remains.
+    * A ***subtree*** is a subset of a tree. Imagine cutting off a branch of a tree and looking at the smaller tree that remains.
+
+        * For example, in Tree A, the <u>left subtree</u> of Node A is:
+
+            ```mermaid
+            graph TB;
+                B((B))
+                B-->D((D))
+                B-->E((E))
+            ```
 
 4. {{ question("Is Tree B a balanced tree? Why or why not?", 1) }}
 
@@ -588,7 +597,7 @@ So we have three traversal methods:
         classDef hidden display: none;
     ```
 
-    * Use the snake trick to determine the pre-order, in-order, and post-order traversals.
+    * **Use the snake trick** to determine the pre-order, in-order, and post-order traversals.
 
         * You may want to draw the tree on a piece of paper and draw dots around it to help you visualize the snake.
 
@@ -679,9 +688,9 @@ def mystery(root):
 
 ---
 
-## Part 3: Binary Search Trees Preview (Optional)
+## Part 3: Binary Search Trees Preview
 
-(Remaining time)
+(remaining time)
 
 <!-- SECTION_START -->
 
@@ -818,7 +827,7 @@ graph TB;
     * {{ question("What is the worst-case time complexity of searching for a value in a BST?") }}
 
     ??? solution
-        The worst-case time complexity is ***$\Theta(h)$***, where ***h*** is the height of the tree. For a balanced tree, this is ***$\Theta(log\ n)$***.
+        The worst-case time complexity is ***$\Theta(h)$***, where ***h*** is the height of the tree. For a balanced tree, this is ***$\Theta(log\ n)$***. For an unbalanced tree, this is ***$\Theta(n)$***.
 
 <!-- SECTION_END -->
 
