@@ -8,7 +8,7 @@ nav:
     - syllabus.md
   - Activities:
     # - "Activity 11: Binary Search Trees": act/binary_search_trees.md
-    # - "Activity 10: Trees": act/trees.md
+    - "Activity 10: Trees": act/trees.md
     - "Activity 9: Merge and Quick Sort": act/merge_and_quick.md
     - "Activity 8: Simple Sorts": act/simple_sorts.md
     - "Activity 7: Solving Recurrences": act/solving_recurrences.md
