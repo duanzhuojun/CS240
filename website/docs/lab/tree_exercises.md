@@ -86,6 +86,8 @@ Afterwards, complete the following exercises (recommended in this order):
 
 For each exercise, don't forget to save a screenshot of your work and the test feedback!
 
+You will need to submit five screenshots in total: one for the warmup and one for each of the remaining exercises.
+
 ### General Tips
 
 * Read the problem carefully. Make sure you understand what the problem is asking for before you start writing code.
@@ -104,4 +106,4 @@ No submission is required for these harder problems.
 
 ## Submission
 
-Submit [screenshots](https://www.take-a-screenshot.org/) of your completed exercises to the corresponding Canvas assignment. You will receive credit for each fully completed exercise.
+Submit **all five** [screenshots](https://www.take-a-screenshot.org/) of your completed exercises (including the warmup) to the corresponding Canvas assignment. You will receive credit for each fully completed exercise.

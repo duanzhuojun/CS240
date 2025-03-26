@@ -19,7 +19,7 @@ nav:
     - act/undobox.md
     - act/fundamentals.md
   - Labs:
-    # - "Lab 5: Tree Exercises": lab/tree_exercises.md
+    - "Lab 5: Tree Exercises": lab/tree_exercises.md
     - "Lab 4: Linked Deque": lab/linkeddeque.md
     - "Lab 3: Linked Lists": lab/linkedlists.md
     - lab/iterators.md
