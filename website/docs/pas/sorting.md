@@ -464,6 +464,8 @@ Submit the following four files to Gradescope:
 
 There will be a point deduction for excessive Gradescope submissions, but we recommend ==submitting to Gradescope immediately after finishing each part==. Then go back and test/debug your code, and spend **2-3 more submissions to fix any errors**. This will help you catch any issues early and ensure you are on the right track.
 
+==**Updated 3/28:**== **Make sure you include all four files every time you submit**! Even if you have only completed one part, you should still include all four files.
+
 Don't forget to submit your experimental results report to a separate Gradescope assignment!
 
 ## Grading
