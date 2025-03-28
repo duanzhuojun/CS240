@@ -107,16 +107,16 @@ graph TB;
 6. The power of a BST is that it allows for efficient searching. The following psuedocode shows how to search for a value in a BST:
     ```python
     def search(value):
-        return search(root, value)
+        return searchHelper(root, value)
 
-    def search(node, value):
+    def searchHelper(node, value):
         if node is null or node.value == value:
             return node
 
         if value < node.value:
-            return search(node.left, value)
+            return searchHelper(node.left, value)
         else:
-            return search(node.right, value)
+            return searchHelper(node.right, value)
     ```
 
     * {{ question("Summarize the search algorithm in your own words.") }}
@@ -305,18 +305,18 @@ Draw it on a sheet of paper.
 
     ```python
     def insert(value):
-        root = insert(root, value)
+        root = insertHelper(root, value)
 
-    def insert(node, value):
+    def insertHelper(node, value):
         # Base case: found a null child, so create a new node and return it
         if node is null:
             return new Node(value)
 
         # Recursively set left or right child (if no nodes are created, tree is unchanged)
         if value < node.value:
-            node.left = insert(node.left, value)
+            node.left = insertHelper(node.left, value)
         else:
-            node.right = insert(node.right, value)
+            node.right = insertHelper(node.right, value)
 
         return node  # Return current node
     ```
@@ -451,45 +451,63 @@ Draw it on a sheet of paper.
 <!-- SECTION_END -->
 <!-- SECTION_START -->
 
-9. This is an example of the **best-case** scenario for finding a value in a BST. The tree is balanced, and the average number of nodes visited is minimized.
+9. This tree is an example of a **best-case** scenario for finding a value in a BST. The tree is balanced, and the average number of nodes visited is minimized.
 
-    * We will analyze the performance of searching in a BST in the next section.
+    * We will later analyze the exact performance of a BST, but for now, let's summarize the insertion process.
 
-10. Last, take a look at the ***removal algorithm***:
+!!! takeaway "BST Insertion Summary"
 
-    ```python
-    def remove(value):
-        root = remove(root, value)
+    The insertion algorithm is a recursive algorithm that traverses the tree to find the correct location for the new node.
 
-    def remove(node, value):
-        if node is null:
-            return null
-
-        # Recursively set left or right child (if no nodes are removed, tree is unchanged)
-        if value < node.value:
-            node.left = remove(node.left, value)
-        elif value > node.value:
-            node.right = remove(node.right, value)
-        else:
-            # Found it -- three cases based on number of children:
-            if node.left is null:
-                return node.right
-            elif node.right is null:
-                return node.left
-            else:
-                # Node has two children
-                node.value = findMax(node.left)  # Copy the largest value in the left subtree
-                node.left = remove(node.left, node.value)  # Remove that node instead
-
-        return node
-    ```
+    * At each step, we compare values and update the tree as we go, e.g. `node.left = insertHelper(node.left, value)`.
+    * Typically, the tree won't change because we are just returning the node.
+    * Once we find a null child, we create a new node and return it, which updates the tree.
 
 <!-- SECTION_END -->
 <!-- SECTION_START -->
 
-11. Removal will be difficult to understand unless you trace through the code!
+10. Last, take a look at the ***removal algorithm***.
 
-    * There are three cases to consider when removing a node:
+    ```python
+    def remove(value):
+        root = removeHelper(root, value)
+
+    def removeHelper(node, value):
+        if node is null:
+            return null
+
+        # Recursively search for the node to remove
+        if value < node.value:
+            node.left = removeHelper(node.left, value)  # Search left
+        elif value > node.value:
+            node.right = removeHelper(node.right, value)  # Search right
+        else:
+            
+            # Found it -- multiple cases based on number of children:
+
+            if node.left is null and node.right is null:  # No children
+                return null
+            elif node.right is not null:  # One child (right)
+                return node.right
+            elif node.left is not null:  # One child (left)
+                return node.left
+            else:  # Two children
+                node.value = findMax(node.left)  # Copy the largest value from the left subtree
+                node.left = removeHelper(node.left, node.value)  # Delete that node from the left subtree
+
+        return node
+    ```
+
+    Notice how similar it is to the insertion algorithm, updating the child nodes to the return value of the recursive call: `node.left = removeHelper(node.left, value)` and `node.right = removeHelper(node.right, value)`.
+    
+    This is important because we need to update the tree as we go. Usually, `removeHelper` just returns the node, meaning that the tree is unchanged. But if we want a node removed, we return a different node (or null) to update the tree.
+
+    The big part to note is the last case in the if statement, where we find the node to remove. Let's focus on that part. Removal will be difficult to understand unless you trace through the code!
+
+<!-- SECTION_END -->
+<!-- SECTION_START -->
+
+11. There are three cases to consider when removing a node:
         1. The node has no children.
         2. The node has one child.
         3. The node has two children.
@@ -613,6 +631,33 @@ Draw it on a sheet of paper.
         ```
 
         * Pre-order traversal: 4, 3, 2, 7
+
+<!-- SECTION_END -->
+<!-- SECTION_START -->
+
+!!! takeaway "BST Removal Summary"
+
+    Let's work on developing your intuition for removals! Here's how you can think about it:
+
+        * If the node has no children (a leaf node), just remove it.
+
+        * If the node has one child, remove the node and replace it with its child (either the left or the right).
+
+        * If the node has two children:
+            
+            1. Find the largest value in the left subtree (or smallest value in the right subtree). This will be a leaf node.
+
+                * You are looking for this node's "in-order *predecessor*". The in-order predecessor is the largest value in the left subtree.
+                * We are using the in-order *predecessor*, but other implementations may use the in-order *successor*. The choice is arbitrary, but it is important to be consistent.
+                    * The in-order *successor* is the smallest value in the right subtree.
+
+            2. Replace this node's value with the value of the in-order predecessor (or successor).
+
+                * This is important because we need to maintain the BST property. The largest value in the left subtree is guaranteed to be less than the node's value, and the smallest value in the right subtree is guaranteed to be greater than the node's value.
+
+            3. Delete the node that contains the in-order predecessor (or successor).
+
+                * This is now easy to do, because the in-order predecessor (or successor) is a leaf node. So we can just remove it.
 
 <!-- SECTION_END -->
 
