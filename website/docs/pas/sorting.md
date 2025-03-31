@@ -283,7 +283,11 @@ You should thoroughly test your implementation to ensure that it is working corr
 
     ![](sorting/threshold_comparison.png)
 
-    You can see how the graph dips down then increases after some point. The **lowest point in that dip** will mark the ideal threshold value for `MERGE_SORT_THRESHOLD`. You should plot multiple values of `n` so that you can pick a threshold that works for multiple input sizes. Do not just try to replicate the example above; you should be more thorough in your analysis.
+    You can see how the graph dips down then increases after some point. The **lowest point in that dip** will mark the ideal threshold value for `MERGE_SORT_THRESHOLD`.
+    
+    You should repeat your experiment with multiple values of `n` so that you can pick a threshold that works for multiple input sizes. You can plot the results for each value of `n` on the same graph to see how they compare.
+    
+    Do not just try to replicate the example above; you should be more thorough in your analysis. Try a wide range of threshold values and multiple input sizes (e.g., *n = 1000, 5000, 10000, ...*).
 
 Finally, note that we have provided an implementation of insertion
 sort that works on a full array, but you will need a version that
@@ -397,6 +401,12 @@ Afterwards, you will need to plot your results into an interpretable chart/graph
 * [Excel](https://support.microsoft.com/en-us/office/create-a-chart-from-start-to-finish-0baf399e-dd61-4e18-8a73-b3fd5d5680c2)
 * [Desmos](https://help.desmos.com/hc/en-us/articles/4405489674381-Tables)
 
+#### Example
+
+==**Updated 3/31**==: Here is an example of what a graph might look like:
+
+![](sorting/basic_sorts.png)
+
 ### Recommendations
 
 ==**Updated 3/14:**==
@@ -407,7 +417,7 @@ When creating your graphs, you should consider the following:
     * See [Part 2](#part-2-switching-strategies) for an example!
 * You should ==adjust the Y-axis range== to easily see the entirety of the data.
     * If you use a 1-to-1 XY scale, the graph will be too tall and skinny to be useful.
-    * As in the example from [Part 2](#part-2-switching-strategies), you may want to plot operations by the thousands, so that the graph is more readable.
+    * As in the example above, you may want to plot operations by the thousands, so that the graph is more readable.
 * If you are comparing two algorithms, they should be plotted on the same graph (otherwise, it is difficult to compare them).
     * Make sure to use different colors or symbols to differentiate between the two algorithms.
     * You should also include a legend to indicate which color/symbol corresponds to which algorithm.
