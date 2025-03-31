@@ -401,9 +401,9 @@ Afterwards, you will need to plot your results into an interpretable chart/graph
 * [Excel](https://support.microsoft.com/en-us/office/create-a-chart-from-start-to-finish-0baf399e-dd61-4e18-8a73-b3fd5d5680c2)
 * [Desmos](https://help.desmos.com/hc/en-us/articles/4405489674381-Tables)
 
-#### Example
+#### Example Graph
 
-==**Updated 3/31**==: Here is an example of what a graph might look like:
+Here is an example of what a graph might look like:
 
 ![](sorting/basic_sorts.png)
 
@@ -414,7 +414,7 @@ Afterwards, you will need to plot your results into an interpretable chart/graph
 When creating your graphs, you should consider the following:
 
 * We recommend creating "XY scatterplots", where the X axis represents `n`, and the Y axis represents the number of operations.
-    * See [Part 2](#part-2-switching-strategies) for an example!
+    * See [above](#example-graph) for an example!
 * You should ==adjust the Y-axis range== to easily see the entirety of the data.
     * If you use a 1-to-1 XY scale, the graph will be too tall and skinny to be useful.
     * As in the example above, you may want to plot operations by the thousands, so that the graph is more readable.
