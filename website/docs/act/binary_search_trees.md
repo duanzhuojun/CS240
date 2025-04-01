@@ -487,9 +487,9 @@ Draw it on a sheet of paper.
 
             if node.left is null and node.right is null:  # No children
                 return null
-            elif node.right is not null:  # One child (right)
+            elif node.left is null:  # One child (on the right)
                 return node.right
-            elif node.left is not null:  # One child (left)
+            elif node.right is null:  # One child (on the left)
                 return node.left
             else:  # Two children
                 node.value = findMax(node.left)  # Copy the largest value from the left subtree
