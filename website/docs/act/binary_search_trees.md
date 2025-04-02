@@ -487,9 +487,9 @@ Draw it on a sheet of paper.
 
             if node.left is null and node.right is null:  # No children
                 return null
-            elif node.right is not null:  # One child (right)
+            elif node.left is null:  # One child (on the right)
                 return node.right
-            elif node.left is not null:  # One child (left)
+            elif node.right is null:  # One child (on the left)
                 return node.left
             else:  # Two children
                 node.value = findMax(node.left)  # Copy the largest value from the left subtree
@@ -498,11 +498,11 @@ Draw it on a sheet of paper.
         return node
     ```
 
-    Notice how similar it is to the insertion algorithm, updating the child nodes to the return value of the recursive call: `node.left = removeHelper(node.left, value)` and `node.right = removeHelper(node.right, value)`.
+    * Notice how similar it is to the insertion algorithm, updating the child nodes to the return value of the recursive call: `node.left = removeHelper(node.left, value)` and `node.right = removeHelper(node.right, value)`.
     
-    This is important because we need to update the tree as we go. Usually, `removeHelper` just returns the node, meaning that the tree is unchanged. But if we want a node removed, we return a different node (or null) to update the tree.
+    * This is important because we need to update the tree as we go. Usually, `removeHelper` just returns the node, meaning that the tree is unchanged. But if we want a node removed, we return a different node (or null) to update the tree.
 
-    The big part to note is the last case in the if statement, where we find the node to remove. Let's focus on that part. Removal will be difficult to understand unless you trace through the code!
+    * The big part to note is the last case in the if statement, where we find the node to remove. Let's focus on that part. Removal will be difficult to understand unless you trace through the code!
 
 <!-- SECTION_END -->
 <!-- SECTION_START -->
@@ -639,25 +639,25 @@ Draw it on a sheet of paper.
 
     Let's work on developing your intuition for removals! Here's how you can think about it:
 
-        * If the node has no children (a leaf node), just remove it.
+    * If the node has no children (a leaf node), just remove it.
 
-        * If the node has one child, remove the node and replace it with its child (either the left or the right).
+    * If the node has one child, remove the node and replace it with its child (either the left or the right).
 
-        * If the node has two children:
-            
-            1. Find the largest value in the left subtree (or smallest value in the right subtree). This will be a leaf node.
+    * If the node has two children:
+        
+        1. Find the largest value in the left subtree (or smallest value in the right subtree). This will be a leaf node.
 
-                * You are looking for this node's "in-order *predecessor*". The in-order predecessor is the largest value in the left subtree.
-                * We are using the in-order *predecessor*, but other implementations may use the in-order *successor*. The choice is arbitrary, but it is important to be consistent.
-                    * The in-order *successor* is the smallest value in the right subtree.
+            * You are looking for this node's "in-order *predecessor*". The in-order predecessor is the largest value in the left subtree.
+            * We are using the in-order *predecessor*, but other implementations may use the in-order *successor*. The choice is arbitrary, but it is important to be consistent.
+                * The in-order *successor* is the smallest value in the right subtree.
 
-            2. Replace this node's value with the value of the in-order predecessor (or successor).
+        2. Replace this node's value with the value of the in-order predecessor (or successor).
 
-                * This is important because we need to maintain the BST property. The largest value in the left subtree is guaranteed to be less than the node's value, and the smallest value in the right subtree is guaranteed to be greater than the node's value.
+            * This is important because we need to maintain the BST property. The largest value in the left subtree is guaranteed to be less than the node's value, and the smallest value in the right subtree is guaranteed to be greater than the node's value.
 
-            3. Delete the node that contains the in-order predecessor (or successor).
+        3. Delete the node that contains the in-order predecessor (or successor).
 
-                * This is now easy to do, because the in-order predecessor (or successor) is a leaf node. So we can just remove it.
+            * This is now easy to do, because the in-order predecessor (or successor) is a leaf node. So we can just remove it.
 
 <!-- SECTION_END -->
 
