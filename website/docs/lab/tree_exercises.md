@@ -76,11 +76,11 @@ The required sections are marked to show what you need to include to receive cre
 
 Afterwards, complete the following exercises (recommended in this order):
 
+* [**Binary Tree Leaf Nodes Count**](https://codeworkout.cs.vt.edu/gym/exercises/287/practice)
+
 * [**Binary Tree Set Depth**](https://codeworkout.cs.vt.edu/gym/exercises/281/practice)
 
 * [**Binary Tree Height**](https://codeworkout.cs.vt.edu/gym/exercises/285/practice)
-
-* [**Binary Tree Leaf Nodes Count**](https://codeworkout.cs.vt.edu/gym/exercises/287/practice)
 
 * [**Structurally Identical Binary Trees**](https://codeworkout.cs.vt.edu/gym/exercises/289/practice)
 

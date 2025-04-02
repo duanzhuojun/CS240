@@ -1,0 +1,10 @@
+public BinNode BTsetdepth(BinNode root, int depth)
+{
+    if (root == null) return null;
+    
+    root.setValue(depth);
+    BTsetdepth(root.left(), depth + 1);
+    BTsetdepth(root.right(), depth + 1);
+    
+    return root;
+}

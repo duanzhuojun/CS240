@@ -1,0 +1,12 @@
+public int BTsumall(BinNode root)
+{
+    if (root == null)
+    {
+        return 0;
+    }
+
+    int leftSum = BTsumall(root.left());
+    int rightSum = BTsumall(root.right());
+
+    return root.value() + leftSum + rightSum;
+}

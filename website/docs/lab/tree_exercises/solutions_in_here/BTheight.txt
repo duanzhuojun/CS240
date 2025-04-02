@@ -1,0 +1,10 @@
+public int BTheight(BinNode root)
+{
+    if (root == null) {
+        return 0;
+    }
+    
+    int leftHeight = BTheight(root.left());
+    int rightHeight = BTheight(root.right());
+    return Math.max(leftHeight, rightHeight) + 1;
+}
