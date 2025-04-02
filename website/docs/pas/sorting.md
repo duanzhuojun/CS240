@@ -1,5 +1,24 @@
 ## Introduction - What is the World's Best Sorting Algorithm?
 
+!!! error "Fix for VS Code Tests"
+    ==**Updated 4/2:**==
+
+    If you are using VS Code, as of 4/2/2025, the "Language Support for Java(TM) by Red Hat" extension broke discovery of tests for Java. If your testing pane is empty or the "run test" buttons are missing, please install a previous version of the extension:
+
+    1. Open the extensions pane on the left (++ctrl+shift+x++ or ++cmd+shift+x++).
+    2. Locate the "Language Support for Java(TM) by Red Hat" extension.
+    3. Click the gear icon next to it and select "Install Specific Version...".
+
+        ![](../img/vscode_install_version.png)
+
+    4. In the popup at the top, select version "1.41.0" (not "1.41.1").
+
+        ![](../img/vscode_java_extension_install.png)
+
+    5. Once installed, either "restart extensions" or restart VS Code.
+
+        ![](../img/vscode_restart_extensions.png)
+
 There is no single best sorting algorithm. Quicksort is the fastest
 known comparison-based sorting algorithm when applied to large,
 unordered, sequences. It also has the advantage of being an in-place
