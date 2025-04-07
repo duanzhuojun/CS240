@@ -1,7 +1,7 @@
 ## Introduction - What is the World's Best Sorting Algorithm?
 
-!!! failure "Fix for VS Code Tests"
-    ==**Updated 4/2:**==
+??? info "Old: Fix for VS Code Tests"
+    ==**Updated 4/7:**== As of 4/7/2025, it appears that the issue has been fixed with an update to the "Test Runner for Java" extension. If you previously applied the fix below, and are now having issues, please update all extensions and restart VS Code.
 
     If you are using VS Code, as of 4/2/2025, version 1.41.1 of the "Language Support for Java(TM) by Red Hat" extension broke discovery of tests for Java. If your testing pane is empty or the "run test" buttons are missing, please install a previous version of the extension:
 
