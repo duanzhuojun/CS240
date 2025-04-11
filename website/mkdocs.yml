@@ -28,6 +28,7 @@ nav:
     - lab/iterators.md
     - lab/collections.md
   - Assignments:
+    - "PA 4: Huffman Coding": pas/huffman.md
     - "PA 3: Sorting": pas/sorting.md
     - "PA 2: Hybrid Deque": pas/deque.md
     - "PA 1: Multiset": pas/multiset.md
