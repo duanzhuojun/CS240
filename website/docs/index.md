@@ -4,10 +4,10 @@ hide:
     - toc
 ---
 
-# <center>**CS 240: Algorithms and Data Structures**</center>
-<center>***James Madison University | Spring 2025 | Dr. Isaac Wang and Dr. Zhuojun Duan***</center>
+# <center markdown="1">**CS 240: Algorithms and Data Structures**</center>
+<center markdown="1">***James Madison University | Spring 2025 | Dr. Isaac Wang and Dr. Zhuojun Duan***</center>
 
-<center>
+<center markdown="1">
     ![](img/home_banner.jpg){: width="100%"}
 </center>
 
