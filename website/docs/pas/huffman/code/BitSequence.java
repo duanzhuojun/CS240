@@ -1,3 +1,5 @@
+package pas.huffman;
+
 import java.io.IOException;
 import java.io.Serial;
 import java.io.Serializable;

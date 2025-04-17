@@ -1,3 +1,5 @@
+package pas.huffman;
+
 import java.io.Serial;
 import java.io.Serializable;
 import java.util.HashMap;
@@ -10,8 +12,8 @@ import java.util.HashMap;
  * <p>The frequency HashMap maps from bytes to the number of
  * occurrences of those bytes in the source document.
  *
- * @author Nathan Sprague
- * @version 4/2024
+ * @author CS 240 Instructors
+ * @version Spring 2025
  *
  */
 public class HuffmanSave implements Serializable {

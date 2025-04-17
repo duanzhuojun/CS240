@@ -1,3 +1,5 @@
+package pas.huffman;
+
 import java.awt.Desktop;
 import java.awt.EventQueue;
 import java.awt.event.ActionEvent;
@@ -27,7 +29,7 @@ import javax.swing.filechooser.FileNameExtensionFilter;
  * GUI Front-End for MadZip Compression Utilities.
  *
  * @author CS 240 Instructors
- * @version 4/2023
+ * @version Spring 2025
  */
 public class MadZipApp {
 
@@ -130,7 +132,7 @@ public class MadZipApp {
     mntmHelp.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent e) {
         try {
-          openWebpage(new URI("https://youtu.be/2Q_ZzBGPdqE"));
+          openWebpage(new URI("https://www.youtube.com/watch?v=CpZakOJlRoY"));
         } catch (URISyntaxException e1) {
           e1.printStackTrace();
         }

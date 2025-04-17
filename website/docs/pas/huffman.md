@@ -1,17 +1,30 @@
 # Huffman Coding
 
-!!! warning "Preview"
-    This is a mostly completed draft of the project description. You may start on it, but be aware that this specification is subject to change.
-
 ## Introduction
 
 The goal for this project is to develop a file compression utility to
 compete with applications like 7-Zip, gzip, WinZip etc. 
 
+## Starter Code
+
+Our textbook provides a partial implementation of a Huffman tree. We
+are providing a lightly refactored version of the textbook code that
+you may want to use as a starting point:
+
+* [HuffBaseNode.java](code/HuffBaseNode.java)
+* [HuffInternalNode.java](code/HuffInternalNode.java)
+* [HuffLeafNode.java](code/HuffLeafNode.java)
+* [HuffTree.java](code/HuffTree.java)
+
+This code is incomplete and may require some modifications.  You are
+free to use this code, ignore it, or to change it arbitrarily. 
+
 ## Specification
 
 You must develop a utility class named `MadZip` with two public static
 methods: `zip` and `unzip`.
+
+You should **not** put <u>all</u> your code in the `zip` and `unzip` methods. You should split up complex functionality into smaller private methods. You should also utilize the `HuffBaseNode`, `HuffInternalNode`, `HuffLeafNode`, and `HuffTree` classes to help you with the implementation of the Huffman tree.
 
 ### `zip`
 
@@ -23,16 +36,16 @@ methods: `zip` and `unzip`.
 *   This method must perform the full Huffman coding process:
 
     * It must determine the frequencies of all bytes in the source file.
-  * It must build a Huffman tree with the help of a Min-Heap. (You
+	* It must build a Huffman tree with the help of a Min-Heap. (You
       are welcome to use your own `MinHeap` class, or Java's built-in
       `PriorityQueue`.)
-  * It must use the Huffman tree to build a mapping from bytes to
+	* It must use the Huffman tree to build a mapping from bytes to
       byte-encodings.
-  * It must use that mapping to generate a compressed version of
+	* It must use that mapping to generate a compressed version of
       the original file. This file will include both the frequency
       data and a sequence of bits representing the encoded version of
       the original file. (See below for details of the file format)
-      
+	  	
 *   This method must throw an `IOException` if the the source file
     cannot be read or the destination file cannot be written to.
 *   The return type must be `void`.
@@ -49,7 +62,7 @@ methods: `zip` and `unzip`.
 
     * It must reconstruct the Huffman tree from the frequencies stored
       in the compressed version of the file.
-  * It must use that Huffman tree to decode the encoded bit sequence
+	* It must use that Huffman tree to decode the encoded bit sequence
       in the compressed file, saving all of the recovered bytes to the
       destination file.
   
@@ -66,11 +79,15 @@ methods: `zip` and `unzip`.
 *  	This method must not modify the source file.
 
 
-Notice that this specification leaves most of the design up to you. It
-will be your responsibility to decompose the problem into an
-appropriate set of classes and methods.  Take some time to develop
-your design before you start coding!  You may find it helpful to
-create stubbed-out versions of your classes as a first step.
+Note: The specification above describes the expected behavior of these
+methods. It should *not* be read as a list of tasks that each require
+code to accomplish. For example, the requirement that "this method
+must overwrite the destination file if it already exists" describes
+the default behavior of the `write` method for a `FileOutputStream`.
+==There is no need to write additional code to check
+for the existence of a file in order to satisfy this requirement.==
+Make sure you understand the behavior of the built-in Java classes
+before you unnecessarily replicate existing functionality.
 
 ## MadZipApp
 
@@ -108,7 +125,7 @@ and storing binary data.
      this class to represent the Huffman-encoded version of the input
      file. (You should not try to use it to store the data that is
      read in from the uncompressed file.)
-   
+	 
 *    [`HuffmanSave.java`](code/HuffmanSave.java) - This is a simple
      container class that stores a `BitSequence` along with a
      `HashMap` of frequency data.  Recall that decoding the bit
@@ -131,7 +148,7 @@ We will follow the convention that compressed files should have a
 `.mz` file extension, but this is not a requirement that should be
 enforced by your `zip` method.
 
-The files `BitSequence.java` and `HuffmanSave.java` must not be
+The files `BitSequence.java` and `HuffmanSave.java` must **not** be
 modified.
 
 ### Reading Binary Data
@@ -147,7 +164,7 @@ in the file directly.  Wrapping your `FileInputStream` in a
 `BufferedInputStream` will significantly improve file I/O performance
 for large files.
 
-Be careful! The documentation for the `read` method states that it
+Be careful! The [documentation for the `read` method](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/FileInputStream.html#read()) states that it
 "reads a byte of data from the input stream", but the return type is
 actually an `int`.  The `read` method returns a value of -1 (which is
 not a valid byte) if there are no more bytes available in the stream.
@@ -198,11 +215,15 @@ Address this by providing a deterministic mechanism for breaking ties.
 In the case of tied frequencies, your `compareTo` method should base
 its comparison on the lowest byte value from each tree.
 
+For instance, in the example below, the smallest value in the left tree is `0001` and the smallest value in the right tree is `0101`. The left tree should be selected because it has the smaller value.
+
+![](huffman/tie_breaking.png)
+
 Failing to address this issue can lead to symptoms that are difficult
 to diagnose.  The encoding and decoding processes may seem to work well in
 most cases because the tree happens to be built the same way for
 decoding as it was for decoding.
-   
+
 
 ## Debugging and Testing
 
