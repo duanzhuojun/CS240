@@ -7,7 +7,7 @@ nav:
     - schedule.md
     - syllabus.md
   - Activities:
-    # - "Activity 14: Huffman Coding": act/huffman.md
+    - "Activity 14: Huffman Coding": act/huffman.md
     - "Activity 13: Heaps": act/heaps.md
     - "Activity 12: AVL Trees": act/avl_trees.md
     - "Activity 11: Binary Search Trees": act/binary_search_trees.md
