@@ -257,6 +257,12 @@ in your frequency counts as the bytes `0x0a` and `0x0d`,
 respectively. (Note that `0x` means we are talking about
 hexadecimal numbers. In decimal, these bytes would be 10 and 13.)
 
+### Huffman Tree Visualizer
+
+To help you learn about Huffman Encoding, there is also a [Huffman Tree Visualizer](https://w3.cs.jmu.edu/wangid/cs240/vis/huffman.html) that follows the same algorithm and tie-breaking rules as this PA. You are free to use it to help you visualize and understand how the tree-building and encoding process works.
+
+This visualizer only works with text input, but it should match the encoding that your methods are expected to produce.
+
 ### Test Files
 
 Here are some test files that you can use to check your tree
