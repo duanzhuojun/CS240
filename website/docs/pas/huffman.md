@@ -78,8 +78,8 @@ You should **not** put <u>all</u> your code in the `zip` and `unzip` methods. Yo
   
 *  	This method must not modify the source file.
 
-
-Note: The specification above describes the expected behavior of these
+### Notes
+The specification above describes the expected behavior of these
 methods. It should *not* be read as a list of tasks that each require
 code to accomplish. For example, the requirement that "this method
 must overwrite the destination file if it already exists" describes
@@ -88,6 +88,11 @@ the default behavior of the `write` method for a `FileOutputStream`.
 for the existence of a file in order to satisfy this requirement.==
 Make sure you understand the behavior of the built-in Java classes
 before you unnecessarily replicate existing functionality.
+
+!!! warning "Special Cases"
+    What should happen if there is only one unique value in your file? What would the Huffman tree look like? What would the encoding look like?
+
+    You should make sure that your code handles this case correctly, either in `MadZip` or in the `HuffTree` class. The tree should be a single node, and the encoding should be a single bit (either 0 or 1).
 
 ## MadZipApp
 
