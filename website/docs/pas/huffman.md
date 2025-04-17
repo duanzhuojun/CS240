@@ -24,6 +24,8 @@ free to use this code, ignore it, or to change it arbitrarily.
 You must develop a utility class named `MadZip` with two public static
 methods: `zip` and `unzip`.
 
+* [MadZip.java](code/MadZip.java)
+
 You should **not** put <u>all</u> your code in the `zip` and `unzip` methods. You should split up complex functionality into smaller private methods. You should also utilize the `HuffBaseNode`, `HuffInternalNode`, `HuffLeafNode`, and `HuffTree` classes to help you with the implementation of the Huffman tree.
 
 ### `zip`
