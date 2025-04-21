@@ -81,11 +81,13 @@ You should **not** put <u>all</u> your code in the `zip` and `unzip` methods. Yo
 *  	This method must not modify the source file.
 
 ### Notes
+
 The specification above describes the expected behavior of these
 methods. It should *not* be read as a list of tasks that each require
 code to accomplish. For example, the requirement that "this method
 must overwrite the destination file if it already exists" describes
 the default behavior of the `write` method for a `FileOutputStream`.
+
 ==There is no need to write additional code to check
 for the existence of a file in order to satisfy this requirement.==
 Make sure you understand the behavior of the built-in Java classes
@@ -94,12 +96,14 @@ before you unnecessarily replicate existing functionality.
 !!! warning "Special Cases"
     What should happen if there is only one unique value in your file? What would the Huffman tree look like? What would the encoding look like?
 
-    You should make sure that your code handles this case correctly, either in `MadZip` or in the `HuffTree` class. The tree should be a single node, and the encoding should be a single bit (either 0 or 1).
+    You should make sure that your code handles this case correctly, either in `MadZip` or in the `HuffTree` class.
 
-## MadZipApp
+    If there is only one unique value in the file, the Huffman tree may end up with a single leaf node. The encoding for that value could be `0` or `1`, but it should be consistent.
 
-We are providing a Java GUI wrapper for your `zip` and `unzip`
-methods:
+### MadZipApp
+
+We are also providing a Java GUI wrapper for your `zip` and `unzip`
+methods, so you can easily test your implementation:
 
 *  [`MadZipApp.java`](code/MadZipApp.java)
 
@@ -125,7 +129,8 @@ file size since we would end up using eight bits to store each
 individual bit of encoded data.
 
 We are providing two Java files to help with efficiently manipulating
-and storing binary data.
+and storing binary data. The files `BitSequence.java` and `HuffmanSave.java` must **not** be
+modified.
 
 *   [`BitSequence.java`](code/BitSequence.java) - This class
      represents an arbitrarily long sequence of bits.  You will use
@@ -143,20 +148,19 @@ and storing binary data.
      rebuild the Huffman tree and the `BitSequence` stores the encoded
      data.
 
-For this application the compressed files must be serialized versions of
+For this application the compressed files must be *serialized* versions of
 `HuffmanSave` objects.  Object serialization is the process of
 converting a complete Java object into a binary form so that it can be
-saved to a file or communicated over a network. This
-[tutorial](https://www.tutorialspoint.com/java/java_serialization.htm)
+saved to a file or communicated over a network.
+
+**Important:** [This tutorial](https://www.tutorialspoint.com/java/java_serialization.htm)
 provides some background on serialization and shows examples of saving
-and loading Java objects.
+and loading Java objects. You should follow the example for saving and
+loading `HuffmanSave` objects.
 
 We will follow the convention that compressed files should have a
 `.mz` file extension, but this is not a requirement that should be
 enforced by your `zip` method.
-
-The files `BitSequence.java` and `HuffmanSave.java` must **not** be
-modified.
 
 ### Reading Binary Data
 
@@ -194,17 +198,6 @@ Under the current design, we *will* need to store the entire contents
 of the compressed version of the file in memory, since we need to
 completely build the `HuffmanSave` object before it can be saved.
 
-## Starter Code
-
-Our textbook provides a partial implementation of a Huffman tree.  You
-are welcome to use that code as a starting point, but you should be
-aware that it is incomplete and will require some modifications. For
-example, the leaves in the textbook implementation store `char`
-values. Your code will need to store `byte`s. There are also some
-questionable design choices in the textbook code.  For example,
-`HuffBaseNode` is an interface, but would make more sense as an
-abstract class.
-
 ## Handling Ties
 
 One issue that needs to be addressed when developing a Huffman tree is
@@ -222,12 +215,12 @@ Address this by providing a deterministic mechanism for breaking ties.
 In the case of tied frequencies, your `compareTo` method should base
 its comparison on the lowest byte value from each tree.
 
-For instance, in the example below, the smallest value in the left tree is `0001` and the smallest value in the right tree is `0101`. The left tree should be selected because it has the smaller value.
+For instance, in the example below (pretend that a byte is 4 bits), the smallest value in the left tree is `0001` and the smallest value in the right tree is `0101`. The left tree should be selected because it has the smaller value.
 
-![](huffman/tie_breaking.png)
+![](huffman/tie_breaking.png){ width=600px }
 
 Failing to address this issue can lead to symptoms that are difficult
-to diagnose.  The encoding and decoding processes may seem to work well in
+to diagnose. The encoding and decoding processes may seem to work well in
 most cases because the tree happens to be built the same way for
 decoding as it was for decoding.
 
