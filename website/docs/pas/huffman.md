@@ -313,3 +313,4 @@ created through Gradescope. You do not need to upload
 
 </table>
 
+You have 20 free submissions for this project. After that, each additional submission will cost 1 point of the total grade.
