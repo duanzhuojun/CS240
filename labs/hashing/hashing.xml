@@ -1,0 +1,26 @@
+<gradescope_autograder type="gradingtier">
+  <criteria>
+
+    <criterion name="Compile"
+      description="Does your code compile on its own?"
+      max_score="0" optional="false" success_required="yes" />
+
+    <criterion name="CompileOfficialTests"
+      description="Does your code compile against the official tests?"
+      max_score="0" optional="false" success_required="yes" />
+
+
+    <criterion name="OfficialTests"
+      tool="JUnit"
+      description="Does your code pass the official tests?"
+      max_score="10" optional="false" success_required="no">
+      <grader
+        class="edu.jmu.cs.gradingtier.unittests.junit.VariablePointsPerSuccessUnitTestRewarder"
+        options="conversion:ceiling;max_score:10" />
+      <summarizer class="edu.jmu.cs.gradingtier.unittests.junit.FailedUnitTestSummarizer"
+        options="hints:verbose" />
+    </criterion>
+
+
+  </criteria>
+</gradescope_autograder>
