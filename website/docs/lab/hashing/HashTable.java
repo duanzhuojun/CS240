@@ -121,8 +121,8 @@ public class HashTable<K, V> {
    * 
    * @param hashCode the hashCode to process
    */
-  private int indexFor(int hashCode) {
-    return supplementalHash(hashCode) & (table.length - 1);
+  private int indexFor(int hashCode, int length) {
+    return supplementalHash(hashCode) & (length - 1);
   }
 
   /**
