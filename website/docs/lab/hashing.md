@@ -25,7 +25,7 @@ Pay attention specifically to:
 
   ```java
   String thisIsMyKey = "apple";
-  int index = indexFor(thisIsMyKey.hashCode());
+  int index = indexFor(thisIsMyKey.hashCode(), table.length);
   ```
 
 * `debugString()` - you can call this method to get a string representation of the table. This is useful for debugging.
