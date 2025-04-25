@@ -371,7 +371,7 @@ For this activity, there is also a worksheet that you should print out and draw 
 
 8. For the directed graph above, the adjacency list would look like this:
     
-    {{ image("11/adjacency_list.png", width="400px") }}
+    {{ image("graphs/adjacency_list.png", width="400px") }}
 
     * {{ question("What is the advantage of using an adjacency list over an adjacency matrix?", 1) }}
 
@@ -567,15 +567,15 @@ While a graph can store a list of its vertices, we care less about the vertices 
 4. Go to [VisuAlgo's Graph Traversal Visualizer](https://visualgo.net/en/dfsbfs).
     * First, click on the "Edit Graph" option in the lower-left:
 
-        ![](11/visualgo.png)
+        ![](graphs/visualgo.png)
 
     * Clear the existing graph, then click to add vertices and click-and-drag to add edges, so that the graph looks like this:
 
-        ![](11/graph_edit.png)
+        ![](graphs/graph_edit.png)
 
     * When you're done, click "Done", then select "Depth-First Search". Enter 0 as the starting vertex and then click "Go":
 
-        ![](11/dfs.png)
+        ![](graphs/dfs.png)
 
     * {{ question("What is the order of vertices visited using DFS starting at A, using a PRE-visit?", 1) }}
 
