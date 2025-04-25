@@ -29,6 +29,12 @@ If a section is hidden behind a "Continue" button, you should make sure that you
 
 ---
 
+## Worksheet
+
+For this activity, there is also a worksheet that you should print out and draw on while solving some of the problems:
+
+* [Graphs Handout](graphs/Graphs_Handout.pdf)
+
 ## Part 1: Graph Definitions
 
 (15 min)
@@ -483,8 +489,9 @@ If a section is hidden behind a "Continue" button, you should make sure that you
 <!-- SECTION_START -->
 
 While a graph can store a list of its vertices, we care less about the vertices themselves and more about the relationships between them.
-    * We will often need to "traverse" graphs based on a starting vertex and the graph's edges.
-    * There are two common ways to traverse a graph: **depth-first search (DFS)** and **breadth-first search (BFS)**.
+
+* We will often need to "traverse" graphs based on a starting vertex and the graph's edges.
+* There are two common ways to traverse a graph: **depth-first search (DFS)** and **breadth-first search (BFS)**.
 
 1. Consider this graph:
 
