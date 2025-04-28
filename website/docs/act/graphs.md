@@ -29,6 +29,12 @@ If a section is hidden behind a "Continue" button, you should make sure that you
 
 ---
 
+## Worksheet
+
+For this activity, there is also a worksheet that you should print out and draw on while solving some of the problems:
+
+* [Graphs Handout](graphs/Graphs_Handout.pdf)
+
 ## Part 1: Graph Definitions
 
 (15 min)
@@ -365,7 +371,7 @@ If a section is hidden behind a "Continue" button, you should make sure that you
 
 8. For the directed graph above, the adjacency list would look like this:
     
-    {{ image("11/adjacency_list.png", width="400px") }}
+    {{ image("graphs/adjacency_list.png", width="400px") }}
 
     * {{ question("What is the advantage of using an adjacency list over an adjacency matrix?", 1) }}
 
@@ -483,8 +489,9 @@ If a section is hidden behind a "Continue" button, you should make sure that you
 <!-- SECTION_START -->
 
 While a graph can store a list of its vertices, we care less about the vertices themselves and more about the relationships between them.
-    * We will often need to "traverse" graphs based on a starting vertex and the graph's edges.
-    * There are two common ways to traverse a graph: **depth-first search (DFS)** and **breadth-first search (BFS)**.
+
+* We will often need to "traverse" graphs based on a starting vertex and the graph's edges.
+* There are two common ways to traverse a graph: **depth-first search (DFS)** and **breadth-first search (BFS)**.
 
 1. Consider this graph:
 
@@ -560,15 +567,15 @@ While a graph can store a list of its vertices, we care less about the vertices 
 4. Go to [VisuAlgo's Graph Traversal Visualizer](https://visualgo.net/en/dfsbfs).
     * First, click on the "Edit Graph" option in the lower-left:
 
-        ![](11/visualgo.png)
+        ![](graphs/visualgo.png)
 
     * Clear the existing graph, then click to add vertices and click-and-drag to add edges, so that the graph looks like this:
 
-        ![](11/graph_edit.png)
+        ![](graphs/graph_edit.png)
 
     * When you're done, click "Done", then select "Depth-First Search". Enter 0 as the starting vertex and then click "Go":
 
-        ![](11/dfs.png)
+        ![](graphs/dfs.png)
 
     * {{ question("What is the order of vertices visited using DFS starting at A, using a PRE-visit?", 1) }}
 

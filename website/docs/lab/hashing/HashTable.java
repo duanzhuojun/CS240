@@ -120,9 +120,10 @@ public class HashTable<K, V> {
    * Returns the index for a given hash code.
    * 
    * @param hashCode the hashCode to process
+   * @param length the length of your hash table
    */
-  private int indexFor(int hashCode) {
-    return supplementalHash(hashCode) & (table.length - 1);
+  private int indexFor(int hashCode, int length) {
+    return supplementalHash(hashCode) & (length - 1);
   }
 
   /**
