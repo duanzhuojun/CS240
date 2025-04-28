@@ -25,14 +25,14 @@ Make sure you test your code as you go along. You can run the unit tests in `Arr
 You will need to implement the following methods:
 
 * `ArrayGraph.java`:
-  * `addEdge()`
-  * `hasEdge()`
-  * `removeEdge()`
+    * `addEdge()`
+    * `hasEdge()`
+    * `removeEdge()`
 * `GraphAlgorithms.java`:
-  * `getOutDegreeOfVertex()`
-  * `getInDegreeOfVertex()`
-  * `isConnected()`
-  * `dfs()`
+    * `getOutDegreeOfVertex()`
+    * `getInDegreeOfVertex()`
+    * `isConnected()`
+    * `dfs()`
 
 ## Submission
 
