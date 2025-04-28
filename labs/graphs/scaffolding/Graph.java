@@ -1,5 +1,3 @@
-package labs.graphs;
-
 /**
  * CS 240 Unweighted Graph Interface. This interface assumes that the graph size
  * is known at initialization time. Each node has an integer identifier. A value
