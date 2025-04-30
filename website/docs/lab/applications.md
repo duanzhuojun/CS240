@@ -44,7 +44,16 @@ the following (among others):
 <td>&nbsp;</td>
 </tr>
 <tr>
-<th scope="row"><code>Queue, Deque</code></th>
+<th scope="row"><code>Queue</code></th>
+<td>&nbsp;</td>
+<td><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/ArrayDeque.html"><code>ArrayDeque</code></a></td>
+<td>&nbsp;</td>
+<td><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/LinkedList.html"><code>LinkedList</code></a></td>
+<td>&nbsp;</td>
+<td><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/PriorityQueue.html"><code>PriorityQueue</code></a></td>
+</tr>
+<tr>
+<th scope="row"><code>Deque</code></th>
 <td>&nbsp;</td>
 <td><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/ArrayDeque.html"><code>ArrayDeque</code></a></td>
 <td>&nbsp;</td>
@@ -60,14 +69,6 @@ the following (among others):
 <td>&nbsp;</td>
 <td><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/LinkedHashMap.html"><code>LinkedHashMap</code></a></td>
 <td>&nbsp;</td>
-</tr>
-<tr>
-<th scope="row"><code>Queue</code></th>
-<td>&nbsp;</td>
-<td>&nbsp;</td>
-<td>&nbsp;</td>
-<td>&nbsp;</td>
-<td><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/PriorityQueue.html"><code>PriorityQueue</code></a></td>
 </tr>
 </tbody>
 </table>
