@@ -24,6 +24,7 @@ nav:
     - act/undobox.md
     - act/fundamentals.md
   - Labs:
+    - "Lab 8: Applications": lab/applications.md
     - "Lab 7: Graphs": lab/graphs.md
     - "Lab 6: Hashing": lab/hashing.md
     - "Lab 5: Tree Exercises": lab/tree_exercises.md
