@@ -3,19 +3,17 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Random;
 import org.junit.jupiter.api.Order;
-import org.junit.jupiter.api.MethodOrderer.Alphanumeric;
+import org.junit.jupiter.api.MethodOrderer.OrderAnnotation;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
 
-import edu.jmu.cs.gradingtier.unittests.junit.Grading;
-
 /**
- * Correctness and performance tests for EventSequencer
- * 
+ * Correctness and performance tests for Applications.EventSequencer
+ *
  * @author Nathan Sprague
  *
  */
-@TestMethodOrder(Alphanumeric.class)
+@TestMethodOrder(OrderAnnotation.class)
 public class EventSequencerSubmissionTest {
 
   private static boolean passedCorrectness = false;
@@ -41,10 +39,10 @@ public class EventSequencerSubmissionTest {
 
 
   @Test
-  @Grading(points = "1")
+  @Order(1)
   public void test00Correctness() {
 
-    EventSequencer sequencer = new EventSequencer();
+    Applications.EventSequencer sequencer = new Applications.EventSequencer();
     String events = "ABCDEFGHIJKLMNOPQRSTUV";
     String moreEvents = "XYZ";
 
@@ -76,7 +74,7 @@ public class EventSequencerSubmissionTest {
     int getCounter = 0;
     int maxTime = numEvents * 10;
 
-    EventSequencer sequencer = new EventSequencer();
+    Applications.EventSequencer sequencer = new Applications.EventSequencer();
 
     ArrayList<Integer> times = randomSample(1, maxTime, numEvents);
 
@@ -133,7 +131,7 @@ public class EventSequencerSubmissionTest {
 
 
   @Test
-  @Grading(points = "1")
+  @Order(2)
   public void test01Performance() {
 
     if (!passedCorrectness) {
@@ -156,9 +154,9 @@ public class EventSequencerSubmissionTest {
 
 
     assertTrue(big[0] < maxScaling * small[0],
-        "Performance scaling does not satisfy requirements. (add)"); // add timing
+        "Performance scaling does not satisfy requirements for add. (" + big[0] + " < " + maxScaling * small[0] + ")"); // add timing
     assertTrue(big[1] < maxScaling * small[1],
-        "Performance scaling does not satisfy requirements. (next)"); // duplicate timing
+        "Performance scaling does not satisfy requirements for next. (" + big[1] + " < " + maxScaling * small[1] + ")"); // duplicate timing
 
 
   }

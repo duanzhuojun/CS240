@@ -3,9 +3,10 @@
 The goal of this lab is to apply some of the techniques and structures
 we've studied this semester. You should read the problem descriptions,
 determine appropriate collection types, and implement *efficient*
-solutions.
+solutions. You may assume that the input is valid and that
+methods are called in a reasonable order.
 
-You **should work in teams of 2-3** on this lab (but submit separately). Some of these problems will require you to debate the best data structure to use. Sometimes, two or more data structures can be used, but you'll need to think about which one is better.
+You **should work in teams of 2-3** on this lab (but submit separately). Some of these problems will require you to debate the best data structure to use. Sometimes, two or more data structures can be used, but you'll need to think about which one is better. You may need to use multiple data structures for some problems.
 
 ==DO NOT RE-INVENT THE WHEEL!== None of these problems require custom data
 structures; they can all be implemented efficiently using existing
@@ -75,13 +76,24 @@ the following (among others):
 
 (Table modified from <https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/doc-files/coll-overview.html>)
 
+Don't forget, time complexity is not the only thing that matters! An algorithm that is O(1) but always takes 100 seconds to run may not always be as good as an O(n) algorithm that takes 0.5 seconds per item! If you are failing performance tests, you may want to try a different data type.
+
 ---
+
+## Starter Code
+
+Start by downloading this file, which contains all the classes you will need:
+
+* [Applications.java](applications/Applications.java)
+
+Each of the applications below is implemented as a separate inner class in the file. You will need to implement the methods in each of these classes.
+
+Unit tests for each application are provided in the sections below.
 
 ### 1. Duplicate Tracker
 
-Begin by downloading the following files: 
+Tests for this application are in the file:
 
-* [DuplicateTracker.java](applications/DuplicateTracker.java)
 * [DuplicateTrackerTest.java](applications/DuplicateTrackerTest.java)
 
 Complete the methods of the `DuplicateTracker` class so that all
@@ -113,13 +125,14 @@ will run some tests for correctness as well as timing tests. Your goal
 is to pass all correctness tests with an overall execution time that
 is as small as possible.
 
+In addition, the `getDuplicates` method should return a modifiable copy of the duplicates. This means that if you modify the returned list, it should not affect the internal state of the `DuplicateTracker` object. 
+
 ---
 
 ### 2. Job Sequencer
 
-Begin by downloading the following files: 
+Tests for this application are in the file:
 
-* [JobSequencer.java](applications/JobSequencer.java)
 * [JobSequencerTest.java](applications/JobSequencerTest.java)
 
 Complete the methods of the `JobSequencer` class so that all operations
@@ -153,18 +166,16 @@ Here is a code snippet that illustrates the desired functionality:
 
 ### 3. Event Sequencer
 
-Begin by downloading the following files: 
+Tests for this application are in the file:
 
-* [EventSequencer.java](applications/EventSequencer.java)
 * [EventSequencerTest.java](applications/EventSequencerTest.java)
-
 
 Complete the methods of the `EventSequencer` class so that all
 operations are as efficient as possible. The purpose of this class is
 to store events that are tagged with an integer time stamp and then to
 return those events in strict chronological order: once an event with
 a particular time stamp has been retrieved, it should not be possible
-to retrieve an event with an equal or earlier time stamp, even if this
+to add an event with an equal or earlier time stamp, even if this
 means that some events are discarded. You should assume that both the
 "add" and the "get" methods may be called arbitrarily many times and
 in any order: efficiency matters for both.
@@ -188,25 +199,46 @@ in any order: efficiency matters for both.
     System.out.println(sequencer.nextEvent()); // Prints "g"
 ```
 
+**Hint:** It may be helpful to implement an inner class that represents an event! This class should implement the `Comparable` interface to compare against other events. For example:
+
+```java
+private class Event implements Comparable<Event> {
+    private int time;
+    private String name;
+
+    ...
+
+    @Override
+    public int compareTo(Event other) {
+        return this.time - other.time;
+    }
+}
+```
+
 ---
 
 ### 4. Triage
 
-Begin by downloading the following files: 
+Tests for this application are in the file:
 
-* [TriageTracker.java](applications/TriageTracker.java)
 * [TriageTrackerTest.java](applications/TriageTrackerTest.java)
 
 Complete the methods in `TriageTracker` so that all operations are as
 efficient as possible.  The purpose of this class is to prioritize
 patients as they seek health care. Each patient is entered into the
 system along with an integer priority value that quantifies the
-urgency of their medical condition.  The `nextPatient` method should
-always remove and return the patient with the highest priority.  In
-event of tied priorities, patients should be
-processed in the order they were added.  The `removePatient` method
-makes it possible to remove a patient from the collection even if he
-or she has not been served.
+urgency of their medical condition.
+
+**Note:** Larger numbers are considered higher priority!
+
+The `nextPatient` method should always remove and return the patient
+with the highest priority. In the event of tied priorities, patients
+should be processed in the order they were added. You may assume that each
+patient has a unique ID.
+
+The `removePatient` method makes it possible to remove a specific patient from the collection
+even if they have not been served. It must do so efficiently, in a way that does not require
+iterating through the entire collection.
 
 
 ```java
@@ -232,9 +264,8 @@ or she has not been served.
 
 ### 5. Neighbors
 
-Begin by downloading the following files: 
+Tests for this application are in the file:
 
-* [NeighborCounter.java](applications/NeighborCounter.java)
 * [NeighborCounterTest.java](applications/NeighborCounterTest.java)
 
 Complete the methods in `NeighborCounter` so that all operations are

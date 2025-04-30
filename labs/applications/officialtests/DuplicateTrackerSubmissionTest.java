@@ -1,23 +1,22 @@
 import static org.junit.Assert.*;
 
-import org.junit.Before;
 import org.junit.Test;
+import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.TestMethodOrder;
-import org.junit.jupiter.api.MethodOrderer.Alphanumeric;
+import org.junit.jupiter.api.MethodOrderer.OrderAnnotation;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Random;
-import edu.jmu.cs.gradingtier.unittests.junit.Grading;
 
 
 /**
- * Unit and performance tests for DuplicateTracker
- * 
+ * Unit and performance tests for Applications.DuplicateTracker
+ *
  * @author Nathan Sprague
  */
-@TestMethodOrder(Alphanumeric.class)
+@TestMethodOrder(OrderAnnotation.class)
 public class DuplicateTrackerSubmissionTest {
 
   private static boolean passedCorrectness = false;
@@ -42,9 +41,9 @@ public class DuplicateTrackerSubmissionTest {
   }
 
   @Test
-  @Grading(points = "1")
+  @Order(1)
   public void test00Correctness() {
-    DuplicateTracker tracker = new DuplicateTracker();
+    Applications.DuplicateTracker tracker = new Applications.DuplicateTracker();
 
     ArrayList<Integer> allIds = randomSample(20);
     ArrayList<Integer> duplicates = new ArrayList<>(allIds.subList(0, 10));
@@ -72,7 +71,7 @@ public class DuplicateTrackerSubmissionTest {
   }
 
   @Test
-  @Grading(points = "1")
+  @Order(2)
   public void test01Performance() {
     if (!passedCorrectness) {
       fail("Cannot run performance tests unless correctness tests pass.");
@@ -92,9 +91,9 @@ public class DuplicateTrackerSubmissionTest {
     big = timePerformance(200, 20000, 1000, true);
 
 
-    assertTrue("Performance scaling does not satisfy requirements.",
+    assertTrue("Performance scaling does not satisfy requirements for add. (" + big[0] + " < " + maxScaling * small[0] + ")",
         big[0] < maxScaling * small[0]); // add timing
-    assertTrue("Performance scaling does not satisfy requirements.",
+    assertTrue("Performance scaling does not satisfy requirements for get. (" + big[1] + " < " + maxScaling * small[1] + ")",
         big[1] < maxScaling * small[1]); // duplicate timing
   }
 
@@ -108,7 +107,7 @@ public class DuplicateTrackerSubmissionTest {
     long addTime = 0;
     long getTime = 0;
 
-    DuplicateTracker tracker = new DuplicateTracker();
+    Applications.DuplicateTracker tracker = new Applications.DuplicateTracker();
     ArrayList<Integer> allIds = randomSample(numUnique);
     ArrayList<Integer> duplicates = new ArrayList<>(allIds.subList(0, numDups));
     allIds.addAll(duplicates); // add some repeats

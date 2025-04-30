@@ -1,26 +1,25 @@
 import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.Order;
-import org.junit.jupiter.api.MethodOrderer.Alphanumeric;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
-import edu.jmu.cs.gradingtier.unittests.junit.Grading;
+import org.junit.jupiter.api.MethodOrderer.OrderAnnotation;
 
 /**
- * Correctness and performance tests for JobSequencer
- * 
+ * Correctness and performance tests for Applications.JobSequencer
+ *
  * @author Nathan Sprague
  *
  */
-@TestMethodOrder(Alphanumeric.class)
+@TestMethodOrder(OrderAnnotation.class)
 public class JobSequencerSubmissionTest {
 
   private static boolean passedCorrectness = false;
 
   @Test
-  @Grading(points = "1")
+  @Order(1)
   public void test00Correctness() {
-    JobSequencer sequencer = new JobSequencer();
+    Applications.JobSequencer sequencer = new Applications.JobSequencer();
 
     // Tests from description
     sequencer.addJob("A", 101);
@@ -70,7 +69,7 @@ public class JobSequencerSubmissionTest {
     long getTime = 0;
     int getCounter = 0;
 
-    JobSequencer sequencer = new JobSequencer();
+    Applications.JobSequencer sequencer = new Applications.JobSequencer();
 
     String typesIn = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
     typesIn = typesIn + typesIn.toLowerCase();
@@ -122,7 +121,7 @@ public class JobSequencerSubmissionTest {
   }
 
   @Test
-  @Grading(points = "1")
+  @Order(2)
   public void test01Perfomance() {
     if (!passedCorrectness) {
       fail("Cannot run performance tests unless correctness tests pass.");
@@ -137,11 +136,11 @@ public class JobSequencerSubmissionTest {
     long[] big = timePerformance(1000, 2, true);
 
     assertTrue(big[0] < maxScaling * small[0],
-        "Performance scaling does not satisfy requirements (add)."); 
+        "Performance scaling does not satisfy requirements for add. (" + big[0] + " < "
+            + maxScaling * small[0] + ")");
     assertTrue(big[1] < maxScaling * small[1],
-        "Performance scaling does not satisfy requirements (next)."); 
-
-
+        "Performance scaling does not satisfy requirements for next. (" + big[1] + " < "
+            + 20 * small[1] + ")");
 
   }
 }

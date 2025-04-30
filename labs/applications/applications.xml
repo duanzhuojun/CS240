@@ -1,5 +1,5 @@
 <gradescope_autograder type="gradingtier"
-  tweak_script_url="https://w3.cs.jmu.edu/wangid/misc/organize_packages.py">
+  tweak_script_url="https://w3.cs.jmu.edu/wangid/misc/fix_packages.py">
 
   <criteria>
 
@@ -16,7 +16,7 @@
       description="Does your code pass the official tests?"
       max_score="10" optional="false" success_required="no">
       <grader
-        class="edu.jmu.cs.gradingtier.unittests.junit.VariablePointsPerSuccessUnitTestRewarder"
+        class="edu.jmu.cs.gradingtier.unittests.junit.VariablePercentagePerSuccessUnitTestRewarder"
         options="conversion:ceiling;max_score:10" />
       <summarizer class="edu.jmu.cs.gradingtier.unittests.junit.FailedUnitTestSummarizer"
         options="hints:verbose" />

@@ -3,27 +3,25 @@ import java.util.ArrayList;
 import java.util.Random;
 import org.junit.jupiter.api.Order;
 import org.junit.Before;
-import org.junit.jupiter.api.MethodOrderer.Alphanumeric;
+import org.junit.jupiter.api.MethodOrderer.OrderAnnotation;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
 
-import edu.jmu.cs.gradingtier.unittests.junit.Grading;
-
 /**
- * Correctness and performance tests for TriageTracker
- * 
+ * Correctness and performance tests for Applications.TriageTracker
+ *
  * @author Nathan Sprague
  *
  */
-@TestMethodOrder(Alphanumeric.class)
+@TestMethodOrder(OrderAnnotation.class)
 public class TriageTrackerSubmissionTest {
 
   private static boolean passedCorrectness = false;
 
   @Test
-  @Grading(points = "1")
+  @Order(1)
   public void test00Correctness() {
-    TriageTracker triage = new TriageTracker();
+    Applications.TriageTracker triage = new Applications.TriageTracker();
     // Tests with no duplicates and no removal:
     triage.addPatient("A", 0);
     triage.addPatient("B", 1000000000);
@@ -97,7 +95,7 @@ public class TriageTrackerSubmissionTest {
     long nextTime = 0;
     int nextCounter = 0;
 
-    TriageTracker triage = new TriageTracker();
+    Applications.TriageTracker triage = new Applications.TriageTracker();
 
     // First, generate random priorities...
     Random gen = new Random(100101);
@@ -157,7 +155,7 @@ public class TriageTrackerSubmissionTest {
   }
 
   @Test
-  @Grading(points = "1")
+  @Order(2)
   public void test01Performance() {
 
     if (!passedCorrectness) {
@@ -173,14 +171,11 @@ public class TriageTrackerSubmissionTest {
     long[] big = timePerformance(20000, true);
 
     assertTrue(big[0] < maxScaling * small[0],
-        "Performance scaling does not satisfy requirements (add).");
+        "Performance scaling does not satisfy requirements for add. (" + big[0] + " < " + maxScaling * small[0] + ")");
     assertTrue(big[1] < maxScaling * small[1],
-        "Performance scaling does not satisfy requirements (remove).");
+        "Performance scaling does not satisfy requirements for remove. (" + big[1] + " < " + maxScaling * small[1] + ")");
     assertTrue(big[2] < maxScaling * small[2],
-        "Performance scaling does not satisfy requirements (add).");
-
-
-
+        "Performance scaling does not satisfy requirements for next. (" + big[2] + " < " + maxScaling * small[2] + ")");
   }
 
 }

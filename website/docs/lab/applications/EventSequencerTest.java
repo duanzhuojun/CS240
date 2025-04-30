@@ -12,8 +12,8 @@ import java.util.Random;
 
 
 /**
- * Correctness and performance tests for EventSequencer
- * 
+ * Correctness and performance tests for Applications.EventSequencer
+ *
  * @author Nathan Sprague
  *
  */
@@ -43,7 +43,7 @@ public class EventSequencerTest {
   @Order(1)
   public void testCorrectness() {
 
-    EventSequencer sequencer = new EventSequencer();
+    Applications.EventSequencer sequencer = new Applications.EventSequencer();
     String events = "ABCDEFGHIJKLMNOPQRSTUV";
     String moreEvents = "XYZ";
 
@@ -77,7 +77,7 @@ public class EventSequencerTest {
     int numEvents = 1000000;
     int maxTime = 100000000;
 
-    EventSequencer sequencer = new EventSequencer();
+    Applications.EventSequencer sequencer = new Applications.EventSequencer();
 
     ArrayList<Integer> times = randomSample(1, maxTime, numEvents);
 

@@ -12,19 +12,19 @@ import java.util.ArrayList;
 import java.util.Random;
 
 /**
- * Correctness and performance tests for TriageTracker
- * 
+ * Correctness and performance tests for Applications.TriageTracker
+ *
  * @author Nathan Sprague
  *
  */
 @TestMethodOrder(OrderAnnotation.class)
 public class TriageTrackerTest {
 
-  private TriageTracker triage;
+  private Applications.TriageTracker triage;
 
   @BeforeEach
   public void setUp() throws Exception {
-    triage = new TriageTracker();
+    triage = new Applications.TriageTracker();
   }
 
   @Test
@@ -139,7 +139,7 @@ public class TriageTrackerTest {
     }
     for (int i = numPatients/2; i < numPatients; i++) {
       priorities.add(100); // second half all duplicates
-    } 
+    }
 
     System.out.println("TIMING TRIAGE ADD...");
 

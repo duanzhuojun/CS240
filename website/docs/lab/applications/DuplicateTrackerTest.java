@@ -13,20 +13,20 @@ import java.util.List;
 import java.util.Random;
 
 /**
- * Unit and performance tests for DuplicateTracker
- * 
+ * Unit and performance tests for Applications.DuplicateTracker
+ *
  * @author Nathan Sprague
  */
 @TestMethodOrder(OrderAnnotation.class)
 public class DuplicateTrackerTest {
-  
+
   private Random gen;
-  
+
   @BeforeEach
   void setUp() throws Exception {
     gen = new Random(100101);
   }
-  
+
 
   /**
    * Generate random numbers with no repeats.
@@ -48,7 +48,7 @@ public class DuplicateTrackerTest {
   @Test
   @Order(1)
   public void testCorrectness() {
-    DuplicateTracker tracker = new DuplicateTracker();
+    Applications.DuplicateTracker tracker = new Applications.DuplicateTracker();
 
     ArrayList<Integer> allIds = randomSample(20);
     ArrayList<Integer> duplicates = new ArrayList<>(allIds.subList(0, 10));
@@ -66,14 +66,14 @@ public class DuplicateTrackerTest {
     List<Integer> result = tracker.getDuplicates();
 
     assertEquals(duplicates, result);
-    
+
     // Add some more repeats and check again...
 
     ArrayList<Integer> moreDuplicates = randomSample(20);
     duplicates.addAll(moreDuplicates);
     allIds.addAll(moreDuplicates);
-    moreDuplicates.addAll(moreDuplicates); 
-    
+    moreDuplicates.addAll(moreDuplicates);
+
     Collections.shuffle(moreDuplicates);
 
     Collections.sort(duplicates);
@@ -83,7 +83,7 @@ public class DuplicateTrackerTest {
     }
     result = tracker.getDuplicates();
     assertEquals(duplicates, result);
-    
+
 
     // Make sure modifying the returned list of duplicates doesn't break the
     // tracker.
@@ -104,7 +104,7 @@ public class DuplicateTrackerTest {
     int numUnique = 2000000;
     int numDups = 100000;
 
-    DuplicateTracker tracker = new DuplicateTracker();
+    Applications.DuplicateTracker tracker = new Applications.DuplicateTracker();
     System.out.println("GENERATING RANDOM DATA...");
     ArrayList<Integer> allIds = randomSample(numUnique);
     ArrayList<Integer> duplicates = new ArrayList<>(allIds.subList(0, numDups));
