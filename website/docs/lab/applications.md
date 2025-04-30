@@ -5,7 +5,7 @@ we've studied this semester. You should read the problem descriptions,
 determine appropriate collection types, and implement *efficient*
 solutions.
 
-You **should work in groups** on this lab (but submit separately). Some of these problems will require you to debate the best data structure to use. Sometimes, two or more data structures can be used, but you'll need to think about which one is better.
+You **should work in teams of 2-3** on this lab (but submit separately). Some of these problems will require you to debate the best data structure to use. Sometimes, two or more data structures can be used, but you'll need to think about which one is better.
 
 ==DO NOT RE-INVENT THE WHEEL!== None of these problems require custom data
 structures; they can all be implemented efficiently using existing
