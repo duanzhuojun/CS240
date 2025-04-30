@@ -21,6 +21,7 @@ the following (among others):
 <th scope="col">Balanced Tree</th>
 <th scope="col">Linked List</th>
 <th scope="col">Hash Table + Linked List</th>
+<th scope="col">Min-Heap</th>
 </tr>
 </thead>
 <tbody>
@@ -31,6 +32,7 @@ the following (among others):
 <td><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/TreeSet.html"><code>TreeSet</code></a></td>
 <td>&nbsp;</td>
 <td><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/LinkedHashSet.html"><code>LinkedHashSet</code></a></td>
+<td>&nbsp;</td>
 </tr>
 <tr>
 <th scope="row"><code>List</code></th>
@@ -38,6 +40,7 @@ the following (among others):
 <td><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/ArrayList.html"><code>ArrayList</code></a></td>
 <td>&nbsp;</td>
 <td><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/LinkedList.html"><code>LinkedList</code></a></td>
+<td>&nbsp;</td>
 <td>&nbsp;</td>
 </tr>
 <tr>
@@ -47,6 +50,7 @@ the following (among others):
 <td>&nbsp;</td>
 <td><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/LinkedList.html"><code>LinkedList</code></a></td>
 <td>&nbsp;</td>
+<td>&nbsp;</td>
 </tr>
 <tr>
 <th scope="row"><code>Map</code></th>
@@ -55,16 +59,20 @@ the following (among others):
 <td><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/TreeMap.html"><code>TreeMap</code></a></td>
 <td>&nbsp;</td>
 <td><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/LinkedHashMap.html"><code>LinkedHashMap</code></a></td>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<th scope="row"><code>Queue</code></th>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/PriorityQueue.html"><code>PriorityQueue</code></a></td>
 </tr>
 </tbody>
 </table>
 
-
-
-(Table reproduced from <https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/doc-files/coll-overview.html>)
-
-Don't forget, there is also the
-[PriorityQueue](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/PriorityQueue.html) class, which is notable missing from the table above.
+(Table modified from <https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/doc-files/coll-overview.html>)
 
 ---
 
