@@ -478,7 +478,9 @@ You will need the following:
 Each figure must have clearly labeled axes, a caption, and appropriate
 legends. Again, make sure your axes are scaled appropriately to show all the data clearly in a reasonable amount of space. We should not see any extremely tall or wide graphs.
 
-The description must provide enough information for the reader to understand the point of the experiment and how the data supports the conclusion. You can describe things like what you expected, how the graph shows that, and your final conclusion. If there are any unexpected results, you should definitely mention them in your paragraphs. 
+The description must provide enough information for the reader to understand the point of the experiment and how the data supports the conclusion. You should describe things like what you expected, how the graph shows that, and your final conclusion. If there are any unexpected results, you should definitely mention them in your paragraphs. 
+
+Here are some examples of how paragraphs would be graded: ![](sorting/PA3_Paragraph_Rubric.pdf)
 
 ## Submission
 
