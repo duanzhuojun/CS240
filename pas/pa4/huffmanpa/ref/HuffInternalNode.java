@@ -21,6 +21,8 @@ public class HuffInternalNode extends HuffBaseNode {
 
   @Override
   protected byte getSmallestValue() {
-    return (left.getSmallestValue() < right.getSmallestValue()) ? left.getSmallestValue() : right.getSmallestValue();
+    byte leftVal = left.getSmallestValue();
+    byte rightVal = right.getSmallestValue();
+    return (leftVal < rightVal) ? leftVal : rightVal;
   }
 }
